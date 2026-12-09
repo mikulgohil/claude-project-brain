@@ -21,3 +21,9 @@
 - Files touched: plugins/project-brain/** (standard, lib, skills, agents, hooks, template), scripts/sync.mjs, tests/, .github/workflows/plugin-ci.yml, README.md, QUICKSTART.md, docs/decisions/0002-v0.2-write-path-and-safety.md.
 - Decisions: docs/decisions/0002-v0.2-write-path-and-safety.md.
 - Follow-ups: pilot (README section 21); GitHub custom-connector spike; transfer repo to company org.
+
+## 2026-12-09 (local) - security review fixes
+- Summary: Fixed three findings from the automated commit security review: hook and checker now share frontmatter parsing and the brain-root rule; placeholder allowlist accepts only whole placeholder forms; CI scans CLAUDE.md and AGENTS.md.
+- Files touched: plugins/project-brain/hooks/brain-files.mjs, plugins/project-brain/lib/brain-scan.mjs, plugins/project-brain/lib/brain-check.mjs (+ generated template copies), tests/.
+- Decisions: a brain is only a folder named docs holding brain.yaml and INDEX.md, in both hook and CI.
+- Follow-ups: none.

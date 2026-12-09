@@ -160,13 +160,13 @@ export function runCheck({ root = ".", write = false, today = new Date() } = {})
       if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(full); }
       else if (e.isFile()) {
         if (e.name.endsWith(".md")) mdFiles.push(full);
-        else if (e.name === "brain.yaml" && fs.existsSync(path.join(dir, "INDEX.md"))) brainYamls.push(full);
+        else if (e.name === "brain.yaml" && path.basename(dir) === "docs" && fs.existsSync(path.join(dir, "INDEX.md"))) brainYamls.push(full);
       }
     }
   })(ROOT);
 
   if (!brainYamls.length) {
-    err(path.join(ROOT, "docs", "brain.yaml"), "no project brain found (needs <brain>/brain.yaml next to <brain>/INDEX.md); run /project-brain:setup");
+    err(path.join(ROOT, "docs", "brain.yaml"), "no project brain found (needs docs/brain.yaml next to docs/INDEX.md); run /project-brain:setup");
     return { errors, warnings, changed, brains: [], docCount: 0, cardCount: 0 };
   }
 
@@ -221,6 +221,14 @@ export function runCheck({ root = ".", write = false, today = new Date() } = {})
   }
 
   // repo-level files
+  // Instruction files are guarded by the secret-guard hook, so CI scans them too.
+  const instructionFiles = mdFiles.filter((f) => ["CLAUDE.md", "AGENTS.md"].includes(path.basename(f)));
+  for (const f of instructionFiles) {
+    for (const hit of scanText(normalize(readSafe(f)))) {
+      const msg = `possible ${hit.label} on line ${hit.line} (${hit.sample}): ${hit.kind === "secret" ? "never store secrets here" : "no personal data here"}`;
+      if (hit.severity === "error") err(f, msg); else warn(f, msg);
+    }
+  }
   const claudeMd = path.join(ROOT, "CLAUDE.md");
   if (fs.existsSync(claudeMd)) {
     const n = normalize(readSafe(claudeMd)).split("\n").length;

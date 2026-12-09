@@ -2,6 +2,7 @@
 // because a Required plugin's hooks run in every session of every developer.
 import fs from "node:fs";
 import path from "node:path";
+import { parseFrontmatter } from "../lib/brain-check.mjs";
 
 export async function readHookInput() {
   let raw = "";
@@ -9,11 +10,11 @@ export async function readHookInput() {
   return JSON.parse(raw || "{}");
 }
 
-/** Nearest ancestor that holds docs/brain.yaml, or null. */
+/** Nearest ancestor holding docs/brain.yaml AND docs/INDEX.md (the checker's rule), or null. */
 export function findBrainRoot(file) {
   let dir = path.dirname(path.resolve(file));
   for (let i = 0; i < 40; i++) {
-    if (fs.existsSync(path.join(dir, "docs", "brain.yaml"))) return dir;
+    if (fs.existsSync(path.join(dir, "docs", "brain.yaml")) && fs.existsSync(path.join(dir, "docs", "INDEX.md"))) return dir;
     const parent = path.dirname(dir);
     if (parent === dir) return null;
     dir = parent;
@@ -43,7 +44,10 @@ export function isBrainFile(file, brainRoot, newText = "") {
   if (base === "README.md") {
     let current = "";
     try { current = fs.readFileSync(abs, "utf8"); } catch { /* new file */ }
-    return /^type:\s*component\s*$/m.test(current) || /^type:\s*component\s*$/m.test(newText);
+    // Same parser as brain-check.mjs, so quoting, CRLF or a BOM cannot make the hook and CI disagree.
+    // Also treat any README whose new text mentions "type" + "component" in frontmatter as a card.
+    return parseFrontmatter(current)?.type === "component" || parseFrontmatter(newText)?.type === "component"
+      || /^\s*type\s*:\s*["']?component["']?\s*$/m.test(newText);
   }
   return false;
 }

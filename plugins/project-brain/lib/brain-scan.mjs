@@ -16,7 +16,8 @@ const SECRET_PATTERNS = [
 
 // key = value assignments with a real-looking value
 const ASSIGNMENT = /\b(password|passwd|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?token|auth[_-]?token|connection[_-]?string)\b\s*[:=]\s*["']?([^\s"'`|]{6,})/gi;
-const PLACEHOLDER_VALUE = /^(<.*>|\$\{?.*|\*+|x{3,}.*|your[-_].*|changeme|example.*|placeholder|redacted|\.\.\.|n\/a|none|null|tbd|todo)$/i;
+// Whole known placeholder forms only; no free text after a prefix (so "example-RealSecret1" is still flagged).
+const PLACEHOLDER_VALUE = /^(<[^<>]{1,60}>|\$\{[A-Za-z0-9_]{1,60}\}|\$[A-Za-z0-9_]{1,60}|\*+|x+|X+|your[-_][a-z_-]{1,40}|changeme|example|placeholder|redacted|\.\.\.|n\/a|none|null|tbd|todo)$/i;
 
 const EMAIL = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
 const EMAIL_ALLOW = /(@example\.(com|org|net)$|^noreply@|^no-reply@|@users\.noreply\.github\.com$|^git@)/i;

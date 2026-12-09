@@ -205,3 +205,24 @@ test("no brain at all is a clear error", () => {
   const res = check(repo({}));
   assert.match(msgs(res.errors), /no project brain found/);
 });
+
+test("placeholder allowlist only accepts whole placeholder forms", () => {
+  const hit = (s) => scanText(s).some((f) => f.kind === "secret");
+  assert.equal(hit("password=example-RealSecret123"), true);
+  assert.equal(hit("api_key: your-key-AbC123xyz!!"), true);
+  assert.equal(hit("password=${DB_PASSWORD}"), false);
+  assert.equal(hit("api_key: <from vault>"), false);
+  assert.equal(hit("secret=********"), false);
+});
+
+test("CI scans CLAUDE.md and AGENTS.md like the hook does", () => {
+  const root = repo({ ...brainFiles(), "CLAUDE.md": "# app\nAPI_KEY=sk-ant-abcdefghijklmnopqrstuvwx\n", "apps/web/AGENTS.md": "contact jane@client.com\n" });
+  const out = msgs(check(root).errors);
+  assert.match(out, /CLAUDE\.md: possible API key/);
+  assert.match(out, /apps\/web\/AGENTS\.md: possible email address/);
+});
+
+test("a brain.yaml outside a docs folder is not a brain (same rule as the hooks)", () => {
+  const root = repo({ ...brainFiles(), "notes/brain.yaml": "x: 1\n", "notes/INDEX.md": "# not a brain\n" });
+  assert.equal(check(root).brains.length, 1);
+});

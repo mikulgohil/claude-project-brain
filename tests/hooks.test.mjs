@@ -76,3 +76,11 @@ test("brain-validate is silent for clean brain files", () => {
   fs.writeFileSync(ok, "---\ntitle: H\ntype: guide\nowner: x\nlast_reviewed: 2026-12-01\n---\n# H\n");
   assert.equal(run("brain-validate.mjs", write(ok, "")).status, 0);
 });
+
+test("secret-guard treats a quoted or CRLF component card exactly like the checker does", () => {
+  const root = brainRepo();
+  const cardFile = path.join(root, "src/components/Q/README.md");
+  fs.mkdirSync(path.dirname(cardFile), { recursive: true });
+  const content = `---\r\ntitle: Q\r\ntype: "component"\r\n---\r\n${SECRET}\r\n`;
+  assert.equal(run("secret-guard.mjs", write(cardFile, content)).status, 2);
+});
