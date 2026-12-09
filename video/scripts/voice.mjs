@@ -53,7 +53,7 @@ for (const s of scenes) {
   }
   const seconds = duration(file);
   // Captions: split into sentences, timed in proportion to their length (the voice reads at a steady pace).
-  const sentences = s.text.match(/[^.!?]+[.!?]+(\s|$)/g)?.map((x) => x.trim()) ?? [s.text];
+  const sentences = s.text.match(/[^.!?]+[.!?]+["'\u201d\u2019)]*(\s|$)/g)?.map((x) => x.trim()) ?? [s.text];
   const total = sentences.reduce((n, x) => n + x.length, 0);
   let t = 0;
   const captions = sentences.map((x) => {

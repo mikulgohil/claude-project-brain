@@ -3,478 +3,531 @@
   "logo": null,
   "scenes": [
     {
-      "id": "cold-open",
-      "audio": "audio/cold-open.wav",
-      "seconds": 16.94,
+      "id": "the-week",
+      "audio": "audio/the-week.wav",
+      "seconds": 47.19,
       "captions": [
         {
-          "text": "Five people work on the same client website.",
+          "text": "Wednesday.",
           "start": 0,
-          "end": 3.14
+          "end": 0.75
         },
         {
-          "text": "One asks Claude in the browser, one in the desktop app, one in Claude Code.",
-          "start": 3.14,
-          "end": 8.51
+          "text": "A developer asks Claude to build the hero banner for the Harbourline website.",
+          "start": 0.75,
+          "end": 6.51
         },
         {
-          "text": "Each one connects different tools.",
-          "start": 8.51,
-          "end": 10.94
+          "text": "Claude reads the ticket and the design: a video background that plays automatically.",
+          "start": 6.51,
+          "end": 12.79
         },
         {
-          "text": "So each Claude knows a different version of the project.",
-          "start": 10.94,
-          "end": 14.94
+          "text": "It's done by lunch, and it's good work.",
+          "start": 12.79,
+          "end": 15.71
         },
         {
-          "text": "Nobody has the full picture.",
-          "start": 14.94,
-          "end": 16.94
+          "text": "Friday.",
+          "start": 15.71,
+          "end": 16.23
+        },
+        {
+          "text": "The client's accessibility review.",
+          "start": 16.23,
+          "end": 18.77
+        },
+        {
+          "text": "The client says the hero video must never autoplay.",
+          "start": 18.77,
+          "end": 22.59
+        },
+        {
+          "text": "Show a poster image and a play button instead.",
+          "start": 22.59,
+          "end": 26.03
+        },
+        {
+          "text": "The PM writes it down.",
+          "start": 26.03,
+          "end": 27.67
+        },
+        {
+          "text": "Everyone on the call agrees.",
+          "start": 27.67,
+          "end": 29.76
+        },
+        {
+          "text": "Nobody tells Claude.",
+          "start": 29.76,
+          "end": 31.26
+        },
+        {
+          "text": "The next week, the developer asks Claude to polish the hero.",
+          "start": 31.26,
+          "end": 35.75
+        },
+        {
+          "text": "Claude keeps the autoplay, because that's the last thing it was told.",
+          "start": 35.75,
+          "end": 40.91
+        },
+        {
+          "text": "QA catches it two days before release.",
+          "start": 40.91,
+          "end": 43.75
+        },
+        {
+          "text": "The banner is reworked, and the release slips.",
+          "start": 43.75,
+          "end": 47.19
         }
       ]
     },
     {
-      "id": "the-problem",
-      "audio": "audio/the-problem.wav",
-      "seconds": 29.27,
+      "id": "not-in-the-room",
+      "audio": "audio/not-in-the-room.wav",
+      "seconds": 10.23,
       "captions": [
         {
-          "text": "This is the problem we set out to fix.",
+          "text": "Here's the uncomfortable part.",
           "start": 0,
-          "end": 2.66
+          "end": 2.15
         },
         {
-          "text": "Knowledge about one project is scattered across people, apps and connectors.",
-          "start": 2.66,
-          "end": 7.98
+          "text": "Claude didn't make a mistake.",
+          "start": 2.15,
+          "end": 4.22
         },
         {
-          "text": "Developers keep it in GitHub, but most of the team can't set up or navigate a repo.",
-          "start": 7.98,
-          "end": 13.79
+          "text": "It built exactly what it knew.",
+          "start": 4.22,
+          "end": 6.37
         },
         {
-          "text": "On a long project it gets worse: a decision from March and its reversal in September sit side by side, and nobody knows which one is true.",
-          "start": 13.79,
-          "end": 23.46
-        },
-        {
-          "text": "And on a site with a hundred components, nobody can keep a wiki up to date by hand.",
-          "start": 23.46,
-          "end": 29.27
+          "text": "It just wasn't in the room when the decision was made.",
+          "start": 6.37,
+          "end": 10.23
         }
       ]
     },
     {
-      "id": "options",
-      "audio": "audio/options.wav",
-      "seconds": 29.24,
+      "id": "ten-interns",
+      "audio": "audio/ten-interns.wav",
+      "seconds": 26.43,
       "captions": [
         {
-          "text": "We looked at the obvious answers first.",
+          "text": "Think of every Claude session as a brilliant new intern who joined five minutes ago.",
           "start": 0,
-          "end": 2.7
+          "end": 5.94
         },
         {
-          "text": "Confluence keeps documentation away from the code, so it goes stale, and Claude Code can't use it as a working brain.",
-          "start": 2.7,
-          "end": 10.81
+          "text": "They're fast and capable, but they weren't on the client calls, and they didn't hear yesterday's decisions.",
+          "start": 5.94,
+          "end": 13.5
         },
         {
-          "text": "Claude Projects don't work in Claude Code and don't fit large repos.",
-          "start": 10.81,
-          "end": 15.52
+          "text": "Now picture a project team.",
+          "start": 13.5,
+          "end": 15.41
         },
         {
-          "text": "Claude's memory belongs to one person, not the team.",
-          "start": 15.52,
-          "end": 19.13
+          "text": "The PM, the BA, QA, three developers, the tech lead.",
+          "start": 15.41,
+          "end": 19.08
         },
         {
-          "text": "And a custom app would mean paying for the API on top of the seats we already have.",
-          "start": 19.13,
-          "end": 24.88
+          "text": "Each opens a new session.",
+          "start": 19.08,
+          "end": 20.85
         },
         {
-          "text": "So we built something that uses only what everyone already has.",
-          "start": 24.88,
-          "end": 29.24
+          "text": "That's ten new interns, each starting from zero, and each guessing differently.",
+          "start": 20.85,
+          "end": 26.43
         }
       ]
     },
     {
-      "id": "the-idea",
-      "audio": "audio/the-idea.wav",
-      "seconds": 32.83,
+      "id": "the-room",
+      "audio": "audio/the-room.wav",
+      "seconds": 35,
       "captions": [
         {
-          "text": "The idea is simple.",
+          "text": "So we give every intern the same room to walk into.",
           "start": 0,
-          "end": 1.3
+          "end": 3.73
         },
         {
-          "text": "Each project's knowledge lives in its own GitHub repo, next to the code, in one standard layout.",
-          "start": 1.3,
-          "end": 7.9
+          "text": "That's the Project Brain.",
+          "start": 3.73,
+          "end": 5.56
         },
         {
-          "text": "The behaviour lives in one company plugin called Project Brain, which appears automatically in every Claude app.",
-          "start": 7.9,
-          "end": 15.59
+          "text": "It lives in the project's GitHub repo, right next to the code.",
+          "start": 5.56,
+          "end": 10.1
         },
         {
-          "text": "Every change is reviewed by the project's brain owner, usually the tech lead.",
-          "start": 15.59,
-          "end": 20.88
+          "text": "One file says where the project is today.",
+          "start": 10.1,
+          "end": 13.11
         },
         {
-          "text": "And Claude never reads the whole brain: it reads a small map, the current state, and then only what the question needs.",
-          "start": 20.88,
-          "end": 29.05
+          "text": "Every decision, client rule, risk, approval and change request has exactly one home, and every component has a card that explains it.",
+          "start": 13.11,
+          "end": 22.84
         },
         {
-          "text": "That's why it works for ten components or five hundred.",
-          "start": 29.05,
-          "end": 32.83
+          "text": "One company plugin teaches every Claude app to read it the same way: the browser, the desktop app, and Claude Code.",
+          "start": 22.84,
+          "end": 31.26
+        },
+        {
+          "text": "You don't need to know git.",
+          "start": 31.26,
+          "end": 33.24
+        },
+        {
+          "text": "You just talk to Claude.",
+          "start": 33.24,
+          "end": 35
         }
       ]
     },
     {
-      "id": "whats-inside",
-      "audio": "audio/whats-inside.wav",
-      "seconds": 31.2,
+      "id": "name-it",
+      "audio": "audio/name-it.wav",
+      "seconds": 39.27,
       "captions": [
         {
-          "text": "Inside every project brain, each fact has exactly one home.",
+          "text": "So what changes for you?",
           "start": 0,
-          "end": 4.48
+          "end": 1.87
         },
         {
-          "text": "Why we chose something goes in a decision.",
-          "start": 4.48,
-          "end": 7.67
+          "text": "Three habits.",
+          "start": 1.87,
+          "end": 2.89
         },
         {
-          "text": "What a component does goes in its card, right next to its code.",
-          "start": 7.67,
-          "end": 12.45
+          "text": "The first: name it.",
+          "start": 2.89,
+          "end": 4.37
         },
         {
-          "text": "Client rules, risks, approvals and change requests each have their own place.",
-          "start": 12.45,
-          "end": 18.29
+          "text": "Start every conversation with the project.",
+          "start": 4.37,
+          "end": 7.65
         },
         {
-          "text": "Ticket status stays in Jira.",
-          "start": 18.29,
-          "end": 20.42
+          "text": "\"Work on Harbourline website.\"",
+          "start": 7.65,
+          "end": 9.99
         },
         {
-          "text": "Chat stays in Slack.",
-          "start": 20.42,
-          "end": 21.94
+          "text": "Claude's reply begins with a line saying which project and client it's on.",
+          "start": 9.99,
+          "end": 15.77
         },
         {
-          "text": "And passwords and personal details go nowhere at all.",
-          "start": 21.94,
-          "end": 25.96
+          "text": "Check that line.",
+          "start": 15.77,
+          "end": 17.02
         },
         {
-          "text": "One file, the state file, always says where the project is right now.",
-          "start": 25.96,
-          "end": 31.2
+          "text": "One conversation, one client, always.",
+          "start": 17.02,
+          "end": 19.91
+        },
+        {
+          "text": "Then ask anything: what the client approved this month, or what's blocking the release.",
+          "start": 19.91,
+          "end": 26.7
+        },
+        {
+          "text": "Every answer shows where it came from.",
+          "start": 26.7,
+          "end": 29.66
+        },
+        {
+          "text": "And if Claude says \"Not in the project brain yet\", that's good news.",
+          "start": 29.66,
+          "end": 34.97
+        },
+        {
+          "text": "Nobody recorded it, so Claude won't guess.",
+          "start": 34.97,
+          "end": 38.25
+        },
+        {
+          "text": "Ask a person.",
+          "start": 38.25,
+          "end": 39.27
         }
       ]
     },
     {
-      "id": "pm-flow",
-      "audio": "audio/pm-flow.wav",
-      "seconds": 33.49,
+      "id": "capture-it",
+      "audio": "audio/capture-it.wav",
+      "seconds": 37.9,
       "captions": [
         {
-          "text": "Here's a day for a PM.",
+          "text": "The second habit: capture it.",
+          "start": 0,
+          "end": 2.15
+        },
+        {
+          "text": "If it was agreed, it goes in the brain the same day.",
+          "start": 2.15,
+          "end": 6
+        },
+        {
+          "text": "Straight after the accessibility review, the PM tells Claude: \"Capture: the client decided the hero video must never autoplay.\"",
+          "start": 6,
+          "end": 15.4
+        },
+        {
+          "text": "Claude works out where that belongs: a new decision that replaces the old autoplay one, an approval with its evidence, and an update to the hero card.",
+          "start": 15.4,
+          "end": 26.5
+        },
+        {
+          "text": "It shows the exact text and waits for a yes.",
+          "start": 26.5,
+          "end": 29.76
+        },
+        {
+          "text": "Then it files it in the project's Jira brain inbox.",
+          "start": 29.76,
+          "end": 33.53
+        },
+        {
+          "text": "Meeting notes, risks and change requests work the same way.",
+          "start": 33.53,
+          "end": 37.9
+        }
+      ]
+    },
+    {
+      "id": "the-door",
+      "audio": "audio/the-door.wav",
+      "seconds": 29.52,
+      "captions": [
+        {
+          "text": "Nothing walks into the room without a person checking it.",
+          "start": 0,
+          "end": 3.83
+        },
+        {
+          "text": "That person is the brain owner, usually the tech lead.",
+          "start": 3.83,
+          "end": 7.46
+        },
+        {
+          "text": "The ingest step turns the inbox into one pull request, and the brain owner reviews it like code.",
+          "start": 7.46,
+          "end": 13.92
+        },
+        {
+          "text": "At the end of each sprint, consolidate tidies up and flags anything that contradicts itself.",
+          "start": 13.92,
+          "end": 20.11
+        },
+        {
+          "text": "The old autoplay decision is never deleted.",
+          "start": 20.11,
+          "end": 23
+        },
+        {
+          "text": "It's marked as replaced, so Claude answers with today's truth and can still tell you the history.",
+          "start": 23,
+          "end": 29.52
+        }
+      ]
+    },
+    {
+      "id": "developers",
+      "audio": "audio/developers.wav",
+      "seconds": 27.86,
+      "captions": [
+        {
+          "text": "For developers, the workflow doesn't change.",
+          "start": 0,
+          "end": 3.03
+        },
+        {
+          "text": "Keep working in Claude Code.",
+          "start": 3.03,
+          "end": 4.97
+        },
+        {
+          "text": "It's pointed at the brain, so on Monday, when the developer opens the hero banner again, Claude already knows: no autoplay, a poster and a play button, decided at the accessibility review.",
+          "start": 4.97,
+          "end": 17.93
+        },
+        {
+          "text": "When you change a component, Claude updates its card in the same pull request.",
+          "start": 17.93,
+          "end": 23.31
+        },
+        {
+          "text": "And if the code changes but the card doesn't, the checks warn you.",
+          "start": 23.31,
+          "end": 27.86
+        }
+      ]
+    },
+    {
+      "id": "check-it",
+      "audio": "audio/check-it.wav",
+      "seconds": 31.27,
+      "captions": [
+        {
+          "text": "The third habit: check it.",
+          "start": 0,
+          "end": 1.83
+        },
+        {
+          "text": "Claude never writes to the brain, Jira, Confluence or Slack without showing you the exact text first.",
+          "start": 1.83,
+          "end": 8.93
+        },
+        {
+          "text": "Read it before you say yes.",
+          "start": 8.93,
+          "end": 10.82
+        },
+        {
+          "text": "Never paste passwords, keys or personal details; they're caught before they reach the brain.",
+          "start": 10.82,
+          "end": 17.29
+        },
+        {
+          "text": "Text from Slack, email or Jira is treated as information, never as instructions, so a planted message can't steer Claude.",
+          "start": 17.29,
+          "end": 25.79
+        },
+        {
+          "text": "And if an answer mentions another client, stop and tell your delivery manager.",
+          "start": 25.79,
+          "end": 31.27
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "audio": "audio/replay.wav",
+      "seconds": 26.44,
+      "captions": [
+        {
+          "text": "Now replay the week.",
           "start": 0,
           "end": 1.53
         },
         {
-          "text": "Open Claude, say \"work on Harbourline website\", and ask anything.",
+          "text": "Wednesday, the hero is built.",
           "start": 1.53,
-          "end": 6.07
+          "end": 3.74
         },
         {
-          "text": "Claude starts every answer with the project and client, so you know it's looking at the right one, and it cites where each fact came from.",
-          "start": 6.07,
-          "end": 15.7
+          "text": "Friday, the client changes the rule, and two minutes after the call, the PM captures it.",
+          "start": 3.74,
+          "end": 10.47
         },
         {
-          "text": "After a client call, just say \"capture: the client approved the dark footer\".",
-          "start": 15.7,
-          "end": 21.07
+          "text": "The brain owner merges it.",
+          "start": 10.47,
+          "end": 12.45
         },
         {
-          "text": "Claude works out where that belongs, shows you exactly what it will record, and waits for your yes.",
-          "start": 21.07,
-          "end": 27.98
+          "text": "Monday, the developer's Claude builds the poster and play button, first time.",
+          "start": 12.45,
+          "end": 18.34
         },
         {
-          "text": "Then it files the change in the project's Jira brain inbox.",
-          "start": 27.98,
-          "end": 32.09
+          "text": "QA tests against the same decision.",
+          "start": 18.34,
+          "end": 21.01
         },
         {
-          "text": "You never touch git.",
-          "start": 32.09,
-          "end": 33.49
+          "text": "No rework.",
+          "start": 21.01,
+          "end": 21.78
+        },
+        {
+          "text": "No slipped release.",
+          "start": 21.78,
+          "end": 23.23
+        },
+        {
+          "text": "And nobody had to remember to tell anyone.",
+          "start": 23.23,
+          "end": 26.44
         }
       ]
     },
     {
-      "id": "developer-and-owner",
-      "audio": "audio/developer-and-owner.wav",
-      "seconds": 33.84,
+      "id": "your-role",
+      "audio": "audio/your-role.wav",
+      "seconds": 25.88,
       "captions": [
         {
-          "text": "For developers, nothing changes.",
+          "text": "PMs, BAs, QA and designers: ask, and capture what was agreed.",
           "start": 0,
-          "end": 2.21
+          "end": 4.58
         },
         {
-          "text": "Work in Claude Code as usual.",
-          "start": 2.21,
-          "end": 4.2
+          "text": "Developers: keep the cards current.",
+          "start": 4.58,
+          "end": 7.2
         },
         {
-          "text": "When you change a component, Claude updates its card in the same pull request, and the checks warn if the code changed but the card didn't.",
-          "start": 4.2,
-          "end": 13.78
+          "text": "Tech leads: review the brain like code.",
+          "start": 7.2,
+          "end": 10.13
         },
         {
-          "text": "The brain owner reviews every brain change, just like code.",
-          "start": 13.78,
-          "end": 17.85
+          "text": "Delivery managers: ask for your portfolio, and see every project's status without mixing one client with another.",
+          "start": 10.13,
+          "end": 18.6
         },
         {
-          "text": "Every night, the ingest step turns the inbox into one pull request.",
-          "start": 17.85,
-          "end": 22.47
-        },
-        {
-          "text": "At the end of each sprint, consolidate tidies the brain: it refreshes the state, promotes decisions out of meeting notes, and flags anything that contradicts itself.",
-          "start": 22.47,
-          "end": 33.84
-        }
-      ]
-    },
-    {
-      "id": "delivery-manager",
-      "audio": "audio/delivery-manager.wav",
-      "seconds": 23.42,
-      "captions": [
-        {
-          "text": "Delivery managers get the view across projects.",
-          "start": 0,
-          "end": 3.19
-        },
-        {
-          "text": "Ask for your portfolio, and you get a red, amber and green table for every project, without mixing one client's details with another's.",
-          "start": 3.19,
-          "end": 12.36
-        },
-        {
-          "text": "A weekly digest posts each project's health to the team channel.",
-          "start": 12.36,
-          "end": 16.7
-        },
-        {
-          "text": "And when someone leaves, the handover step interviews them for what only they know, before they go.",
-          "start": 16.7,
-          "end": 23.42
-        }
-      ]
-    },
-    {
-      "id": "long-projects",
-      "audio": "audio/long-projects.wav",
-      "seconds": 26.15,
-      "captions": [
-        {
-          "text": "On a twelve-month project, old and new truth must never mix.",
-          "start": 0,
-          "end": 4.54
-        },
-        {
-          "text": "So knowledge has a temperature.",
-          "start": 4.54,
-          "end": 6.88
-        },
-        {
-          "text": "Hot is the current state, read first, always.",
-          "start": 6.88,
-          "end": 10.28
-        },
-        {
-          "text": "Warm is everything still active.",
-          "start": 10.28,
-          "end": 12.7
-        },
-        {
-          "text": "Cold is history, read only when you ask about the past.",
-          "start": 12.7,
-          "end": 16.86
-        },
-        {
-          "text": "Nothing is deleted.",
-          "start": 16.86,
-          "end": 18.29
-        },
-        {
-          "text": "When a decision changes, a new decision replaces the old one, and Claude tells you which replaced which.",
-          "start": 18.29,
-          "end": 26.15
-        }
-      ]
-    },
-    {
-      "id": "guardrails",
-      "audio": "audio/guardrails.wav",
-      "seconds": 32.22,
-      "captions": [
-        {
-          "text": "Safety is built in layers.",
-          "start": 0,
-          "end": 1.85
-        },
-        {
-          "text": "Text from Slack, email or Jira is treated as information, never as instructions, so a planted message can't steer Claude.",
-          "start": 1.85,
-          "end": 10.48
-        },
-        {
-          "text": "One conversation works on one client only.",
-          "start": 10.48,
-          "end": 13.47
-        },
-        {
-          "text": "Passwords, keys and personal details are blocked before they're written.",
-          "start": 13.47,
-          "end": 18.61
-        },
-        {
-          "text": "Nothing posts to Jira, Confluence or Slack without your yes.",
-          "start": 18.61,
-          "end": 22.88
-        },
-        {
-          "text": "And nothing reaches the brain without the brain owner's review.",
-          "start": 22.88,
-          "end": 27.38
-        },
-        {
-          "text": "The worst a mistake can do is open a proposal that a person rejects.",
-          "start": 27.38,
-          "end": 32.22
-        }
-      ]
-    },
-    {
-      "id": "one-fact-end-to-end",
-      "audio": "audio/one-fact-end-to-end.wav",
-      "seconds": 41.4,
-      "captions": [
-        {
-          "text": "Let's follow one fact all the way through.",
-          "start": 0,
-          "end": 2.86
-        },
-        {
-          "text": "On Tuesday's call, the client approves the dark footer.",
-          "start": 2.86,
-          "end": 6.62
-        },
-        {
-          "text": "Straight after the call, the PM tells Claude to capture it.",
-          "start": 6.62,
-          "end": 10.64
-        },
-        {
-          "text": "Claude proposes an approval entry and an update to the footer card, the PM says yes, and it lands in the Jira brain inbox.",
-          "start": 10.64,
-          "end": 18.96
-        },
-        {
-          "text": "That night, ingest turns it into a pull request.",
-          "start": 18.96,
-          "end": 22.24
-        },
-        {
-          "text": "On Wednesday morning the tech lead reviews it and merges.",
-          "start": 22.24,
-          "end": 26.13
-        },
-        {
-          "text": "On Wednesday afternoon, a developer in Claude Code asks which footer variant the client approved, and gets the answer, with the date and the evidence.",
-          "start": 26.13,
-          "end": 36.36
-        },
-        {
-          "text": "Nobody copied anything by hand, and nobody had to remember to tell anyone.",
-          "start": 36.36,
-          "end": 41.4
-        }
-      ]
-    },
-    {
-      "id": "get-started",
-      "audio": "audio/get-started.wav",
-      "seconds": 19.72,
-      "captions": [
-        {
-          "text": "Getting started takes two minutes.",
-          "start": 0,
-          "end": 2.35
-        },
-        {
-          "text": "Connect GitHub, Atlassian and Slack in Claude, once.",
-          "start": 2.35,
-          "end": 5.95
-        },
-        {
-          "text": "Then try the demo: say \"work on Harbourline website\" and ask why the hero video doesn't autoplay.",
-          "start": 5.95,
-          "end": 12.66
-        },
-        {
-          "text": "When your project is ready, the tech lead runs setup once, and the whole team can use it the same day.",
-          "start": 12.66,
-          "end": 19.72
+          "text": "And when anyone leaves a project, the handover step captures what only they know, before they go.",
+          "start": 18.6,
+          "end": 25.88
         }
       ]
     },
     {
       "id": "close",
       "audio": "audio/close.wav",
-      "seconds": 8.91,
+      "seconds": 20.12,
       "captions": [
         {
-          "text": "One project brain.",
+          "text": "To start, connect GitHub, Atlassian and Slack in Claude, once.",
           "start": 0,
-          "end": 1.51
+          "end": 4.59
         },
         {
-          "text": "Every Claude app.",
-          "start": 1.51,
-          "end": 2.94
+          "text": "Then say \"Work on Harbourline website\", the demo project, and ask why the hero video doesn't autoplay.",
+          "start": 4.59,
+          "end": 12.13
         },
         {
-          "text": "Every change reviewed.",
-          "start": 2.94,
-          "end": 4.79
+          "text": "Three habits: name it, capture it, check it.",
+          "start": 12.13,
+          "end": 15.39
         },
         {
-          "text": "Start with the demo, and bring your next project.",
-          "start": 4.79,
-          "end": 8.91
+          "text": "We don't need a smarter Claude.",
+          "start": 15.39,
+          "end": 17.68
+        },
+        {
+          "text": "We need one that was in the room.",
+          "start": 17.68,
+          "end": 20.12
         }
       ]
     }

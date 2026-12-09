@@ -57,3 +57,9 @@
 - Files touched: video/ (SCRIPT.md, README.md, scripts/, src/, package.json), docs/STATUS.md.
 - Decisions: narration source is video/SCRIPT.md; fonts and audio WAVs are not committed; no logo redraw, a placeholder slot until the official file arrives.
 - Follow-ups: ElevenLabs voice, music, official logo (docs/STATUS.md V1 to V4).
+
+## 2026-12-09 (local) - training video v2 redesign
+- Summary: Rebuilt the video after review ("animated slides, too much text, no story"): 4:5 portrait, story first (the Harbourline hero banner built wrong because Claude was not in the room), then three habits (name it, capture it, check it), a replay of the same week, roles and close. Official Horizontal logo on a black cover and end card. Fixed a caption splitter bug that silently dropped sentences ending in a closing quote.
+- Files touched: video/SCRIPT.md, video/src/{kit,Video,Root,scenes}.tsx, video/src/timing.json, video/scripts/{voice,stills}.mjs, video/public/logo-{white,black}.svg, video/package.json, video/README.md, docs/STATUS.md.
+- Decisions: motion rules from the iart-ai remotion-video and kinetic-typography skills (read, not installed): few words per beat set large, mask reveals, no chrome, verify with per-beat contact sheets before a full render. Room motif = two mirrored lively-lines quarter rings over the rectangle; Claude = Cobalt intern.
+- Follow-ups: ElevenLabs voice, music, review v2 (docs/STATUS.md V1, V2, V4).

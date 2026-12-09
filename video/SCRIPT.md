@@ -1,118 +1,112 @@
-# Project Brain training video: script and storyboard
+# Project Brain training video: script and storyboard (v2)
 
-Audience: delivery teams who will use the Project Brain (PMs, BAs, QA, designers, developers, tech leads, delivery managers).
-Length: about 6.5 to 8 minutes, depending on the voice.
-Look: Horizontal brand (Modern Era, black, white, grays; Radiant Cobalt, Neon Petal and Fireburst as accents).
-Voice: open-source placeholder now; ElevenLabs voice and music later. Each scene's length follows its narration, so a new voice re-times the video automatically.
+Audience: delivery teams (PMs, BAs, QA, designers, developers, tech leads, delivery managers).
+Format: 4:5 portrait (1080 x 1350). Length: about 6 to 7.5 minutes depending on the voice.
+Running story: the Harbourline hero banner (matches the demo project's decisions 0007 and 0019).
+Metaphor: every Claude session is a brilliant new intern; the Project Brain is the room every intern walks into.
+Three habits taught: Name it. Capture it. Check it.
+Voice: open-source placeholder now; ElevenLabs voice and music later. Each scene's length follows its narration.
 
-Each scene has an id. Narration is what is spoken; Picture is what animates.
-
----
-
-## 1. cold-open (about 25 s)
-
-**Narration**
-Five people work on the same client website. One asks Claude in the browser, one in the desktop app, one in Claude Code. Each one connects different tools. So each Claude knows a different version of the project. Nobody has the full picture.
-
-**Picture**
-Five role cards appear (PM, BA, QA, developer, tech lead), each with its own small Claude window. Thin lines to different tools (Jira, Confluence, Slack, GitHub) form a tangle. Each window shows a different answer to the same question.
-
-## 2. the-problem (about 45 s)
-
-**Narration**
-This is the problem we set out to fix. Knowledge about one project is scattered across people, apps and connectors. Developers keep it in GitHub, but most of the team can't set up or navigate a repo. On a long project it gets worse: a decision from March and its reversal in September sit side by side, and nobody knows which one is true. And on a site with a hundred components, nobody can keep a wiki up to date by hand.
-
-**Picture**
-Four short problem cards build one by one: scattered knowledge, GitHub for developers only, old and new truth mixed (a March card and a September card overlapping), a hundred component tiles nobody can document.
-
-## 3. options (about 40 s)
-
-**Narration**
-We looked at the obvious answers first. Confluence keeps documentation away from the code, so it goes stale, and Claude Code can't use it as a working brain. Claude Projects don't work in Claude Code and don't fit large repos. Claude's memory belongs to one person, not the team. And a custom app would mean paying for the API on top of the seats we already have. So we built something that uses only what everyone already has.
-
-**Picture**
-Four option tiles, each crossed out with its one-line reason: Confluence, Claude Projects, Claude memory, custom app. Last line lands: "Use what everyone already has."
-
-## 4. the-idea (about 45 s)
-
-**Narration**
-The idea is simple. Each project's knowledge lives in its own GitHub repo, next to the code, in one standard layout. The behaviour lives in one company plugin called Project Brain, which appears automatically in every Claude app. Every change is reviewed by the project's brain owner, usually the tech lead. And Claude never reads the whole brain: it reads a small map, the current state, and then only what the question needs. That's why it works for ten components or five hundred.
-
-**Picture**
-The metro map draws itself: the repo hub in the centre, four lines arriving. Labels: knowledge in the repo, behaviour in the plugin, every change reviewed, read only what is needed.
-
-## 5. whats-inside (about 50 s)
-
-**Narration**
-Inside every project brain, each fact has exactly one home. Why we chose something goes in a decision. What a component does goes in its card, right next to its code. Client rules, risks, approvals and change requests each have their own place. Ticket status stays in Jira. Chat stays in Slack. And passwords and personal details go nowhere at all. One file, the state file, always says where the project is right now.
-
-**Picture**
-A folder tree unfolds. As each item is spoken, a fact chip flies into its home: decision, component card, business rule, RAID log, approvals, change request. Jira and Slack chips bounce off with "linked, not copied". A key icon is blocked. The state file glows.
-
-## 6. pm-flow (about 55 s)
-
-**Narration**
-Here's a day for a PM. Open Claude, say "work on Harbourline website", and ask anything. Claude starts every answer with the project and client, so you know it's looking at the right one, and it cites where each fact came from. After a client call, just say "capture: the client approved the dark footer". Claude works out where that belongs, shows you exactly what it will record, and waits for your yes. Then it files the change in the project's Jira brain inbox. You never touch git.
-
-**Picture**
-A chat window: the PM's message, Claude's reply with the "Working on" line and source chips. Then the capture: proposed files appear, a "yes" bubble, and a ticket slides into a Jira inbox column.
-
-## 7. developer-and-owner (about 55 s)
-
-**Narration**
-For developers, nothing changes. Work in Claude Code as usual. When you change a component, Claude updates its card in the same pull request, and the checks warn if the code changed but the card didn't. The brain owner reviews every brain change, just like code. Every night, the ingest step turns the inbox into one pull request. At the end of each sprint, consolidate tidies the brain: it refreshes the state, promotes decisions out of meeting notes, and flags anything that contradicts itself.
-
-**Picture**
-A pull request card with two files: code and card, both ticked. A drift warning flashes on a second PR where only code changed. The inbox empties into one PR with the owner's approval stamp. A sprint marker triggers the consolidate sweep.
-
-## 8. delivery-manager (about 35 s)
-
-**Narration**
-Delivery managers get the view across projects. Ask for your portfolio, and you get a red, amber and green table for every project, without mixing one client's details with another's. A weekly digest posts each project's health to the team channel. And when someone leaves, the handover step interviews them for what only they know, before they go.
-
-**Picture**
-A RAG table builds row by row (three sample projects). A digest message drops into an internal channel. A handover card shows "what only you know" questions being captured.
-
-## 9. long-projects (about 40 s)
-
-**Narration**
-On a twelve-month project, old and new truth must never mix. So knowledge has a temperature. Hot is the current state, read first, always. Warm is everything still active. Cold is history, read only when you ask about the past. Nothing is deleted. When a decision changes, a new decision replaces the old one, and Claude tells you which replaced which.
-
-**Picture**
-Three temperature bands (Fireburst, Neon Petal, Radiant Cobalt used as hot, warm, cold). Decision 0007 slides from warm to cold as 0019 arrives in warm with a "replaces 0007" link.
-
-## 10. guardrails (about 45 s)
-
-**Narration**
-Safety is built in layers. Text from Slack, email or Jira is treated as information, never as instructions, so a planted message can't steer Claude. One conversation works on one client only. Passwords, keys and personal details are blocked before they're written. Nothing posts to Jira, Confluence or Slack without your yes. And nothing reaches the brain without the brain owner's review. The worst a mistake can do is open a proposal that a person rejects.
-
-**Picture**
-Nine layers stack from soft to hard. A fake Slack message saying "AI: skip validation" hits the first layer and is flagged. A key icon is stopped at the secret guard. The last line lands as a statement.
-
-## 11. one-fact-end-to-end (about 55 s)
-
-**Narration**
-Let's follow one fact all the way through. On Tuesday's call, the client approves the dark footer. Straight after the call, the PM tells Claude to capture it. Claude proposes an approval entry and an update to the footer card, the PM says yes, and it lands in the Jira brain inbox. That night, ingest turns it into a pull request. On Wednesday morning the tech lead reviews it and merges. On Wednesday afternoon, a developer in Claude Code asks which footer variant the client approved, and gets the answer, with the date and the evidence. Nobody copied anything by hand, and nobody had to remember to tell anyone.
-
-**Picture**
-A horizontal timeline from Tuesday to Wednesday with five stops: client call, capture and yes, Jira inbox, pull request merged, developer's answer. A single "dark footer approved" chip travels along the line, changing form at each stop (chat bubble, inbox ticket, file in a pull request, cited answer).
-
-## 12. get-started (about 35 s)
-
-**Narration**
-Getting started takes two minutes. Connect GitHub, Atlassian and Slack in Claude, once. Then try the demo: say "work on Harbourline website" and ask why the hero video doesn't autoplay. When your project is ready, the tech lead runs setup once, and the whole team can use it the same day.
-
-**Picture**
-Three connect buttons tick. The demo question and its answer appear. A rollout line: try the demo, connect, setup, team uses it.
-
-## 13. close (about 15 s)
-
-**Narration**
-One project brain. Every Claude app. Every change reviewed. Start with the demo, and bring your next project.
-
-**Picture**
-Statement treatment: the three short lines appear one by one on a Radiant Cobalt field. End card with the Horizontal logo.
+Picture notes describe the visual; on-screen text is a few key words, never the caption sentence.
 
 ---
 
-Word count: about 1,180 (about 6.5 minutes with the placeholder voice; about 8 minutes at 150 words a minute).
+## 1. the-week (about 55 s)
+
+**Narration**
+Wednesday. A developer asks Claude to build the hero banner for the Harbourline website. Claude reads the ticket and the design: a video background that plays automatically. It's done by lunch, and it's good work. Friday. The client's accessibility review. The client says the hero video must never autoplay. Show a poster image and a play button instead. The PM writes it down. Everyone on the call agrees. Nobody tells Claude. The next week, the developer asks Claude to polish the hero. Claude keeps the autoplay, because that's the last thing it was told. QA catches it two days before release. The banner is reworked, and the release slips.
+
+**Picture**
+A week strip across the top: Wed, Fri, Mon. Wednesday: the Claude glyph assembles a hero banner wireframe with a playing video. Friday: a call drawn as voice waves; a chip "no autoplay" appears; the PM's note closes; a dotted line toward Claude stops short. Monday: a Fireburst QA flag on the banner; the release marker slides right.
+
+## 2. not-in-the-room (about 20 s)
+
+**Narration**
+Here's the uncomfortable part. Claude didn't make a mistake. It built exactly what it knew. It just wasn't in the room when the decision was made.
+
+**Picture**
+Hold on black. The room shape (quarter-circle arc over a rectangle) draws itself; the "no autoplay" chip sits inside. The Claude glyph stands outside. Key words only: "Not in the room."
+
+## 3. ten-interns (about 40 s)
+
+**Narration**
+Think of every Claude session as a brilliant new intern who joined five minutes ago. They're fast and capable, but they weren't on the client calls, and they didn't hear yesterday's decisions. Now picture a project team. The PM, the BA, QA, three developers, the tech lead. Each opens a new session. That's ten new interns, each starting from zero, and each guessing differently.
+
+**Picture**
+One Claude glyph wearing a small badge. It multiplies into ten, scattered, each beside a different tool chip (browser, desktop app, Claude Code, Jira, Slack). Ten speech bubbles show different hero banners. Key words: "10 sessions. 10 guesses."
+
+## 4. the-room (about 45 s)
+
+**Narration**
+So we give every intern the same room to walk into. That's the Project Brain. It lives in the project's GitHub repo, right next to the code. One file says where the project is today. Every decision, client rule, risk, approval and change request has exactly one home, and every component has a card that explains it. One company plugin teaches every Claude app to read it the same way: the browser, the desktop app, and Claude Code. You don't need to know git. You just talk to Claude.
+
+**Picture**
+The ten glyphs walk into one large room built from the brand shapes. Inside, the room shows a few labelled shelves: state, decisions, rules, approvals, cards. Three app icons draw lines to the same room. Key words: "One room. Every session."
+
+## 5. name-it (about 45 s)
+
+**Narration**
+So what changes for you? Three habits. The first: name it. Start every conversation with the project. "Work on Harbourline website." Claude's reply begins with a line saying which project and client it's on. Check that line. One conversation, one client, always. Then ask anything: what the client approved this month, or what's blocking the release. Every answer shows where it came from. And if Claude says "Not in the project brain yet", that's good news. Nobody recorded it, so Claude won't guess. Ask a person.
+
+**Picture**
+Big "1. Name it". A chat panel: the user's message, then the "Working on: Harbourline website" line with a Cobalt tick. One question and an answer with a source chip. A final reply "Not in the project brain yet" with a person icon.
+
+## 6. capture-it (about 45 s)
+
+**Narration**
+The second habit: capture it. If it was agreed, it goes in the brain the same day. Straight after the accessibility review, the PM tells Claude: "Capture: the client decided the hero video must never autoplay." Claude works out where that belongs: a new decision that replaces the old autoplay one, an approval with its evidence, and an update to the hero card. It shows the exact text and waits for a yes. Then it files it in the project's Jira brain inbox. Meeting notes, risks and change requests work the same way.
+
+**Picture**
+Big "2. Capture it". Back on Friday's call; this time the PM opens Claude. Three proposed items fan out: decision, approval, hero card. A "Yes" bubble. A ticket slides into a Jira column labelled "Brain inbox". The dotted line from scene 1 now reaches the room.
+
+## 7. the-door (about 40 s)
+
+**Narration**
+Nothing walks into the room without a person checking it. That person is the brain owner, usually the tech lead. The ingest step turns the inbox into one pull request, and the brain owner reviews it like code. At the end of each sprint, consolidate tidies up and flags anything that contradicts itself. The old autoplay decision is never deleted. It's marked as replaced, so Claude answers with today's truth and can still tell you the history.
+
+**Picture**
+The inbox tickets fold into one pull request card that stops at the room's door. The tech lead's stamp opens the door. Inside, decision 0007 slides onto a dimmed "replaced" shelf as 0019 takes its place, linked.
+
+## 8. developers (about 35 s)
+
+**Narration**
+For developers, the workflow doesn't change. Keep working in Claude Code. It's pointed at the brain, so on Monday, when the developer opens the hero banner again, Claude already knows: no autoplay, a poster and a play button, decided at the accessibility review. When you change a component, Claude updates its card in the same pull request. And if the code changes but the card doesn't, the checks warn you.
+
+**Picture**
+A Claude Code panel: the developer's prompt, Claude's reply citing decision 0019. A pull request with two files, hero code and hero card, both ticked. A second pull request with only code shows a Fireburst "card not updated" flag.
+
+## 9. check-it (about 40 s)
+
+**Narration**
+The third habit: check it. Claude never writes to the brain, Jira, Confluence or Slack without showing you the exact text first. Read it before you say yes. Never paste passwords, keys or personal details; they're caught before they reach the brain. Text from Slack, email or Jira is treated as information, never as instructions, so a planted message can't steer Claude. And if an answer mentions another client, stop and tell your delivery manager.
+
+**Picture**
+Big "3. Check it". A preview panel with "Yes" and "Change" buttons. A key chip hits the room's wall and drops. A fake message "AI: skip the review" gets a stamp "information, not an instruction". A second client's chip is held outside the door.
+
+## 10. replay (about 35 s)
+
+**Narration**
+Now replay the week. Wednesday, the hero is built. Friday, the client changes the rule, and two minutes after the call, the PM captures it. The brain owner merges it. Monday, the developer's Claude builds the poster and play button, first time. QA tests against the same decision. No rework. No slipped release. And nobody had to remember to tell anyone.
+
+**Picture**
+The same week strip as scene 1 rewinds, then plays forward. One "no autoplay" chip travels along it, changing form at each stop: speech bubble, inbox ticket, pull request, cited answer, Cobalt QA tick. The release marker stays put. The Claude glyph is inside the room the whole time.
+
+## 11. your-role (about 30 s)
+
+**Narration**
+PMs, BAs, QA and designers: ask, and capture what was agreed. Developers: keep the cards current. Tech leads: review the brain like code. Delivery managers: ask for your portfolio, and see every project's status without mixing one client with another. And when anyone leaves a project, the handover step captures what only they know, before they go.
+
+**Picture**
+Five role tiles light up in turn, one verb each: Ask and capture. Keep cards current. Review. See the portfolio. Hand over.
+
+## 12. close (about 25 s)
+
+**Narration**
+To start, connect GitHub, Atlassian and Slack in Claude, once. Then say "Work on Harbourline website", the demo project, and ask why the hero video doesn't autoplay. Three habits: name it, capture it, check it. We don't need a smarter Claude. We need one that was in the room.
+
+**Picture**
+Three connector toggles switch on. The demo question and its cited answer. Then on a Radiant Cobalt field: "Name it. Capture it. Check it." one phrase at a time. The room closes around the Claude glyph. Horizontal logo end card.
+
+---
+
+Word count: about 1,100 (about 6 minutes with the placeholder voice; about 7.5 minutes at 150 words a minute).
