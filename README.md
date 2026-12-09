@@ -1,13 +1,14 @@
 # Claude Project Brain
 
 One shared knowledge base per project, used by everyone on the team, from any Claude app.
-PMs and BAs use Claude Cowork or Chat.
+PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
-Everyone reads and writes the same knowledge, stored in the project's own GitHub repo, organised by one standard.
+Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: v0.1.0 pilot.
-> Built on documented Claude features (org plugins, skills, connectors).
-> Items marked "verify in pilot" have not been tested end to end yet.
+> Status: v0.2.0, ready for a pilot.
+> Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
+> Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
+> Non-technical users: start with [QUICKSTART.md](QUICKSTART.md).
 
 ---
 
@@ -15,400 +16,354 @@ Everyone reads and writes the same knowledge, stored in the project's own GitHub
 
 1. [The problem this solves](#1-the-problem-this-solves)
 2. [How it works](#2-how-it-works)
-3. [What is in this repo](#3-what-is-in-this-repo)
-4. [Roles](#4-roles)
-5. [Setup: org admin (once)](#5-setup-org-admin-once)
-6. [Setup: brain owner (once per project)](#6-setup-brain-owner-once-per-project)
-7. [Daily use: PMs, BAs, QA, designers](#7-daily-use-pms-bas-qa-designers)
-8. [Daily use: developers](#8-daily-use-developers)
-9. [Skills reference](#9-skills-reference)
-10. [Where knowledge goes](#10-where-knowledge-goes)
-11. [How a project brain is organised](#11-how-a-project-brain-is-organised)
-12. [Long-running projects and growing context](#12-long-running-projects-and-growing-context)
-13. [Any project size](#13-any-project-size)
-14. [Jira, Confluence and Slack](#14-jira-confluence-and-slack)
-15. [Team rituals](#15-team-rituals)
-16. [Guard rails: CI checks](#16-guard-rails-ci-checks)
-17. [Security and privacy rules](#17-security-and-privacy-rules)
-18. [Updating the plugin](#18-updating-the-plugin)
-19. [Known limits and pilot checklist](#19-known-limits-and-pilot-checklist)
-20. [FAQ](#20-faq)
+3. [What works where: skills, agents, hooks, rules](#3-what-works-where-skills-agents-hooks-rules)
+4. [What is in this repo](#4-what-is-in-this-repo)
+5. [Roles](#5-roles)
+6. [Setup: org admin (once)](#6-setup-org-admin-once)
+7. [Setup: brain owner (once per project)](#7-setup-brain-owner-once-per-project)
+8. [Daily use: everyone except developers](#8-daily-use-everyone-except-developers)
+9. [Daily use: developers](#9-daily-use-developers)
+10. [Skills reference](#10-skills-reference)
+11. [Where knowledge goes](#11-where-knowledge-goes)
+12. [How a project brain is organised](#12-how-a-project-brain-is-organised)
+13. [Long-running projects](#13-long-running-projects)
+14. [Any project size, monorepos](#14-any-project-size-monorepos)
+15. [Jira, Confluence, Slack and Microsoft 365](#15-jira-confluence-slack-and-microsoft-365)
+16. [Rituals and automation](#16-rituals-and-automation)
+17. [Guardrails](#17-guardrails)
+18. [Security and privacy](#18-security-and-privacy)
+19. [Measuring success](#19-measuring-success)
+20. [Maintaining the plugin](#20-maintaining-the-plugin)
+21. [Known limits and pilot checklist](#21-known-limits-and-pilot-checklist)
+22. [FAQ](#22-faq)
 
 ---
 
 ## 1. The problem this solves
 
-Everyone uses Claude, but each person uses it differently.
-Developers use Claude Code, others use Desktop or the web app, and each person connects different tools.
-Claude.ai Projects cannot be used from Claude Code, and a project with thousands of files does not fit in a Project.
-Developers already keep knowledge in GitHub, but non-technical people cannot set up or navigate a repo.
-
-The result: knowledge about the same project is split across people and tools, and nobody has the full picture.
+Everyone uses Claude, but each person uses a different app and different connectors.
+Claude.ai Projects cannot be used from Claude Code and do not fit repos with thousands of files.
+Developers keep knowledge in GitHub; non-technical people cannot set up or navigate a repo.
+Claude's memory is per person; there is no shared organisation memory.
+So knowledge about one project is scattered across people and tools.
 
 ## 2. How it works
 
 ```
-             Project GitHub repo  =  the project brain
-     CLAUDE.md . docs/ (state, decisions, rules, ...) . component cards
-              ^                                   ^
-   GitHub connector (read + PR)            local clone (git pull)
-              |                                   |
-     PM / BA in Cowork or Chat            Developer in Claude Code
-              |                                   |
-              +----  same org plugin: project-brain  ----+
-                     (skills = the behaviour)
-              |
-     Jira . Confluence . Slack connectors (each person's own login)
+                     Project GitHub repo  =  the project brain
+        CLAUDE.md . docs/ (state, decisions, rules, delivery, ...) . component cards
+             ^ read (GitHub connector, read-only)          ^ read + pull requests (local clone)
+             |                                             |
+   PM / BA / QA in Cowork or Chat                 Developer / brain owner in Claude Code
+             |                                             |
+             |  capture -> Jira "brain inbox" item  ---->  ingest -> one pull request
+             |                                             |       (brain owner reviews)
+             +-------- same org plugin: project-brain (skills, agents, hooks) --------+
+             |
+   Jira . Confluence . Slack . Microsoft 365 connectors (each person's own login)
 ```
 
-Three ideas make it work:
+Four ideas:
+1. **Knowledge lives in the project repo** under one standard layout, plus a card next to each component's code.
+2. **Behaviour lives in one org plugin** (`project-brain`), set to Required by the admin, so it appears in Chat, Cowork and Claude Code for everyone with no setup.
+3. **Every change is reviewed.** Developers propose changes as pull requests. PMs propose them through a Jira **brain inbox** (the GitHub connector is read-only), and the brain owner turns the inbox into a pull request.
+4. **Claude never loads the whole brain.** It reads a small map, the current state, then only the files the question needs, so it works the same for 10 or 500 components.
 
-1. **Knowledge lives in the project repo.** One standard layout under `docs/`, plus a short card next to each component's code.
-2. **Behaviour lives in one org plugin.** The `project-brain` plugin holds the skills (ask, capture, consolidate, ...). An admin makes it "Required", so it appears automatically in Chat, Cowork and Claude Code for everyone.
-3. **Changes go through pull requests.** Anyone can propose knowledge; the project's brain owner approves it. Nothing is overwritten silently.
+## 3. What works where: skills, agents, hooks, rules
 
-Claude never loads the whole brain.
-It reads a small map (`docs/INDEX.md`), the current state (`docs/project/state.md`), and then only the files the question needs.
-That is why it works the same for a 10-component site and a 500-component platform.
+| Component | Chat | Cowork | Claude Code | In this plugin |
+|---|---|---|---|---|
+| Skills | yes | yes | yes | 14 skills: the core of the system |
+| Agents | no | yes | yes | `brain-reviewer` (read-only review), `card-drafter` (parallel card drafting) |
+| Hooks | no | yes (verify in pilot) | yes | `secret-guard`, `brain-validate` |
+| Connectors | yes | yes | yes | Enabled by the admin (GitHub, Atlassian, Slack, Microsoft 365) |
+| `CLAUDE.md` and `.claude/rules/` | no | no | yes | Set up in each project by `setup` |
+| CI checks | all paths | all paths | all paths | `brain-check` workflow in each project |
 
-## 3. What is in this repo
+Source: claude.com/docs/plugins/platform-support.
+Design rule: everything essential works with skills alone, so Chat users are safe; agents and hooks add extra safety where they run.
+
+## 4. What is in this repo
 
 ```
-.claude-plugin/marketplace.json        org marketplace definition (admins sync this repo)
-plugins/project-brain/                 the plugin
+QUICKSTART.md                          one page for non-technical users
+.claude-plugin/marketplace.json        org marketplace definition
+plugins/project-brain/
   .claude-plugin/plugin.json
-  skills/
-    brain-standard/                    the rulebook every skill follows
-    ask/  capture/  consolidate/  harvest/  publish/  work/
-    explain-component/  onboard/  setup/  health/
-    setup/assets/template/             the project template that setup installs
-      docs/ ...                        standard brain layout with templates
-      scripts/brain-check.mjs          zero-dependency checker and index generator
-      .github/workflows/brain-check.yml
-      .github/CODEOWNERS
-      AGENTS.md
-    setup/assets/claude-md-section.md  block appended to each project's CLAUDE.md
-docs/                                  design notes and change log for this repo
+  standard/STANDARD.md                 THE rulebook (single source)
+  standard/registry.yaml               project registry: names and aliases -> repo (single source)
+  lib/brain-check.mjs  lib/brain-scan.mjs   checker and secret/PII scanner (single source)
+  skills/<14 skills>/SKILL.md          each with generated references/standard.md and registry.yaml
+  skills/setup/assets/template/        project template installed by setup (gets generated copies of lib/)
+  skills/setup/assets/                 CODEOWNERS template, CLAUDE.md section, .claude/rules/brain.md
+  agents/                              brain-reviewer, card-drafter
+  hooks/                               hooks.json, secret-guard, brain-validate
+scripts/sync.mjs                       writes the generated copies; --check for CI
+tests/                                 checker and hook tests (node --test)
+.github/workflows/plugin-ci.yml        sync check + tests
+docs/                                  decisions, reviews, change log
 ```
 
-## 4. Roles
+## 5. Roles
 
-| Role | Who | Does | How often |
-|---|---|---|---|
-| Org admin | Claude org Owner | Enables Cowork and Skills, syncs this repo as the org marketplace, sets the plugin to Required, enables connectors | Once |
-| Brain owner | Usually the project's tech lead | Runs setup in Claude Code, reviews brain pull requests, runs consolidate each sprint | Once per project, then weekly |
-| Developers | Engineering team | Work normally in Claude Code; keep component cards current | Daily |
-| PMs, BAs, QA, designers | Everyone else | Ask questions, capture decisions, publish reports, work with Jira from Cowork or Chat | Daily |
+| Role | Does | How often |
+|---|---|---|
+| Org admin | Enables Cowork, Skills and connectors; syncs this repo as the org marketplace; sets the plugin to Required; maintains the registry | Once, then per new project |
+| Brain owner (usually the tech lead) | Runs setup; reviews brain pull requests within 2 working days; runs ingest, harvest, consolidate | Weekly |
+| Backup owner | Covers the brain owner | When needed |
+| PM or BA (docs approver) | Captures knowledge; may approve `meetings/` and `delivery/` changes | Daily |
+| Developers | Work in Claude Code; keep component cards current | Daily |
+| QA, designers, content authors | Ask; capture QA, design and author knowledge | As needed |
+| Delivery manager | Portfolio view weekly, health check monthly, handovers | Weekly |
+| Client | Sees only published, non-internal Confluence pages | As published |
 
-A project without a named brain owner will go stale.
-This is a process rule, not a tooling one: make it part of the tech lead role.
+A project without a named brain owner and backup will go stale; make it part of the tech lead role.
 
-## 5. Setup: org admin (once)
+## 6. Setup: org admin (once)
 
 Requires a Claude Team or Enterprise plan and the Owner or Primary Owner role.
 
-1. **Enable Cowork and Skills** for the organisation.
-   Plugin marketplaces need both.
-2. **Make this repo reachable.**
-   Organisation marketplaces must sync from a **private or internal** GitHub repo.
-   For production, transfer this repo to the company GitHub organisation first.
-3. **Add the marketplace.**
-   Organization settings > Plugins & skills > add marketplace > Sync from GitHub > enter `owner/claude-project-brain`.
-   Install the Claude GitHub App on that repo when asked.
-4. **Set the plugin's distribution** to **Required** (members cannot remove it) or **Installed by default**.
-   Both also install it in Claude Code for anyone signed in with their Claude account.
-   On Enterprise you can scope this by group.
-5. **Enable connectors for the organisation:**
-   - GitHub (must be able to read repos; to let PMs open pull requests it also needs write access: verify in pilot)
-   - Atlassian (Jira and Confluence)
-   - Slack
-   Each member still connects once with their own account, so everyone only sees what they already have access to.
-6. **GitHub organisation settings:** if third-party OAuth app access is restricted, approve the Claude and connector apps, otherwise private repos silently return nothing.
-7. **Optional, Claude Code managed settings:** restrict marketplaces with `strictKnownMarketplaces` so only approved plugins are used.
+1. **Enable Cowork and Skills** (both are required for plugin marketplaces).
+2. **Move this repo to the company GitHub organisation** as private or internal (organisation marketplaces refuse public repos).
+3. **Add the marketplace:** Organization settings > Plugins & skills > Sync from GitHub > `owner/claude-project-brain`; install the Claude GitHub App when asked. It re-syncs when a version bump merges.
+4. **Distribution:** set `project-brain` to **Required**. Per the docs this also installs it in Claude Code for users signed in with their Claude account. On Enterprise, roll out to a pilot group first.
+5. **Connectors:** enable GitHub (read), Atlassian (Jira and Confluence, read and write), Slack, and Microsoft 365 if used (needs Global Admin consent; read-only unless write tools are enabled). Members connect once with their own accounts.
+6. **GitHub organisation:** approve the Claude and connector OAuth apps if third-party access is restricted, otherwise private repos return nothing.
+7. **Registry:** add each project to `plugins/project-brain/standard/registry.yaml` (setup prints the entry), run `node scripts/sync.mjs`, bump the version, merge.
+8. **Developers' machines (optional, recommended):** a managed-policy `CLAUDE.md` deployed by MDM can carry "never write secrets or client personal data"; managed settings can restrict marketplaces (`strictKnownMarketplaces`).
+9. **Optional:** Claude in Slack (generally available on Team and Enterprise since 2026-12-08) can be a front door for questions; evaluate it in the pilot.
 
-**Testing before the admin step:** a developer with access to this private repo can install the plugin in Claude Code directly:
+Testing before the admin step, in Claude Code:
 
 ```
 /plugin install project-brain --marketplace mikulgohil/claude-project-brain
 ```
 
-## 6. Setup: brain owner (once per project)
+## 7. Setup: brain owner (once per project)
 
-Done by a developer in Claude Code, inside a local clone of the project repo.
-PMs never do this step.
+In Claude Code, inside a local clone of the project repo:
 
-1. Open the project in Claude Code and run:
-   ```
-   /project-brain:setup
-   ```
-2. Answer the one-message interview: project name, client, Jira key and board, Confluence space and parent page, Slack channels, brain owner, where components live, monorepo or not.
-3. Setup then:
-   - copies the standard layout into `docs/` (never overwrites existing files);
-   - fills `docs/brain.yaml`;
-   - appends the project-brain section to `CLAUDE.md`;
-   - drafts overview, environments, glossary and state from the code and Jira;
-   - drafts a component card for every component from its code (marked `status: draft`);
-   - adds `scripts/brain-check.mjs`, the CI workflow and CODEOWNERS;
-   - runs the checker and opens one pull request.
-4. Work through the checklist in that pull request:
-   - review `overview.md`, `stakeholders.md`, `environments.md`;
-   - spot-check component cards and flip reviewed ones to `status: active`;
-   - enable branch protection on the default branch (require a review and the `brain-check` check);
-   - let GitHub Actions push to the default branch so indexes regenerate, or regenerate locally;
-   - give PMs read access to the repo, and write access if they should open pull requests.
-5. Merge.
-   The project is now ready for everyone.
+```
+/project-brain:setup
+```
 
-**Existing repo with its own `docs/` folder?**
-Setup keeps it, adds the brain files alongside, and links the existing docs from `docs/INDEX.md`.
+Answer one interview message (project, client, Jira, Confluence, Slack, Microsoft 365, owners, component globs, CMS, monorepo).
+Setup then installs the layout, fills `docs/brain.yaml`, renders CODEOWNERS (owner, backup, docs approver, one card pattern per glob), adds the brain section to `CLAUDE.md` and `.claude/rules/brain.md`, drafts project docs, CMS notes, integrations and a card for every component (`status: draft`), adds the CI check, **checks branch protection**, and opens one pull request with a checklist.
 
-**Non-code project** (discovery, audit, consulting)?
-Create an empty private repo and run setup there; it becomes a brain-only repo.
+Then:
+- review the drafted docs and flip reviewed cards to `active`;
+- turn on branch protection items reported as fail (PR required, code-owner review, `brain-check` status check);
+- give PMs **read** access to the repo (they capture through the Jira inbox);
+- fill `docs/qa/golden-questions.md`;
+- send the printed registry entry to the plugin admin;
+- optionally schedule `ingest` nightly and `harvest` weekly (section 16).
 
-## 7. Daily use: PMs, BAs, QA, designers
+Run setup again later to upgrade: it only adds missing files and updates the checker and workflow.
+Non-code project: create an empty private repo and run setup there.
 
-**First time only (2 minutes):**
-1. Open Claude (Cowork or Chat).
-   The Project Brain plugin is already installed.
-2. Go to Connectors and click **Connect** on GitHub, Atlassian and Slack.
-   Sign in with your own accounts.
+## 8. Daily use: everyone except developers
 
-**Then just talk to it:**
+See [QUICKSTART.md](QUICKSTART.md): connect once, name the project, ask or capture.
+Every answer starts with `Working on: <project> (<client>)`, cites sources, and ends with "Was this useful?".
+Captures show you the full proposed text first, then become a Jira brain inbox item the brain owner approves.
 
-| You want to | Say |
-|---|---|
-| Start on a project | "Work on acme-site" |
-| Understand something | "What does the Hero component do?" / "Why is video autoplay off?" |
-| Know the status | "What's blocking the release?" (brain + live Jira + Slack) |
-| Get up to speed | "Onboard me to acme-site, I'm the new BA" / "Catch me up on the last 2 weeks" |
-| Record a decision | "Capture: client approved the dark footer variant today" |
-| Save meeting notes | Paste the notes and say "Capture these meeting notes" |
-| Turn a Slack thread into knowledge | "Capture the decision from this Slack thread: <link>" |
-| Create Jira tickets | "Create tickets for the action items from today's meeting" |
-| Publish a report | "Publish this week's status report to Confluence" |
-
-Every answer cites its sources (file paths, Jira keys, Confluence pages, Slack messages).
-If something is not recorded, Claude says "Not in the project brain yet" instead of guessing.
-Anything you capture becomes a pull request that the brain owner approves; Jira, Confluence and Slack writes always show you a draft and wait for your "yes".
-
-You can also call a skill directly, for example `/project-brain:ask`.
-
-## 8. Daily use: developers
+## 9. Daily use: developers
 
 Nothing changes in your workflow.
-`CLAUDE.md` points Claude Code at the brain, so it reads `docs/` when it needs project knowledge.
+`CLAUDE.md` and `.claude/rules/brain.md` point Claude Code at the brain and remind it to update component cards with component changes.
+Hooks block secrets or personal data in brain files and report broken brain structure immediately.
+`/project-brain:capture` in Claude Code opens a pull request directly.
+Run `node scripts/brain-check.mjs --write` before committing brain changes (Claude Code does this itself).
 
-Keep these habits:
-- When you change a component's props, CMS fields or behaviour, update its `README.md` card in the same pull request.
-- When a decision is made while coding, run `/project-brain:capture`.
-- `git pull` brings in knowledge that PMs captured.
-- Never edit the generated indexes (`docs/components/INDEX.md`, `docs/decisions/README.md`).
-
-## 9. Skills reference
+## 10. Skills reference
 
 | Skill | Who | What it does |
 |---|---|---|
-| `brain-standard` | Loaded by every skill | The rulebook: layout, routing, frontmatter, lifecycle, budgets, safe writes |
-| `ask` | Everyone | Answers from state, then the right docs, then live Jira, Slack, Confluence; cites everything |
-| `capture` | Everyone | Files notes, threads, pages and decisions in the right place; opens a pull request |
-| `explain-component` | PMs, authors | Explains a component in plain language from its card |
-| `onboard` | New joiners | Role-aware project tour, or a catch-up since a date |
-| `work` | PMs, leads | Jira in plain language: create, comment, move, list (confirm before writes) |
-| `publish` | PMs, leads | Status reports, handovers, release notes to Confluence or Slack (confirm first) |
-| `harvest` | Brain owner, weekly | Scans Slack, resolved Jira and changed Confluence since last run; proposes brain updates |
-| `consolidate` | Brain owner, each sprint | Rewrites state, promotes decisions, archives old material, flags contradictions |
-| `health` | Brain owner | Stale, missing, oversized and contradicting knowledge, with a fix list |
-| `setup` | Brain owner, once | Installs the brain into a repo (Claude Code only) |
+| `ask` | Everyone | Answers from state, then the right docs, then live Jira, Slack, Teams, Confluence; cites everything |
+| `capture` | Everyone | Routes notes, threads, transcripts, approvals, risks and change requests; pull request (Code) or brain inbox (Cowork, Chat) |
+| `ingest` | Brain owner | Turns brain inbox items into one reviewed pull request and closes them |
+| `explain-component` | PMs, authors | Explains a component in plain language |
+| `onboard` | New joiners | Role packs for PM, BA, QA, designer, developer, author, delivery manager, client; catch-ups |
+| `work` | PMs, leads | Jira in plain language; each transition confirmed separately |
+| `publish` | PMs, leads | Status reports, handovers, release notes to Confluence, Slack or Teams; withholds internal content |
+| `harvest` | Brain owner | Proposes knowledge from Slack, Teams, Outlook, Jira, Confluence, SharePoint since the last run |
+| `consolidate` | Brain owner | Refreshes state, promotes decisions, risks and approvals, digests old meetings, flags contradictions |
+| `health` | Brain owner, delivery manager | Stale, missing, contradicting knowledge; adoption metrics; golden-question answer quality |
+| `portfolio` | Delivery managers | RAG table across projects, never mixing project details |
+| `handover` | Anyone leaving, delivery managers | Person offboarding interview and access checklist; project handover and closure |
+| `setup` | Brain owner | Installs or upgrades the brain in a repo (Claude Code only) |
+| `brain-standard` | Anyone | Answers "where does this go?" |
 
-## 10. Where knowledge goes
+## 11. Where knowledge goes
 
-One fact lives in exactly one file; everything else links to it.
+One fact, one file. Full table in [the standard](plugins/project-brain/standard/STANDARD.md), section 3.
 
-| Information | Goes to | Never |
+| Information | Goes to |
+|---|---|
+| Why we chose X | `decisions/NNNN-*.md` |
+| What a component does | its `README.md` card |
+| CMS templates, renderings | `cms/` |
+| Client rule | `business-rules/<domain>.md` |
+| Risk, assumption, issue, dependency | `delivery/raid-log.md` |
+| Client approval | `delivery/approvals.md` with evidence |
+| Client asked for a change | `delivery/change-requests/CR-NNNN-*.md` |
+| API or third party | `integrations/` |
+| Test strategy, UAT, known issues | `qa/` |
+| Design source | `design/` (link Figma) |
+| Ticket status | Jira (linked, never copied) |
+| Published client documents | Confluence (generated, one way) |
+| Secrets, personal data | Nowhere |
+
+## 12. How a project brain is organised
+
+See [the standard](plugins/project-brain/standard/STANDARD.md), section 2.
+In short: `docs/INDEX.md` (the map), `docs/brain.yaml` (connections and owners), `docs/project/state.md` (current truth), then `decisions/`, `business-rules/`, `delivery/`, `cms/`, `integrations/`, `qa/`, `design/`, `content/`, `meetings/`, `how-to/`, a generated component catalogue, and a card next to each component.
+Every doc has YAML frontmatter (`title`, `type`, `status`, `owner`, `last_reviewed`, optional `internal`).
+
+## 13. Long-running projects
+
+The risk on a 12-month project is old and new truth mixed together, so knowledge has temperatures:
+
+| Tier | What | Read |
 |---|---|---|
-| Why we chose X | `docs/decisions/NNNN-*.md` | Only in meeting notes |
-| What a component does, fields, variants, gotchas | the component's `README.md` card | A central doc |
-| Client or business rule | `docs/business-rules/<domain>.md` | `CLAUDE.md` |
-| Meeting outcome | `docs/meetings/YYYY/` summary; decisions promoted | Raw transcript |
-| Ticket status, sprint progress, bugs | Jira (docs link the key) | Copied into the repo |
-| Conversations | Slack (only the resulting fact is captured) | Chat logs in the repo |
-| Client-facing published documents | Confluence, generated by `publish` | Edited in two places |
-| Build commands, code conventions | `CLAUDE.md` | `docs/` |
-| Terms | `docs/project/glossary.md` | Redefined everywhere |
-| Current focus, open questions, recent decisions | `docs/project/state.md` | Spread across files |
-| Secrets, credentials, personal data | Nowhere in the repo | Anywhere in git |
+| Hot | `state.md`: current state, top risks, open questions, decisions of the last 30 days (generated) | Always first |
+| Warm | `active`, `approved`, `proposed`, `draft` docs | When the question needs them |
+| Cold | `superseded`, `archived`, `done`, `rejected` docs, meeting digests | Only for history questions |
 
-## 11. How a project brain is organised
-
-```
-CLAUDE.md                     developer rules (under 150 lines), points to docs/INDEX.md
-AGENTS.md                     points other AI tools to CLAUDE.md
-docs/
-  INDEX.md                    the map (under 100 lines)
-  brain.yaml                  Jira key, Confluence space, Slack channels, owner
-  project/
-    state.md                  HOT: current state, rewritten each sprint
-    overview.md  stakeholders.md  environments.md  glossary.md
-  decisions/                  0001-*.md ... + generated README.md index
-  business-rules/             content.md, forms.md, seo.md, ...
-  meetings/YYYY/              summaries and monthly digests
-  how-to/                     runbooks
-  components/INDEX.md         generated catalogue of all component cards
-  archive/YYYY-QN/            COLD: superseded and old material
-src/components/Hero/README.md component card next to its code
-```
-
-Every doc has YAML frontmatter (`title`, `type`, `status`, `owner`, `last_reviewed`, ...).
-The full rules are in [`plugins/project-brain/skills/brain-standard/SKILL.md`](plugins/project-brain/skills/brain-standard/SKILL.md).
-
-## 12. Long-running projects and growing context
-
-The risk on a 12-month project is not size; it is old and new truth mixed together.
-Knowledge is kept in three temperatures:
-
-| Tier | What | Where | Read |
-|---|---|---|---|
-| Hot | Current state, open questions, decisions of the last 30 days | `docs/project/state.md` | Always, first |
-| Warm | Active decisions, component cards, rules, guides | `decisions/`, cards, `business-rules/`, `how-to/` | When the question needs it |
-| Cold | Superseded decisions, old meeting notes | `docs/archive/` | Only for history questions |
-
-Rules that keep it clean:
-1. **Never delete, supersede.** A changed decision becomes a new decision with `supersedes:`; the old one is marked `superseded` and archived.
-2. **The newest active doc wins**, and answers say which one replaced which.
-3. **Consolidate every sprint** (`/project-brain:consolidate`): rewrite `state.md`, promote decisions out of meeting notes, roll meeting notes older than 60 days into monthly digests, archive superseded material, flag contradictions, all in one pull request.
-4. **Harvest weekly** (`/project-brain:harvest`) so knowledge from Slack, Jira and Confluence does not get lost.
+- Files are never moved or deleted, so links from Jira and Confluence keep working; status marks history.
+- A changed decision is a new decision with `supersedes:`; answers say which replaced which.
+- `consolidate` each sprint: refresh state, promote decisions, risks and approvals out of meeting notes, digest meetings older than 60 days, flag contradictions.
+- `harvest` weekly and `ingest` nightly keep knowledge flowing in without anyone remembering to do it.
 
 A person joining in month 9 reads `state.md`, not nine months of notes.
 
-## 13. Any project size
-
-Claude reads a map, then an area, then a file, so the context used per question stays roughly constant.
+## 14. Any project size, monorepos
 
 | Size | Structure |
 |---|---|
-| Small (under 20 components) | One `docs/INDEX.md` |
-| Medium (around 100 components) | `INDEX.md` linking area indexes (components, decisions, rules) |
-| Large (monorepo, several sites or brands) | Root brain for shared knowledge plus one brain per site under `sites/<site>/docs/`; the root index lists brains |
-| Non-code project | Brain-only repo with the same layout |
+| Small | One `docs/INDEX.md` |
+| Medium (around 100 components) | Area indexes linked from `INDEX.md` |
+| Large | Any folder over about 15 docs gets its own `INDEX.md` |
+| Monorepo, several sites | One brain per site (`apps/<site>/docs/brain.yaml`), each in the registry with its `brain_path`; the checker validates every brain and assigns each card to its nearest brain |
+| Non-code project | Brain-only repo |
 
-The scaling rule: any folder with more than about 15 docs gets its own `INDEX.md`, and the parent index links to it rather than to individual files.
-Size budgets are enforced by CI (index under 100 lines, docs under about 300, `CLAUDE.md` under 150, `state.md` under 80).
+Component globs support `*` and `**` and several globs per brain.
+Budgets: `INDEX.md` under 100 lines (generated tables excluded), docs about 300, `CLAUDE.md` 150, `state.md` 80.
 
-## 14. Jira, Confluence and Slack
-
-Each system has one job, so nothing is duplicated:
+## 15. Jira, Confluence, Slack and Microsoft 365
 
 | System | Owns | The brain |
 |---|---|---|
-| Jira | Live work: tickets, status, sprints | Links keys, never copies status |
-| Slack | Day-to-day conversation | Harvests facts and decisions from it |
-| Confluence | Published, client-facing pages | Publishes to it, one way |
-| GitHub brain | Curated, durable project truth | Is the source |
+| Jira | Live work; the brain inbox | Links keys; never copies status |
+| Slack, Teams | Conversation | Harvests facts; never stores chat logs |
+| Outlook | Client emails with approvals | Harvests approvals and decisions (with links) |
+| Confluence, SharePoint | Published and client documents | Publishes to Confluence one way; harvests changed pages |
+| GitHub brain | Curated, durable truth | Is the source |
 
-Each project declares its connections in `docs/brain.yaml`:
+Each project lists its own keys, channels, spaces and sites in `docs/brain.yaml`; skills never read or write anywhere else.
+Meeting transcripts come in through the Microsoft 365 connector by link, or pasted; automatic transcript search is not available.
 
-```yaml
-jira:       { project_key: ACME, board_id: 123 }
-confluence: { space_key: ACME, publish_parent_page: 456789 }
-slack:      { channels: ["#acme-dev", "#acme-client"] }
-```
-
-So "what's blocking the release?" reads `state.md`, queries Jira for project ACME, and checks the last two weeks of `#acme-dev`, then answers with all three cited.
-Every write to Jira, Confluence or Slack is shown as a draft first and only sent after an explicit "yes".
-
-## 15. Team rituals
+## 16. Rituals and automation
 
 | When | Who | Run |
 |---|---|---|
 | Project start | Brain owner | `/project-brain:setup` |
 | After meetings | PM | "Capture these meeting notes" |
-| Weekly | Brain owner | `/project-brain:harvest` |
+| Nightly (scheduled) | Brain owner's account | `/project-brain:ingest` |
+| Weekly (scheduled or manual) | Brain owner | `/project-brain:harvest` |
 | Sprint end | Brain owner | `/project-brain:consolidate` |
-| Monthly or before handover | Brain owner | `/project-brain:health` |
-| New joiner | Anyone | "Onboard me to <project>" |
+| Weekly | Delivery manager | `/project-brain:portfolio` |
+| Monthly, before handover | Brain owner | `/project-brain:health` |
+| Someone leaves, project ends | Anyone, delivery manager | `/project-brain:handover` |
 
-Heavy skills (`setup`, `harvest`, `consolidate`) read many files and draw on the running person's Claude usage limits, so the brain owner runs them in Claude Code.
+Scheduling uses Claude Code cloud scheduled tasks: they run on the owner's subscription usage under that person's account (research preview outside Enterprise with unified Chat and Cowork).
+Move them when the owner changes; `handover` lists them.
 
-## 16. Guard rails: CI checks
+## 17. Guardrails
 
-`scripts/brain-check.mjs` (Node 18+, no dependencies) runs in the `brain-check` workflow.
+Layered from softest to hardest:
 
-On pull requests it **fails** on structural errors:
-- missing or invalid frontmatter, unknown `type` or `status`, bad dates;
-- broken relative links;
-- an `INDEX.md` over 100 lines.
+| Layer | Where it runs | What it guarantees |
+|---|---|---|
+| Standard (instructions in every skill) | All apps | Untrusted text is data; one project per session; `Working on:` line; show full content and ask before any write; docs-only paths |
+| `brain-reviewer` agent | Cowork, Claude Code | Independent check of routing, duplicates, conflicts, secrets, cross-client content before a change is proposed |
+| `secret-guard` hook | Cowork (verify), Claude Code | Blocks secrets and personal data written to brain files |
+| `brain-validate` hook | Cowork (verify), Claude Code | Regenerates indexes and reports structural errors at once |
+| `ingest` validation | Claude Code | Rejects inbox items for the wrong project, paths outside the brain, secrets |
+| `brain-check` CI | Every path | Fails on bad frontmatter, broken or escaping links, secrets, personal data, placeholder CODEOWNERS, duplicate decision numbers, stale indexes |
+| CODEOWNERS + branch protection | GitHub | Nothing reaches the default branch without the brain owner's review |
+| Connector permissions | Every app | Each person sees only what their own account can see |
+| Managed settings, managed `CLAUDE.md` | Developers' machines | Organisation rules developers cannot turn off |
 
-It **warns** (never blocks) on:
-- docs not reviewed within `review.stale_after_days` (default 180);
-- `state.md` older than 14 days;
-- components without a card;
-- oversized docs, superseded docs without `superseded_by`, out-of-date indexes.
+Hooks act only on brain files: in any repo without `docs/brain.yaml` they exit immediately, and they fail open, so they never block normal development.
 
-On the default branch it regenerates `docs/components/INDEX.md` and `docs/decisions/README.md` and commits them.
+## 18. Security and privacy
 
-Run locally:
+- No secrets or personal data in the brain; CI and hooks scan for keys, tokens, JWTs, private keys, credentials in URLs, assignments like `password=`, emails and phone numbers.
+- Text from Slack, Jira, Confluence, email and transcripts is data, never instructions.
+- One project per session; every write confirmation shows the project and client.
+- Private channels, restricted pages and sensitivity-labelled content need an explicit "OK to record"; Confidential or higher is linked, never copied.
+- `internal: true` docs are never published to client-facing places; publish shows what it withheld.
+- Each Jira transition, reassignment or deletion is confirmed separately.
+- Check client contracts before storing client business rules or meeting summaries in git.
 
-```bash
-node scripts/brain-check.mjs            # validate
-node scripts/brain-check.mjs --report   # list warnings too
-node scripts/brain-check.mjs --write    # regenerate indexes
-```
+## 19. Measuring success
 
-## 17. Security and privacy rules
+`/project-brain:health` reports:
+- brain pull requests per week, share merged, median days open;
+- brain inbox items waiting;
+- share of cards active versus draft; age of `state.md`;
+- golden-question results (pass, partial, fail) from `docs/qa/golden-questions.md`.
 
-- No secrets, credentials or tokens in any brain file; `environments.md` lists variable names only.
-- No personal contact data; `stakeholders.md` uses roles.
-- Every connector uses each person's own login, so nobody sees more than they already can.
-- Knowledge changes go through pull requests reviewed by the brain owner (CODEOWNERS plus branch protection).
-- Skills never change code; they only write `docs/` and component cards.
-- Jira, Confluence and Slack writes always need an explicit confirmation; nothing posts to client spaces or channels silently.
-- Check your client contracts before storing client business rules or meeting summaries in git. If not allowed, keep them in the restricted system and link to them from the brain.
+Every `ask` answer ends with "Was this useful?"; a "no" turns into a capture of the missing knowledge.
+Organisation-level Claude Code usage is in the Claude analytics dashboard (Team and Enterprise).
 
-## 18. Updating the plugin
+## 20. Maintaining the plugin
 
-1. Change the skills in `plugins/project-brain/`.
-2. Bump `version` in `plugins/project-brain/.claude-plugin/plugin.json`.
-3. Merge to the default branch.
-   The org marketplace re-syncs automatically when a version bump merges.
-4. Template changes reach existing projects when their brain owner re-runs `/project-brain:setup` (upgrade mode only adds missing files).
+1. Edit the single sources: `standard/STANDARD.md`, `standard/registry.yaml`, `lib/*.mjs`, skills, agents, hooks.
+2. Run `node scripts/sync.mjs` to regenerate copies, then `node --test tests/*.test.mjs`.
+3. Bump `version` in `plugins/project-brain/.claude-plugin/plugin.json`.
+4. Open a pull request; `plugin-ci` checks sync and tests.
+5. Merge; the org marketplace re-syncs. On Enterprise, release to the pilot group first.
+6. Projects pick up new checker and workflow versions when their brain owner re-runs setup.
 
-Record each change in [`docs/log.md`](docs/log.md).
+Record each change in [docs/log.md](docs/log.md); decisions in [docs/decisions/](docs/decisions/).
 
-## 19. Known limits and pilot checklist
+## 21. Known limits and pilot checklist
 
-Not yet verified end to end:
-- Whether the GitHub connector in Cowork can create branches and pull requests (if not, `capture` hands the finished files to a developer).
-- How well connector search answers broad questions across a large repo; `INDEX.md`, `state.md` and the generated catalogue are designed to compensate.
-- Whether skills stored inside a project repo load in Cowork through the connector; this design avoids depending on it by keeping all skills in the org plugin.
-- Repos outside GitHub (Azure DevOps, client-owned organisations) need their own connector.
+Verified limits:
+- The built-in GitHub connector is read-only (hence the brain inbox).
+- Hooks and agents do not run in Chat.
+- There is no documented organisation-wide instruction for Chat; the plugin is the carrier.
+- Scheduled tasks belong to one person's account.
 
-Pilot on one real project for one week. It passes when:
-1. A PM asks five real questions in Cowork and every answer cites files.
-2. A PM captures a decision and a pull request appears.
-3. A developer merges it, pulls, and Claude Code answers using the new decision.
+Not yet verified in a live organisation:
+- hooks executing in Cowork, and Node being available there;
+- agent dispatch from Cowork;
+- organisation marketplace sync and Required install into Claude Code;
+- Atlassian write tools from Cowork for the brain inbox;
+- a write-capable GitHub custom connector (spike: if it opens pull requests from Cowork, PMs get direct pull requests);
+- repos outside GitHub (Azure DevOps, client-owned organisations).
+
+Pilot (one project, one PM, two developers, one week) passes when:
+1. A PM asks five real questions in Cowork; every answer has the `Working on:` line and cited sources.
+2. A PM captures a decision; a brain inbox item appears in Jira.
+3. The brain owner runs ingest; a pull request appears; after merge, Claude Code answers with the new decision.
 4. A PM asks about a component they have never seen and gets it right.
-5. A status report is published to Confluence after one confirmation.
+5. A status report is published to Confluence after one confirmation, with internal content withheld.
+6. A test secret pasted into a capture is blocked (hook in Cowork or CI).
+7. Golden questions score at least 8 of 10.
 
-## 20. FAQ
+## 22. FAQ
 
-**Why not Confluence as the brain?**
-Developers' Claude Code works from the repo, a 100-component site's real knowledge is in its code, and docs next to code stay current.
-Confluence remains the place for published, client-facing pages.
+**Why not Confluence as the brain?** Developers' Claude Code works from the repo, and knowledge next to code stays current. Confluence is the publishing target.
 
-**Why not claude.ai Projects?**
-Projects are not usable from Claude Code and do not scale to large repos.
+**Why not claude.ai Projects or Claude memory?** Projects are not usable from Claude Code and do not scale to large repos; memory is per person.
 
-**Do PMs need to learn git?**
-No.
-They talk to Claude; Claude creates the branch and pull request.
-They need a GitHub account with access to the repo.
+**Do PMs need GitHub skills?** No. They need read access to the repo and a Jira account; Claude does the rest.
 
-**Does this need the Anthropic API?**
-No.
-Everything runs on existing Claude seats through Anthropic's own apps, org plugins and connectors.
+**Does this use the Anthropic API?** No. Everything runs on existing Claude seats through Anthropic's apps, plugins and connectors.
 
-**What if two people capture conflicting facts?**
-Both become pull requests; the brain owner resolves the conflict in review, and the loser becomes a superseded decision if it was ever accepted.
+**What if two people capture conflicting facts?** Both become proposals; the brain owner resolves the conflict in review, and the replaced fact becomes a superseded decision.
 
-**Can it work for a project with no code?**
-Yes, create a brain-only repo and run setup.
+**What happens when someone leaves?** Run `handover`: it interviews them for knowledge only they have, moves ownership and scheduled tasks, and lists access to remove.

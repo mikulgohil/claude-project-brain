@@ -1,0 +1,14 @@
+# Project registry: maps how people name projects to where each project's brain lives.
+# Maintained by the org admin or delivery lead in the claude-project-brain repo.
+# Every skill carries a generated copy (references/registry.yaml); bump the plugin version to roll out changes.
+# No secrets, no personal data.
+
+projects:
+  # - name: Acme Website            # what people call it
+  #   client: Acme Corp
+  #   aliases: [acme, acme site, acme web]
+  #   repo: your-org/acme-website   # GitHub owner/repo
+  #   brain_path: docs              # monorepo site brains: apps/site-b/docs
+  #   brain_owner: "@your-org/acme-leads"
+  #   phase: active                 # active | paused | closed
+  #   delivery_manager: "Delivery manager role or team"

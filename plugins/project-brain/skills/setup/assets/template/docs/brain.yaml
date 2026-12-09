@@ -1,14 +1,17 @@
-# Project brain connections. Read by every project-brain skill.
+# Project brain connections. Read by every project-brain skill and by brain-check.mjs.
 # No secrets here: connectors authenticate each person with their own account.
 
 project:
   name: "<Project name>"
   client: "<Client>"
   repo: "<github-org>/<repo>"
-  brain_owner: "@<github-handle-or-team>"
+  phase: active            # active | paused | closed
+  brain_owner: "@<github-user-or-team>"
+  backup_owner: "@<github-user-or-team>"
+  docs_approver: "@<pm-or-ba-github-user>"   # may approve meetings/ and delivery/ changes
 
 jira:
-  project_key: "<KEY>"
+  project_key: "<KEY>"     # also used for the brain inbox (label brain-inbox)
   board_id: "<board id>"
 
 confluence:
@@ -20,13 +23,25 @@ slack:
     - "#<project>-dev"
     - "#<project>-client"
 
+m365:                      # leave empty if the team does not use Microsoft 365
+  teams_channels: []
+  sharepoint_site: ""
+  mail_folder: ""
+
+figma:
+  files: []                # Figma file links
+
 components:
-  # Where component folders live; each gets a README.md component card.
-  glob: "src/components/*"
+  # Component folders; each gets a README.md card. Several globs allowed; ** matches any depth.
+  globs:
+    - "src/components/*"
+
+cms:
+  product: ""              # for example Sitecore XM Cloud
+  serialization_path: ""   # for example authoring/items
 
 harvest:
   last_run: "YYYY-MM-DD"
 
 review:
-  # Docs with last_reviewed older than this are flagged as stale.
-  stale_after_days: 180
+  stale_after_days: 180    # docs not reviewed for this long are flagged

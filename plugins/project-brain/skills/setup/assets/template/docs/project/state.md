@@ -6,7 +6,7 @@ last_reviewed: YYYY-MM-DD
 
 # Current state
 
-Rewritten every sprint by `project-brain:consolidate`. Keep under 80 lines.
+PM-owned sections are refreshed each sprint by `/project-brain:consolidate`. Generated sections update automatically. Keep under 80 lines.
 
 ## Where we are
 - Phase:
@@ -16,15 +16,17 @@ Rewritten every sprint by `project-brain:consolidate`. Keep under 80 lines.
 - <Epic or feature> - <Jira key>
 
 ## Blocked / risks
+Top items only; the full list is the [RAID log](../delivery/raid-log.md).
 - 
 
 ## Open questions
-| Question | Owner | Raised |
+| Question | Owner (role) | Raised |
 |---|---|---|
 |  |  |  |
 
-## Decisions in the last 30 days
-- 
+## Decisions in the last 30 days (generated)
+<!-- brain:recent-decisions:start -->
+<!-- brain:recent-decisions:end -->
 
 ## Next milestones
 | Milestone | Date |

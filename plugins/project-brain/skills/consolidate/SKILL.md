@@ -4,38 +4,30 @@ description: >
   This skill should be used at the end of a sprint or month, or when the user says
   "consolidate the brain", "tidy up the project brain", "update the project state",
   "sprint wrap-up for the brain", or a long-running project's brain feels cluttered or
-  contradictory. It rewrites state.md, promotes decisions out of meeting notes,
-  archives old material and flags contradictions, all in one pull request.
+  contradictory. It refreshes state.md, promotes decisions, risks and approvals out of
+  meeting notes, digests old meetings, marks superseded material, and flags contradictions,
+  all in one pull request.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Consolidate a long-running brain
 
-Load the `project-brain:brain-standard` skill first, especially section 5 (lifecycle).
-Best run by the brain owner in Claude Code (local clone), because it reads many files.
+Before anything else, read `${CLAUDE_SKILL_DIR}/references/standard.md` and `${CLAUDE_SKILL_DIR}/references/registry.yaml` (the `references/` folder next to this SKILL.md) and follow them, especially section 5.
+Run by the brain owner in Claude Code (local clone); it reads many files. Can run as a scheduled task.
 
 ## Steps
 
-1. Locate the brain. Read `brain.yaml`, `INDEX.md`, `state.md`, then everything changed since the `last_reviewed` date of `state.md` (use git log when local, otherwise list recent commits via the GitHub connector).
-2. Promote: scan meeting summaries since the last consolidation. Any decision that only exists inside a meeting note becomes a decision file; link it from the meeting note.
-3. Supersede: find decisions or rules that contradict a newer one. Mark the older `superseded`, set `superseded_by`, link both ways.
-4. Archive (cold tier):
-   - Move `superseded` and `archived` docs to `docs/archive/YYYY-QN/` (keep file names).
-   - Roll meeting summaries older than 60 days into `docs/meetings/YYYY/YYYY-MM-digest.md` (decisions and outcomes only), then move the originals to `docs/archive/YYYY-QN/meetings/`.
-   - Fix links that pointed at moved files.
-5. Rewrite `docs/project/state.md` from scratch (under 80 lines):
-   - Where we are (phase, release, date)
-   - In progress (link Jira epics or keys; pull live status from Jira via `brain.yaml`)
-   - Blocked / risks
-   - Open questions (with owner)
-   - Decisions in the last 30 days (links)
-   - Next milestones
-   Set `last_reviewed` to today.
-6. Check budgets (standard section 6). If an index is over 100 lines or a folder holds more than about 15 docs, split it with a sub-index.
-7. Report contradictions you could not resolve (they need a human) at the top of the PR body.
-8. Open one PR: branch `brain/YYYY-MM-DD-consolidate`, title `docs(brain): consolidate <period>`.
+1. Bind to the project. Read `brain.yaml`, `INDEX.md`, `state.md`, then everything changed since `state.md`'s `last_reviewed` (git log).
+2. Promote out of meeting notes since the last run: decisions to `decisions/`, risks and dependencies to `delivery/raid-log.md`, approvals to `delivery/approvals.md`, scope requests to `delivery/change-requests/`. Link back from the meeting note.
+3. Supersede: older decisions or rules contradicted by newer ones get `status: superseded` and `superseded_by`; link both ways. Never move or delete files.
+4. Digest: meeting summaries older than 60 days go into `meetings/YYYY/YYYY-MM-digest.md` (`type: meeting`, `kind: digest`: decisions, outcomes, links), and the originals get `status: archived`.
+5. Refresh `project/state.md` (under 80 lines). Rewrite only the PM-owned sections ("Where we are", "In progress", "Blocked / risks", "Open questions", "Next milestones"); pull live status from Jira; leave generated blocks alone. Set `last_reviewed` to today.
+6. RAID hygiene: close RAID entries whose Jira issues are done; flag risks with no owner or no update in 30 days.
+7. Budgets: split any index over 100 lines or folder over about 15 docs with a sub-index.
+8. If the `brain-reviewer` agent is available, dispatch it on the diff.
+9. Run `node scripts/brain-check.mjs --write`, fix errors, open one PR `docs(brain): consolidate <period>`. Unresolved contradictions go at the top of the PR body: they need a human decision.
 
 ## Output
 
-PR link, then a summary: promoted N, superseded N, archived N, contradictions needing a decision (listed).
+PR link, then: promoted N, superseded N, digested N, RAID closed N, contradictions needing a decision (listed).

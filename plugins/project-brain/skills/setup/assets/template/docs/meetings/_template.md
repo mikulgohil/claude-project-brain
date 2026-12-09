@@ -1,8 +1,10 @@
 ---
 title: <Meeting topic>
 type: meeting
+kind: meeting
 date: YYYY-MM-DD
 attendees: [<roles>]
+status: active
 ---
 
 # <Meeting topic> - YYYY-MM-DD
@@ -11,7 +13,10 @@ attendees: [<roles>]
 Three to five bullets.
 
 ## Decisions
-- Link each to `../../decisions/NNNN-*.md` (create the decision file; do not leave decisions only here)
+- Link each to its decision file (create it; never leave a decision only here)
+
+## Approvals, risks, change requests
+- Promoted to `delivery/` (link them)
 
 ## Action items
 | Action | Owner (role) | Jira | Due |

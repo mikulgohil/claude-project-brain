@@ -1,55 +1,45 @@
 name: brain-check
 
-# Validates the project brain on pull requests and regenerates its indexes on the
-# default branch. Standard: project-brain plugin, skill "brain-standard".
+# Validates the project brain on pull requests. Read-only: it never pushes.
+# Generated indexes must be committed with the change (Claude Code runs
+# `node scripts/brain-check.mjs --write` before committing; so can you).
+# Standard: the project-brain plugin's references/standard.md.
 
 on:
   pull_request:
     paths:
-      - "docs/**"
-      - "**/README.md"
-      - "CLAUDE.md"
+      - "**/*.md"
+      - "**/brain.yaml"
       - "scripts/brain-check.mjs"
-  push:
-    paths:
-      - "docs/**"
-      - "**/README.md"
-      - "scripts/brain-check.mjs"
+      - "scripts/brain-scan.mjs"
+      - ".github/workflows/brain-check.yml"
+      - ".github/CODEOWNERS"
+
+permissions: {}
+
+concurrency:
+  group: brain-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  check:
-    if: github.event_name == 'pull_request'
+  brain-check:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 20
-      - name: Validate brain (fails on structural errors only)
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Validate brain (structure, links, secrets, personal data)
         run: node scripts/brain-check.mjs --report
-
-  regenerate-indexes:
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Regenerate indexes
-        run: node scripts/brain-check.mjs --write
-      - name: Commit if changed
+      - name: Generated indexes are up to date
         run: |
-          if git diff --quiet; then
-            echo "Indexes already up to date"
-            exit 0
+          node scripts/brain-check.mjs --write --quiet
+          if ! git diff --quiet; then
+            git --no-pager diff --stat
+            echo "::error::Generated indexes are out of date. Run: node scripts/brain-check.mjs --write and commit the result."
+            exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/components/INDEX.md docs/decisions/README.md
-          git commit -m "chore(brain): regenerate indexes [skip ci]"
-          git push

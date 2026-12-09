@@ -1,11 +1,12 @@
 ---
 title: <ComponentName>
 type: component
-summary: <One line: what it is for>
+summary: <One line - what it is for>
 owner: frontend
 status: draft
 last_reviewed: YYYY-MM-DD
 cms_rendering: <rendering or block name in the CMS>
+figma: <Figma link>
 jira: []
 related: []
 ---

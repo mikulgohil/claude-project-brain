@@ -5,13 +5,14 @@ owner: brain-owner
 last_reviewed: YYYY-MM-DD
 ---
 
-# <Project name> - Project brain
+# Project brain
 
-Start here. Read `project/state.md` first: it is the current truth.
-Rules for where things go: the `project-brain:brain-standard` skill.
+Start here. Read [the current state](project/state.md) first: it is the current truth.
+Rules for where things go: the project-brain standard (any project-brain skill, `references/standard.md`).
 
 ## Now
 - [Current state](project/state.md) - what is live, in progress, blocked, open questions
+- [RAID log](delivery/raid-log.md) - risks, assumptions, issues, dependencies
 
 ## Project
 - [Overview](project/overview.md) - what, for whom, scope
@@ -19,17 +20,25 @@ Rules for where things go: the `project-brain:brain-standard` skill.
 - [Environments](project/environments.md) - environments, URLs, release flow
 - [Glossary](project/glossary.md) - client and team terms
 
+## Delivery
+- [Client approvals](delivery/approvals.md) - what was signed off, by whom, with evidence
+- [Change requests](delivery/change-requests/README.md) - scope changes (generated index)
+
 ## Knowledge
 - [Decisions](decisions/README.md) - why things are the way they are (generated index)
 - [Business rules](business-rules/README.md) - client and domain rules
-- [Components](components/INDEX.md) - every component, in plain language (generated)
+- [Components](components/INDEX.md) - every component in plain language (generated)
+- [CMS](cms/README.md) - templates, renderings, datasources
+- [Integrations](integrations/README.md) - APIs and third parties
+- [QA](qa/README.md) - test strategy, UAT, known issues, golden questions
+- [Design](design/README.md) - Figma and design-system notes
+- [Author guide](content/author-guide.md) - how content authors use the site
 - [How-to guides](how-to/README.md) - runbooks
 - [Meetings](meetings/README.md) - summaries and monthly digests
 
-## History
-- [Archive](archive/README.md) - superseded and old material; read only for history questions
-
 ## Live systems (see brain.yaml)
-- Jira: work status, tickets, sprints
+- Jira: work status, tickets, sprints, brain inbox
 - Confluence: published, client-facing pages
-- Slack: day-to-day discussion
+- Slack / Teams: day-to-day discussion
+
+History: superseded, archived and done docs stay where they are; their status marks them as history.

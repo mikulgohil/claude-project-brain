@@ -15,3 +15,9 @@
 - Files touched: docs/reviews/2026-12-09-expert-review.md
 - Decisions: proposed brain inbox (Jira) as PM write path, pending sponsor approval.
 - Follow-ups: build v0.2 P0 items after approval.
+
+## 2026-12-09 (local) - v0.2.0
+- Summary: v0.2.0 built from the expert review: brain inbox write path (Jira) plus ingest skill, self-contained skills with generated references, safety rules (untrusted content, one project per session, Working on line), project registry, checker v2 (all 14 reproduced bugs fixed, monorepo brains, ** globs, secret and PII scan), read-only SHA-pinned CI, hooks (secret-guard, brain-validate), agents (brain-reviewer, card-drafter), delivery/CMS/QA/design/integrations sections, portfolio and handover skills, Microsoft 365 in harvest, QUICKSTART for non-technical users.
+- Files touched: plugins/project-brain/** (standard, lib, skills, agents, hooks, template), scripts/sync.mjs, tests/, .github/workflows/plugin-ci.yml, README.md, QUICKSTART.md, docs/decisions/0002-v0.2-write-path-and-safety.md.
+- Decisions: docs/decisions/0002-v0.2-write-path-and-safety.md.
+- Follow-ups: pilot (README section 21); GitHub custom-connector spike; transfer repo to company org.

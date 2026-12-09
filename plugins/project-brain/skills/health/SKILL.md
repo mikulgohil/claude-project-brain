@@ -1,28 +1,34 @@
 ---
 name: health
 description: >
-  This skill should be used by a brain owner or lead when they ask "how healthy is the
-  project brain", "brain health check", "what docs are stale", "which components have no
-  card", "find contradictions in the brain", or before a handover or audit. It reports
-  stale, missing, oversized and contradicting knowledge with a fix list.
+  This skill should be used by a brain owner or delivery manager when they ask "how healthy
+  is the project brain", "brain health check", "what docs are stale", "which components
+  have no card", "find contradictions in the brain", "brain metrics", "run the golden
+  questions", or before a handover or audit. It reports stale, missing, oversized and
+  contradicting knowledge, adoption metrics and answer quality, with a fix list.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Brain health check
 
-Load the `project-brain:brain-standard` skill first.
+Before anything else, read `${CLAUDE_SKILL_DIR}/references/standard.md` and `${CLAUDE_SKILL_DIR}/references/registry.yaml` (the `references/` folder next to this SKILL.md) and follow them.
 
 ## Steps
 
-1. Locate the brain. If a local clone exists, run `node scripts/brain-check.mjs --report` and use its output as the structural baseline (frontmatter, links, budgets, staleness, missing cards). Otherwise perform the same checks by reading files through the GitHub connector.
-2. Add the checks a script cannot do:
-   - Contradictions: active decisions or rules that disagree with each other.
-   - Drift: component cards whose content no longer matches the code (spot-check the 10 most recently changed components).
-   - State freshness: `state.md` older than one sprint (14 days) is a red flag.
-   - Orphans: decisions not linked from anywhere; meeting notes with decisions never promoted.
-   - Drafts: count of `status: draft` docs and how long they have been draft.
-3. Report as a short table, worst first:
-   | Severity | Finding | File | Fix |
-   Red: blocks trust (contradiction, state.md stale, broken index). Amber: stale or drift. Green summary line: totals.
-4. Offer to fix: amber and red items through `project-brain:consolidate` or `project-brain:capture`. Never fix without confirmation.
+1. Bind to the project. With a local clone run `node scripts/brain-check.mjs --report` for the structural baseline; otherwise do the same checks by reading files.
+2. Judgement checks:
+   - Contradictions between active decisions and rules.
+   - Drift: spot-check the 10 most recently changed components against their cards.
+   - `state.md` older than 14 days.
+   - Orphans: decisions linked from nowhere; meeting notes with unpromoted decisions, risks or approvals.
+   - Drafts: count of `status: draft` and how long they have been draft.
+   - RAID entries with no owner or no update in 30 days.
+3. Metrics (from git history and Jira):
+   - brain pull requests per week, share merged, median days open (flag any open over 3 days);
+   - brain inbox items waiting (Jira label `brain-inbox`);
+   - share of cards `active` versus `draft`; median age of `state.md`.
+4. Answer quality: if `docs/qa/golden-questions.md` exists, answer each question with `/project-brain:ask` rules and compare with the expected answer and source; report pass, partial, fail.
+5. Report, worst first: `| Severity | Finding | File | Fix |`. Red: contradiction, stale `state.md`, broken index, failing golden questions. Amber: stale or drifting docs, old PRs. Then the metrics table.
+6. For audits or handovers, offer to save the report as `docs/qa/health-YYYY-MM-DD.md` through `/project-brain:capture`.
+7. Offer fixes via `/project-brain:consolidate` or `/project-brain:capture`. Never fix without confirmation.
