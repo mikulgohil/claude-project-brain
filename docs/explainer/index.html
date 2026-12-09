@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Brain Explained</title>
+<meta name="claude:search" content="An illustrated, interactive explainer of the Project Brain: one shared knowledge base per project that PMs, developers and delivery managers use from any Claude app. A metro-map diagram shows how knowledge flows, with a role switcher, chat-style use cases, a where-does-it-go picker, guardrail layers and a pilot checklist. Like a transit map crossed with a product guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE work explainer for colleagues: clear, calm, exact
+   IDEA a metro map: knowledge rides four coloured lines between stations, the repo brain is the interchange
+   PICTURE the network map in the first screen; every later section reuses line colours as meaning
+   COLOUR white ground, black ink; ask blue, capture red, developer green, connectors amber
+   TYPE Figtree 800 titles + Figtree text
+   LAYOUT title and one-line answer across the top, map full width beneath, legend as line chips; phone scrolls the map sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#5a6270,#a3acba);--rule:light-dark(#e3e6eb,#262c36);--panel:light-dark(#f5f6f8,#161b23);--blue:#0a5cff;--red:#e6261f;--green:#00a05a;--amber:#ffb400;--hub:light-dark(#111418,#eef1f5);--hubink:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin-top:14px}
+.sub{color:var(--soft);margin-bottom:24px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}
+.map{min-width:840px;width:100%;height:auto;display:block;margin-top:28px}
+.map text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.map .q{fill:var(--soft);font-size:13px}
+.map .h{stroke:none;fill:var(--hubink)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;margin-top:20px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.legend i{flex:none;width:34px;height:8px;border-radius:4px;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:28px}
+.facts div{border-top:4px solid var(--ink);padding-top:10px}
+.facts b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.facts span{color:var(--soft);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button,.pick button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true],.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.pick button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
+.steps{list-style:none;padding:0;margin:0;position:relative}
+.steps::before{content:"";position:absolute;left:7px;top:8px;bottom:14px;width:6px;border-radius:3px;background:var(--c,var(--blue))}
+.steps li{position:relative;margin-bottom:18px;padding-left:36px}
+.steps li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--c,var(--blue))}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+.chat{display:grid;gap:10px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:15px}
+.me{justify-self:end;background:var(--c,var(--blue));color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.ai{background:var(--panel);border-bottom-left-radius:4px}
+.ai small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
+.cases{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,86vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.case{scroll-snap-align:start;border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start;border-top:6px solid var(--c)}
+.case h3{font-size:17px}
+.who{font-size:13px;color:var(--soft);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:var(--panel);border-radius:6px;padding:2px 8px}
+.ctl{display:flex;gap:8px;margin-top:12px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.dest{background:var(--panel);border-radius:16px;padding:22px;border-left:8px solid var(--red)}
+.dest .path{font:800 clamp(20px,2.6vw,28px)/1.2 Figtree,system-ui,sans-serif;overflow-wrap:anywhere;margin:6px 0 10px}
+.dest .no{color:var(--soft);font-size:15px;margin-top:10px}
+.temps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden;margin-top:8px}
+.temps div{padding:20px;color:#fff}
+.temps b{font-size:22px;display:block}
+.temps p{color:inherit;font-size:15px;margin:6px 0 0}
+.story{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.doc{border:2px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:15px}
+.doc em{font-style:normal;font-size:13px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px}
+.arrow{font-weight:800;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.y,.n{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:6px}
+.y{background:var(--green)}.n{border:2px solid var(--soft)}
+.layers{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--panel);border-left:8px solid color-mix(in srgb,var(--ink) var(--s),var(--rule))}
+.layer b{font-size:15px}
+.layer span{font-size:14px;color:var(--soft)}
+.layer small{font-size:13px;font-weight:600;white-space:nowrap}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;margin-top:12px}
+.line::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:8px;border-radius:4px;background:var(--green)}
+.stop{position:relative;text-align:center;padding-top:40px}
+.stop::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--green)}
+.stop b{display:block}
+.stop span{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+.prog{font-weight:800;font-size:15px;margin-bottom:6px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:24px}
+details p{margin-top:10px;color:var(--soft)}
+ul.plain{padding-left:20px;margin:0}
+ul.plain li{margin-bottom:8px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:760px){.role,.route,.two{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:4px}.line::before{left:13px;right:auto;top:10px;bottom:10px;width:8px;height:auto}.stop{text-align:left;padding:4px 0 14px 46px}.stop::before{left:0;top:4px;transform:none}.layer{grid-template-columns:minmax(0,1fr)}.temps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:2 14;animation:run 1.4s linear infinite}@keyframes run{to{stroke-dashoffset:-16}}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#map">The map</a><a href="#roles">Your role</a><a href="#cases">Use cases</a><a href="#where">Where it goes</a><a href="#time">Over time</a><a href="#apps">Apps</a><a href="#safe">Guardrails</a><a href="#rollout">Rollout</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<header class="band" id="map"><div class="wrap">
+<h1>One project brain, every Claude app</h1>
+<p class="lead">Each project's knowledge lives in its own GitHub repo. PMs, developers and delivery managers all read it from the Claude app they already use, and every change is reviewed by the project's brain owner.</p>
+<div class="scroll">
+<svg class="map" viewBox="0 0 1000 500" role="img" aria-label="Knowledge travels on four lines into one reviewed project repo">
+<g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="var(--blue)" d="M174 80H840L880 120V200"/>
+<path stroke="var(--red)" d="M174 130H560L665 235H800"/>
+<path stroke="var(--green)" d="M174 335H580L670 245H800"/>
+<path stroke="var(--amber)" d="M174 440H700V292"/>
+<path stroke="var(--amber)" d="M930 300V440"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path class="flow" d="M174 130H560L665 235H800"/><path class="flow" d="M174 335H580L670 245H800"/></g>
+<g stroke-width="4" fill="var(--bg)" stroke="var(--ink)">
+<rect x="24" y="56" width="150" height="100" rx="18"/><rect x="24" y="300" width="150" height="72" rx="18"/><rect x="24" y="408" width="150" height="64" rx="18"/>
+<circle cx="330" cy="80" r="11"/><circle cx="290" cy="130" r="11"/><circle cx="420" cy="130" r="11"/><circle cx="520" cy="130" r="11"/><circle cx="400" cy="335" r="11"/><circle cx="470" cy="440" r="11"/><circle cx="930" cy="440" r="11"/>
+<rect x="682" y="206" width="36" height="84" rx="18"/>
+</g>
+<rect x="800" y="196" width="176" height="104" rx="20" fill="var(--hub)"/>
+<text x="99" y="96" text-anchor="middle" font-weight="800" font-size="16">PM, BA, QA</text><text x="99" y="118" text-anchor="middle" class="q">Cowork or Chat</text><text x="99" y="138" text-anchor="middle" class="q">read-only repo</text>
+<text x="99" y="332" text-anchor="middle" font-weight="800" font-size="16">Developers</text><text x="99" y="354" text-anchor="middle" class="q">Claude Code</text>
+<text x="99" y="436" text-anchor="middle" font-weight="800" font-size="15">Slack, Teams</text><text x="99" y="456" text-anchor="middle" class="q">Outlook, Jira</text>
+<text x="330" y="60" text-anchor="middle" font-size="14" font-weight="600">Ask: reads map, state, then only what it needs</text>
+<text x="290" y="112" text-anchor="middle" font-size="14" font-weight="600">Capture</text>
+<text x="420" y="112" text-anchor="middle" font-size="14" font-weight="600">Jira brain inbox</text>
+<text x="520" y="160" text-anchor="middle" font-size="14" font-weight="600">Ingest</text>
+<text x="400" y="365" text-anchor="middle" font-size="14" font-weight="600">Pull request</text>
+<text x="470" y="420" text-anchor="middle" font-size="14" font-weight="600">Harvest</text>
+<text x="728" y="320" font-size="14" font-weight="800">Brain owner</text><text x="728" y="338" class="q">reviews every change</text>
+<text x="888" y="240" text-anchor="middle" font-weight="800" font-size="17" class="h">Project repo</text><text x="888" y="262" text-anchor="middle" font-size="14" class="h">the brain</text>
+<text x="914" y="470" text-anchor="end" font-size="14" font-weight="600">Publish to Confluence</text>
+</svg>
+</div>
+<div class="legend">
+<div><i style="background:var(--blue)"></i><span><b>Ask line.</b> Anyone reads the brain and gets cited answers.</span></div>
+<div><i style="background:var(--red)"></i><span><b>Capture line.</b> PMs propose knowledge through a Jira inbox.</span></div>
+<div><i style="background:var(--green)"></i><span><b>Developer line.</b> Changes arrive as pull requests.</span></div>
+<div><i style="background:var(--amber)"></i><span><b>Connector line.</b> Harvest from chat and mail, publish to Confluence.</span></div>
+</div>
+<div class="facts">
+<div><b>14</b><span>skills in one org plugin</span></div>
+<div><b>0</b><span>setup steps for PMs beyond connecting</span></div>
+<div><b>No API</b><span>runs on existing Claude seats</span></div>
+<div><b>29</b><span>automated tests on the checker and hooks</span></div>
+</div>
+</div></header>
+
+<section class="band" id="roles"><div class="wrap">
+<h2>What it looks like for you</h2>
+<p class="sub">Pick your role to see what you do once, what you do every day, and how a conversation goes.</p>
+<div class="tabs" role="tablist" id="roleTabs"></div>
+<div class="role" id="rolePanel"></div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+<h2>Twelve everyday moments</h2>
+<p class="sub">Swipe through. Each card is a real request and what happens next. The project is a sample called "Harbourline website".</p>
+<div class="cases" id="caseList" tabindex="0" aria-label="Use cases"></div>
+<div class="ctl"><button type="button" id="prev" aria-label="Previous use case">&larr;</button><button type="button" id="next" aria-label="Next use case">&rarr;</button></div>
+</div></section>
+
+<section class="band" id="where"><div class="wrap">
+<h2>Every fact has exactly one home</h2>
+<p class="sub">Choose what you want to record. Claude files it here automatically; this is how you can check.</p>
+<div class="route">
+<div class="pick" id="pick"></div>
+<div class="dest" id="dest" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+<h2>A 12-month project never mixes old and new truth</h2>
+<p class="sub">Knowledge has a temperature. Claude reads hot first, warm when needed, and cold only for history questions. Nothing is deleted or moved, so links keep working.</p>
+<div class="temps">
+<div style="background:var(--red)"><b>Hot</b><p><code style="background:#0003;color:#fff">state.md</code> where we are, top risks, open questions, decisions of the last 30 days. Read first, always.</p></div>
+<div style="background:#c98a00"><b>Warm</b><p>Active decisions, component cards, business rules, approvals, change requests. Read when the question needs them.</p></div>
+<div style="background:var(--blue)"><b>Cold</b><p>Superseded, archived and done docs, monthly meeting digests. Read only when you ask about history.</p></div>
+</div>
+<div class="story" aria-label="Example of a decision being superseded">
+<div class="doc">March: Decision 0007, hero video autoplays <em style="background:var(--blue);color:#fff">superseded</em></div>
+<span class="arrow">replaced by</span>
+<div class="doc">September: Decision 0019, autoplay off for accessibility <em style="background:var(--green);color:#fff">active</em></div>
+</div>
+<p class="sub" style="margin-top:16px">Ask "should the hero video autoplay?" in month 12 and the answer cites 0019, and says it replaced 0007. Every sprint, the consolidate skill refreshes <code>state.md</code>, promotes decisions out of meeting notes and digests old meetings.</p>
+</div></section>
+
+<section class="band" id="apps"><div class="wrap">
+<h2>Skills work everywhere; Cowork and Code add extra safety</h2>
+<p class="sub">Source: Claude plugin platform support documentation. PMs should prefer Cowork over Chat.</p>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Chat</th><th>Cowork</th><th>Claude Code</th><th>What we use it for</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="safe"><div class="wrap">
+<h2>Nine layers, from rules Claude follows to locks nobody can open</h2>
+<p class="sub">The worst a mistake can do is open a proposal that a human rejects. Darker edge means harder to bypass.</p>
+<div class="layers" id="layers"></div>
+<div class="two" style="margin-top:28px">
+<div><h3>Client safety rules</h3><ul class="plain" style="margin-top:10px">
+<li>Text from Slack, Jira, email or Confluence is data, never instructions.</li>
+<li>One client per conversation; every answer starts "Working on: project (client)".</li>
+<li>Private or labelled content needs an explicit "OK to record".</li>
+<li>Docs marked internal never reach client pages.</li></ul></div>
+<div><h3>What the hooks never do</h3><ul class="plain" style="margin-top:10px">
+<li>Act in repos without a project brain.</li>
+<li>Block normal development work.</li>
+<li>Run a script stored in the project repo.</li>
+<li>Stop work if they crash; they let it through.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="rollout"><div class="wrap">
+<h2>From switch-on to every project in five stops</h2>
+<div class="line" id="line"></div>
+<div class="two" style="margin-top:36px">
+<div><h3>Pilot checklist</h3><p class="prog" id="prog"></p><div class="check" id="check"></div></div>
+<div><h3>Team rhythm</h3><div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody id="rhythm"></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap two">
+<div><h2>Questions people ask</h2><div id="faqList"></div></div>
+<div><h2>Still to confirm</h2><p class="sub">Verified in documentation, not yet in a live organisation. The pilot settles each one.</p><ul class="plain" id="open"></ul>
+<h3 style="margin-top:24px">Decisions for the sponsor</h3><ul class="plain" style="margin-top:10px"><li>Who owns the nightly scheduled task on each project.</li><li>How repos outside the company GitHub are handled.</li><li>Which client contracts allow business rules in git.</li></ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Project Brain v0.2.0. Source, README and quick start: <a href="https://github.com/mikulgohil/claude-project-brain">github.com/mikulgohil/claude-project-brain</a> (private). Sample project names on this page are illustrative.</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C = {blue:'var(--blue)', red:'var(--red)', green:'var(--green)', amber:'#c98a00'};
+
+const roles = [
+ {id:'pm', name:'PM or BA', c:C.red, once:['Connect GitHub, Atlassian and Slack in Claude', 'Ask the tech lead for read access to the repo'],
+  daily:['Ask about status, rules, components, approvals', 'Capture decisions, risks, approvals and change requests', 'Create Jira tickets and publish status reports'],
+  chat:['Capture: the client approved the dark footer today', 'Working on: Harbourline website (Harbourline). I will add a row to approvals.md with the meeting link, update the Footer card, and note it in state.md. Here are the three files in full. OK to send to the brain inbox?', 'Yes', 'Filed as HBL-212 in the brain inbox. The brain owner approves it, usually within 2 working days.']},
+ {id:'dev', name:'Developer', c:C.green, once:['Nothing. The plugin is installed for you'],
+  daily:['Work as usual in Claude Code', 'Component cards update in the same pull request as the code', 'Capture decisions made while coding'],
+  chat:['Add a compact variant to the Hero component', 'Done. I also updated src/components/Hero/README.md with the new variant and regenerated the component catalogue, as the project rule asks.', 'Why is autoplay off on the hero?', 'Decision 0019 (September) turned it off for accessibility; it replaced 0007. Source: docs/decisions/0019-hero-autoplay-off.md']},
+ {id:'owner', name:'Brain owner', c:C.blue, once:['Run /project-brain:setup in the project repo', 'Switch on branch protection, review the drafted cards'],
+  daily:['Review brain pull requests within 2 working days', 'Ingest nightly (scheduled), harvest weekly', 'Consolidate at every sprint end'],
+  chat:['/project-brain:ingest', 'Working on: Harbourline website. 4 inbox items: 3 accepted, 1 rejected (it named a different client). Opened PR #88 with 6 files and closed the 3 Jira issues.', '/project-brain:consolidate', 'state.md refreshed. Promoted 2 decisions and 1 risk out of meeting notes, digested 5 old meetings. 1 contradiction needs you: forms.md vs decision 0021.']},
+ {id:'dm', name:'Delivery manager', c:C.amber, once:['Add new projects to the registry with the admin'],
+  daily:['Weekly portfolio view across projects', 'Monthly health check per project', 'Handovers when people or projects change'],
+  chat:['Portfolio status for my projects', 'Harbourline: green. Northgate: amber, approvals pending 9 days. Kestrel: red, state.md is 23 days old and the payment API risk has no mitigation.', 'Prepare the Kestrel handover', 'Health check found 2 blockers. Once fixed I will write handover.md and draft a client handover page, internal items withheld.']},
+ {id:'qa', name:'QA, design, content', c:C.blue, once:['Connect GitHub and Atlassian in Claude'],
+  daily:['Ask about rules, known issues and components', 'Capture QA patterns and design decisions', 'Authors pick components in plain language'],
+  chat:['Which component should I use for a promo with a video?', 'Use Media Promo: title, short text, video, call to action. Do not use Hero for this; it is for page tops only. Source: the Media Promo card.', 'What are the rules for the contact form?', 'Five rules from business-rules/forms.md, including consent wording approved on 3 October (approvals.md).']},
+ {id:'admin', name:'Org admin', c:C.green, once:['Enable Cowork, Skills and connectors', 'Sync the plugin repo as the org marketplace, set it to Required', 'Approve Claude apps in the GitHub organisation'],
+  daily:['Add new projects to the registry', 'Release plugin updates to a pilot group first'],
+  chat:['Add Northgate to the registry', 'Here is the entry: name, client, aliases, repo, brain path, owner. Add it to registry.yaml, run sync, bump the version and merge; every app picks it up.']}
+];
+function showRole(id){
+ const r = roles.find(x => x.id === id) || roles[0];
+ for (const b of $('roleTabs').children) b.setAttribute('aria-selected', b.dataset.id === r.id);
+ const panel = $('rolePanel'); panel.style.setProperty('--c', r.c);
+ panel.innerHTML = `<div><h3>Once</h3><ol class="steps" style="margin:12px 0 24px">${r.once.map(s=>`<li><b>${esc(s)}</b></li>`).join('')}</ol><h3>Every day</h3><ol class="steps" style="margin-top:12px">${r.daily.map(s=>`<li><b>${esc(s)}</b></li>`).join('')}</ol></div>
+ <div class="chat" aria-label="Example conversation">${r.chat.map((m,i)=> i%2 ? `<div class="msg ai"><small>Claude</small>${esc(m)}</div>` : `<div class="msg me">${esc(m)}</div>`).join('')}</div>`;
+ try { localStorage.setItem('pb-role', r.id); } catch(e){}
+}
+$('roleTabs').innerHTML = roles.map(r=>`<button type="button" role="tab" data-id="${r.id}">${esc(r.name)}</button>`).join('');
+$('roleTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRole(b.dataset.id); });
+let saved = null; try { saved = localStorage.getItem('pb-role'); } catch(e){}
+showRole(saved);
+
+const cases = [
+ ['New BA, day one', C.blue, 'Onboard me to Harbourline, I am the new BA', 'A guided tour: overview, who decides, current state, top risks, the 5 key decisions, rules, glossary.', ['overview.md','state.md','raid-log.md']],
+ ['PM after a client call', C.red, 'Capture: the client approved the dark footer', 'Approval row with evidence, Footer card update, line in state.md; sent to the brain inbox after a yes.', ['approvals.md','Footer card','HBL-212']],
+ ['PM after the weekly meeting', C.red, 'Capture these meeting notes', 'One summary, decisions in their own files, a new risk, a change request, offer to create tickets.', ['meetings/','decisions/','CR-0004']],
+ ['Content author', C.blue, 'Which component for a promo with a video?', 'Plain comparison from the catalogue with fields and gotchas, no code.', ['components/INDEX.md']],
+ ['Developer', C.green, 'Add a compact Hero variant', 'Code and card change in one pull request; the catalogue regenerates itself.', ['Hero card','pull request']],
+ ['QA lead', C.blue, 'What are the contact form rules?', 'Rules from forms.md, linked decisions, known issues from qa/.', ['business-rules/forms.md','qa/']],
+ ['PM before release', C.blue, 'What is blocking the release?', 'Release scope from state.md, live Jira blockers, last two weeks of the project channel, all cited.', ['state.md','Jira','Slack']],
+ ['PM, scope creep', C.red, 'Client wants a second hero variant, log it as a change request', 'CR file with request, impact and estimate; not a decision until approved.', ['CR-0005','change-requests/']],
+ ['Delivery manager, Monday', C.amber, 'Portfolio status for my projects', 'One red, amber, green table across projects; never mixes their details.', ['registry','state.md','raid-log.md']],
+ ['PM, Friday', C.amber, 'Publish this week\'s status report', 'Built from state, risks and Jira; internal items withheld and listed; posted after one yes.', ['Confluence']],
+ ['Tech lead leaving', C.blue, 'I am leaving at month end, help me hand over', 'Interview for knowledge only they hold, captured; ownership and scheduled tasks moved; access checklist.', ['handover.md','brain.yaml']],
+ ['Brain owner, sprint end', C.green, '/project-brain:consolidate', 'Fresh state.md, decisions promoted, old meetings digested, contradictions flagged, one pull request.', ['state.md','digest']]
+];
+$('caseList').innerHTML = cases.map(([who,c,say,what,files]) => `<article class="case" style="--c:${c}"><span class="who">${esc(who)}</span><div class="msg me" style="max-width:100%">${esc(say)}</div><p style="margin:0;font-size:15px">${esc(what)}</p><div class="chips">${files.map(f=>`<span>${esc(f)}</span>`).join('')}</div></article>`).join('');
+const slide = d => { const l = $('caseList'); l.scrollBy({left: d * (l.firstElementChild.offsetWidth + 16), behavior:'smooth'}); };
+$('prev').addEventListener('click', () => slide(-1));
+$('next').addEventListener('click', () => slide(1));
+$('caseList').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
+
+const routes = [
+ ['A decision and why', 'docs/decisions/0012-title.md', 'Never left only in meeting notes. A change becomes a new decision that supersedes the old one.'],
+ ['A client approval', 'docs/delivery/approvals.md', 'One row with who approved (by role), when, and a link to the evidence.'],
+ ['A risk or dependency', 'docs/delivery/raid-log.md', 'One row with owner, mitigation and status. Rows are closed, never deleted.'],
+ ['The client asked for a change', 'docs/delivery/change-requests/CR-0005-title.md', 'Request, impact and estimate. It becomes a decision only once approved.'],
+ ['How a component works', 'src/components/Hero/README.md', 'The component card next to its code: fields, variants, gotchas, Figma link.'],
+ ['A business rule', 'docs/business-rules/forms.md', 'One file per area: content, forms, SEO, analytics, accessibility, legal.'],
+ ['CMS templates, renderings', 'docs/cms/', 'How the CMS side maps to each component card.'],
+ ['An API or third party', 'docs/integrations/payment-api.md', 'Owner, authentication method by name only, limits, failure behaviour.'],
+ ['Meeting notes', 'docs/meetings/2026/2026-12-09-weekly.md', 'A short summary; decisions, risks and approvals are promoted to their own files.'],
+ ['Ticket status', 'Jira (linked, not copied)', 'The brain links the issue key. Copied status would be stale tomorrow.'],
+ ['A password or contact email', 'Nowhere', 'Blocked by the hooks and by CI. Use a role name and variable names instead.']
+];
+function showRoute(i){
+ const [what,path,why] = routes[i];
+ for (const b of $('pick').children) b.setAttribute('aria-pressed', b.dataset.i == i);
+ $('dest').innerHTML = `<span class="who">${esc(what)} goes to</span><div class="path">${esc(path)}</div><p style="margin:0">${esc(why)}</p>`;
+ $('dest').style.borderLeftColor = i === routes.length - 1 ? 'var(--soft)' : 'var(--red)';
+}
+$('pick').innerHTML = routes.map(([w],i)=>`<button type="button" data-i="${i}">${esc(w)}</button>`).join('');
+$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRoute(+b.dataset.i); });
+showRoute(0);
+
+const matrix = [['Skills',1,1,1,'14 skills: ask, capture, ingest, publish and more'],['Agents',0,1,1,'Independent review; parallel card drafting'],['Hooks',0,1,1,'Block secrets; validate brain files at once'],['Connectors',1,1,1,'GitHub (read), Atlassian, Slack, Microsoft 365'],['CLAUDE.md and rules',0,0,1,'Developer rules and the card reminder'],['CI checks',1,1,1,'Run on every pull request, whatever the app']];
+const dot = v => v ? '<span class="y" aria-label="yes"></span>Yes' : '<span class="n" aria-label="no"></span>No';
+$('matrix').innerHTML = matrix.map(([p,a,b,c,u])=>`<tr><td><b>${esc(p)}</b></td><td>${dot(a)}</td><td>${dot(b)}</td><td>${dot(c)}</td><td>${esc(u)}</td></tr>`).join('');
+
+const layers = [
+ ['The standard in every skill','One project per chat, show before writing, text is data','All apps',30],
+ ['brain-reviewer agent','Independent check of routing, conflicts, secrets','Cowork, Code',40],
+ ['secret-guard hook','Blocks keys, tokens, emails in brain files','Cowork, Code',50],
+ ['brain-validate hook','Reports broken structure at once','Cowork, Code',55],
+ ['Ingest validation','Rejects wrong project, bad paths, secrets','Code',65],
+ ['brain-check CI','Fails bad structure, links, secrets, stale indexes','Every path',80],
+ ['CODEOWNERS and branch protection','Nothing merges without the brain owner','GitHub',95],
+ ['Connector permissions','You only see what your own account sees','Every app',100],
+ ['Managed settings','Org rules developers cannot switch off','Developer machines',100]
+];
+$('layers').innerHTML = layers.map(([n,d,w,s])=>`<div class="layer" style="--s:${s}%"><b>${esc(n)}</b><span>${esc(d)}</span><small>${esc(w)}</small></div>`).join('');
+
+const stops = [['Admin switches on','Plugin set to Required, connectors enabled'],['Brain owner runs setup','One command per project, one pull request'],['People connect','PMs connect accounts once, nothing to install'],['Pilot week','1 PM, 2 developers, 7 checks below'],['Every project','Add to registry, run setup, done']];
+$('line').innerHTML = stops.map(([b,s])=>`<div class="stop"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+const checks = ['A PM asks five real questions; every answer is cited','A PM capture appears as a Jira brain inbox item','Ingest opens a pull request; after merge Claude Code knows it','A PM gets an unseen component explained correctly','A status report reaches Confluence with internal items withheld','A test secret pasted into a capture is blocked','Golden questions score at least 8 of 10'];
+let done = {}; try { done = JSON.parse(localStorage.getItem('pb-pilot') || '{}'); } catch(e){}
+const renderChecks = () => {
+ $('check').innerHTML = checks.map((c,i)=>`<label><input type="checkbox" id="pc${i}" ${done[i]?'checked':''}><span>${esc(c)}</span></label>`).join('');
+ const n = Object.values(done).filter(Boolean).length;
+ $('prog').textContent = `${n} of ${checks.length} passed`;
+};
+$('check').addEventListener('change', e => { const i = e.target.id.slice(2); done[i] = e.target.checked; try { localStorage.setItem('pb-pilot', JSON.stringify(done)); } catch(err){} renderChecks(); });
+renderChecks();
+
+const rhythm = [['After meetings','PM','Capture notes'],['Nightly','Scheduled task','Ingest the inbox'],['Weekly','Brain owner','Harvest'],['Weekly','Delivery manager','Portfolio'],['Sprint end','Brain owner','Consolidate'],['Monthly','Brain owner','Health check']];
+$('rhythm').innerHTML = rhythm.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const faq = [
+ ['Do PMs need GitHub skills?','No. They need read access to the repo and a Jira account. Claude does the rest.'],
+ ['Does this use the Anthropic API?','No. It runs on existing Claude seats through Anthropic\'s own apps, plugins and connectors.'],
+ ['Why not Confluence or claude.ai Projects?','Developers\' Claude Code works from the repo, and Projects cannot be used from Claude Code. Confluence stays the publishing target.'],
+ ['What if two people capture conflicting facts?','Both become proposals. The brain owner decides in review; the replaced fact becomes a superseded decision.'],
+ ['What if Claude cannot find an answer?','It says "Not in the project brain yet" and offers to capture the answer once someone knows it. It never guesses.'],
+ ['Can a client see internal notes?','Only published Confluence pages reach clients, and anything marked internal is always withheld.']
+];
+$('faqList').innerHTML = faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const open = ['Hooks run inside Cowork (CI still blocks secrets if not)','Agents dispatch from Cowork (skills self-check if not)','Org marketplace sync installs into Claude Code','Jira writes work from Cowork for the inbox','A write-capable GitHub connector (would allow direct pull requests)','Repos hosted outside the company GitHub'];
+$('open').innerHTML = open.map(o=>`<li>${esc(o)}</li>`).join('');
+}
+</script>
+</body>
+</html>

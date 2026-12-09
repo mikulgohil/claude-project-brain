@@ -27,3 +27,9 @@
 - Files touched: plugins/project-brain/hooks/brain-files.mjs, plugins/project-brain/lib/brain-scan.mjs, plugins/project-brain/lib/brain-check.mjs (+ generated template copies), tests/.
 - Decisions: a brain is only a folder named docs holding brain.yaml and INDEX.md, in both hook and CI.
 - Follow-ups: none.
+
+## 2026-12-09 (local) - visual explainer
+- Summary: Added an interactive explainer page (metro-map diagram, role switcher, use cases, where-it-goes picker, lifecycle, guardrail layers, rollout and pilot checklist), published as a private claude.ai artifact.
+- Files touched: docs/explainer/index.html
+- Decisions: explainer replaces the text-heavy doc for onboarding audiences.
+- Follow-ups: share the artifact with leadership when ready.
