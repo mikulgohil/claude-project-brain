@@ -19,9 +19,15 @@ confluence:
   publish_parent_page: "<page id where generated pages go>"
 
 slack:
-  channels:
+  channels:                # every channel the brain may read
     - "#<project>-dev"
     - "#<project>-client"
+  internal_channels: ["#<project>-dev"]   # may receive internal posts
+  client_channels: ["#<project>-client"]  # client can read: never post internal content
+  digest_channel: ""       # internal channel for the scheduled weekly digest; setting it is the owner's approval
+
+write:
+  mode: inbox              # inbox (Jira brain inbox, default) | github-pr (only after the GitHub write spike passes)
 
 m365:                      # leave empty if the team does not use Microsoft 365
   teams_channels: []

@@ -7,7 +7,7 @@ description: >
   in Slack", "make a Confluence page from the brain". The brain stays the source; the
   published page is a generated copy.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Publish from the brain

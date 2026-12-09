@@ -3,6 +3,10 @@
 You do not need GitHub skills for this.
 You talk to Claude; Claude looks things up and records knowledge for you.
 
+## Try it first
+
+Before your own project is set up, ask your admin which repo holds the demo brain and say "Work on Harbourline website". Everything in it is sample data.
+
 ## One-time setup (about 2 minutes)
 
 1. Open Claude (the desktop app with **Cowork**, or claude.ai).

@@ -8,10 +8,12 @@
 //   node scripts/brain-check.mjs --report   also list warnings
 //   node scripts/brain-check.mjs --quiet    print only errors
 //   --root <dir>                            repo root (default: current directory)
+//   --diff-base <ref>                       also warn when a component's code changed since <ref> but its card did not
 
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
 import { scanText } from "./brain-scan.mjs";
 
 export const SKIP_DIRS = new Set([
@@ -137,7 +139,7 @@ export function parseFrontmatter(text) {
 
 // ---------------------------------------------------------------- the check
 
-export function runCheck({ root = ".", write = false, today = new Date() } = {}) {
+export function runCheck({ root = ".", write = false, today = new Date(), changedFiles = null } = {}) {
   const ROOT = path.resolve(root);
   const errors = [];
   const warnings = [];
@@ -217,6 +219,7 @@ export function runCheck({ root = ".", write = false, today = new Date() } = {})
     }
     if (!fs.existsSync(path.join(b.docsDir, "project", "state.md"))) warn(path.join(b.docsDir, "project", "state.md"), "missing state.md (the hot tier)");
     checkMissingCards(b);
+    if (changedFiles) checkDrift(b);
     regenerateAll(b);
   }
 
@@ -334,6 +337,17 @@ export function runCheck({ root = ".", write = false, today = new Date() } = {})
     }
   }
 
+  // A component whose code changed in this change set, while its card did not, is probably drifting.
+  function checkDrift(b) {
+    const changedSet = new Set(changedFiles.map((f) => path.resolve(ROOT, f)));
+    for (const c of b.cards) {
+      const dir = path.dirname(c.file);
+      if (changedSet.has(c.file)) continue;
+      const touched = [...changedSet].filter((f) => f.startsWith(dir + path.sep) && SOURCE_EXT.test(f) && !/\.(test|spec|stories)\./.test(f));
+      if (touched.length) warn(c.file, `code changed in ${toPosix(path.relative(ROOT, dir))}/ (${touched.length} file${touched.length > 1 ? "s" : ""}) but this card was not updated; check props, fields and variants`);
+    }
+  }
+
   function regenerateAll(b) {
     const compIndex = path.join(b.docsDir, "components", "INDEX.md");
     const cards = b.cards
@@ -372,6 +386,20 @@ export function runCheck({ root = ".", write = false, today = new Date() } = {})
       "| Change request | Status | Requested | By | Jira |",
       "|---|---|---|---|---|",
       ...crs.map((d) => `| [${cell(d.fm.title)}](${linkTo(crIndex, d.file)}) | ${cell(d.fm.status)} | ${cell(d.fm.date)} | ${cell(d.fm.requested_by)} | ${cell(d.fm.jira)} |`),
+    ].join("\n"), false);
+
+    // Search map: every doc and card in one flat, sortable list, for clients whose search is weak.
+    const kwFile = path.join(b.docsDir, "KEYWORDS.md");
+    const all = [...b.docs, ...b.cards]
+      .filter((d) => d.fm && d.file !== kwFile && !/(^|\/)INDEX\.md$/.test(toPosix(d.file)))
+      .map((d) => ({ ...d, t: String(d.fm.title || path.basename(d.file, ".md")) }))
+      .sort((x, y) => x.t.localeCompare(y.t));
+    regenerate(kwFile, "keywords", [
+      `${all.length} entries. Warm and hot docs first in each search; status shows what is history.`,
+      "",
+      "| Topic | Type | Status | Tags | File |",
+      "|---|---|---|---|---|",
+      ...all.map((d) => `| [${cell(d.t)}](${linkTo(kwFile, d.file)}) | ${cell(d.fm.type)} | ${cell(d.fm.status)} | ${cell(d.fm.tags)} | ${cell(toPosix(path.relative(ROOT, d.file)))} |`),
     ].join("\n"), false);
   }
 
@@ -427,12 +455,22 @@ function main(argv) {
   const args = argv.slice(2);
   const rootIdx = args.indexOf("--root");
   if (rootIdx >= 0 && (!args[rootIdx + 1] || args[rootIdx + 1].startsWith("--"))) {
-    console.error("usage: node brain-check.mjs [--write] [--report] [--quiet] [--root <dir>]");
+    console.error("usage: node brain-check.mjs [--write] [--report] [--quiet] [--root <dir>] [--diff-base <ref>]");
     process.exit(2);
   }
   const report = args.includes("--report");
   const quiet = args.includes("--quiet");
-  const res = runCheck({ root: rootIdx >= 0 ? args[rootIdx + 1] : ".", write: args.includes("--write") });
+  const root = rootIdx >= 0 ? args[rootIdx + 1] : ".";
+  const baseIdx = args.indexOf("--diff-base");
+  let changedFiles = null;
+  if (baseIdx >= 0) {
+    const ref = args[baseIdx + 1];
+    if (!ref || ref.startsWith("--") || !/^[\w./-]+$/.test(ref)) { console.error("--diff-base needs a git ref (letters, digits, . / _ -)"); process.exit(2); }
+    try {
+      changedFiles = execFileSync("git", ["-C", root, "diff", "--name-only", `${ref}...HEAD`], { encoding: "utf8" }).split("\n").filter(Boolean);
+    } catch { console.error(`warn: could not diff against ${ref}; drift check skipped`); }
+  }
+  const res = runCheck({ root, write: args.includes("--write"), changedFiles });
   for (const f of res.changed) console.log(`regenerated ${f}`);
   for (const e of res.errors) console.log(`ERROR  ${e.file}  ${e.msg}`);
   if (report) for (const w of res.warnings) console.log(`warn   ${w.file}  ${w.msg}`);

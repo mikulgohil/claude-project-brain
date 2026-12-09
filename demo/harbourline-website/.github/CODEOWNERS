@@ -1,0 +1,4 @@
+/docs/ @your-org/harbourline-leads
+/docs/meetings/ @your-org/harbourline-leads @your-org/harbourline-pm
+/docs/delivery/ @your-org/harbourline-leads @your-org/harbourline-pm
+/src/components/*/README.md @your-org/harbourline-leads

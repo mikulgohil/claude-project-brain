@@ -6,7 +6,7 @@ description: >
   me up", "what changed while I was away", "what do I need to know about <project>". It
   gives a guided, role-aware tour built from the project brain.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Onboard someone to a project

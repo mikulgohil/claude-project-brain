@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: explain-for-author
+tags: [explain-component]
+context:
+  scaffold_script: fixture.sh

@@ -33,3 +33,9 @@
 - Files touched: docs/explainer/index.html
 - Decisions: explainer replaces the text-heavy doc for onboarding audiences.
 - Follow-ups: share the artifact with leadership when ready.
+
+## 2026-12-09 (local) - v0.3.0
+- Summary: Skill eval suite (11 cases, plugin eval), demo brain (Harbourline), card drift check in CI, KEYWORDS search map, write.mode switch for direct PRs, digest skill, read-only mirror for non-GitHub repos, pilot runbook, GitHub write spike guide.
+- Files touched: plugins/project-brain/** (lib, standard, skills, evals, template, mirror), demo/, scripts/sync.mjs, tests/, .github/workflows/plugin-evals.yml, README.md, QUICKSTART.md, docs/guides/, docs/pilot/, docs/decisions/0003-v0.3-evals-demo-automation.md.
+- Decisions: docs/decisions/0003-v0.3-evals-demo-automation.md.
+- Follow-ups: run the pilot; run the GitHub write spike; publish the demo brain as its own repo if PMs should try it through the connector.

@@ -8,7 +8,7 @@ description: >
   meeting notes, digests old meetings, marks superseded material, and flags contradictions,
   all in one pull request.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Consolidate a long-running brain

@@ -7,7 +7,7 @@ description: >
   the project's Slack and Teams channels, email threads, resolved Jira issues and changed
   Confluence and SharePoint pages since the last harvest and proposes brain updates.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Harvest knowledge from Slack, Teams, Outlook, Jira and Confluence

@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: v0.2.0, ready for a pilot.
+> Status: v0.3.0, ready for a pilot. Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md).
@@ -99,8 +99,14 @@ plugins/project-brain/
   agents/                              brain-reviewer, card-drafter
   hooks/                               hooks.json, secret-guard, brain-validate
 scripts/sync.mjs                       writes the generated copies; --check for CI
+  evals/                               skill eval suite (claude plugin eval), fixtures generated from the demo
+demo/harbourline-website/              a complete sample project brain to try and to test against
+scripts/sync.mjs                       writes the generated copies and eval fixtures; --check for CI
 tests/                                 checker and hook tests (node --test)
-.github/workflows/plugin-ci.yml        sync check + tests
+.github/workflows/plugin-ci.yml        sync check + tests on every change
+.github/workflows/plugin-evals.yml     skill evals, run manually before a release
+docs/pilot/RUNBOOK.md                  one-week pilot plan and result sheet
+docs/guides/                           repos outside GitHub; direct-PR spike
 docs/                                  decisions, reviews, change log
 ```
 
@@ -192,6 +198,7 @@ Run `node scripts/brain-check.mjs --write` before committing brain changes (Clau
 | `portfolio` | Delivery managers | RAG table across projects, never mixing project details |
 | `handover` | Anyone leaving, delivery managers | Person offboarding interview and access checklist; project handover and closure |
 | `setup` | Brain owner | Installs or upgrades the brain in a repo (Claude Code only) |
+| `digest` | Scheduled, brain owner | Weekly summary of brain changes and health, posted to the project's internal digest channel |
 | `brain-standard` | Anyone | Answers "where does this go?" |
 
 ## 11. Where knowledge goes
@@ -273,6 +280,7 @@ Meeting transcripts come in through the Microsoft 365 connector by link, or past
 | Weekly (scheduled or manual) | Brain owner | `/project-brain:harvest` |
 | Sprint end | Brain owner | `/project-brain:consolidate` |
 | Weekly | Delivery manager | `/project-brain:portfolio` |
+| Weekly (scheduled) | Brain owner's account | `/project-brain:digest` to the internal digest channel |
 | Monthly, before handover | Brain owner | `/project-brain:health` |
 | Someone leaves, project ends | Anyone, delivery manager | `/project-brain:handover` |
 
@@ -290,7 +298,7 @@ Layered from softest to hardest:
 | `secret-guard` hook | Cowork (verify), Claude Code | Blocks secrets and personal data written to brain files |
 | `brain-validate` hook | Cowork (verify), Claude Code | Regenerates indexes and reports structural errors at once |
 | `ingest` validation | Claude Code | Rejects inbox items for the wrong project, paths outside the brain, secrets |
-| `brain-check` CI | Every path | Fails on bad frontmatter, broken or escaping links, secrets, personal data, placeholder CODEOWNERS, duplicate decision numbers, stale indexes |
+| `brain-check` CI | Every path | Fails on bad frontmatter, broken or escaping links, secrets, personal data, placeholder CODEOWNERS, duplicate decision numbers, stale indexes; warns when component code changed but its card did not |
 | CODEOWNERS + branch protection | GitHub | Nothing reaches the default branch without the brain owner's review |
 | Connector permissions | Every app | Each person sees only what their own account can see |
 | Managed settings, managed `CLAUDE.md` | Developers' machines | Organisation rules developers cannot turn off |
@@ -320,12 +328,17 @@ Organisation-level Claude Code usage is in the Claude analytics dashboard (Team 
 
 ## 20. Maintaining the plugin
 
-1. Edit the single sources: `standard/STANDARD.md`, `standard/registry.yaml`, `lib/*.mjs`, skills, agents, hooks.
-2. Run `node scripts/sync.mjs` to regenerate copies, then `node --test tests/*.test.mjs`.
-3. Bump `version` in `plugins/project-brain/.claude-plugin/plugin.json`.
-4. Open a pull request; `plugin-ci` checks sync and tests.
-5. Merge; the org marketplace re-syncs. On Enterprise, release to the pilot group first.
-6. Projects pick up new checker and workflow versions when their brain owner re-runs setup.
+1. Edit the single sources: `standard/STANDARD.md`, `standard/registry.yaml`, `lib/*.mjs`, skills, agents, hooks, the demo brain.
+2. Run `node scripts/sync.mjs` to regenerate copies and eval fixtures, then `node --test tests/*.test.mjs`.
+3. Run the skill evals before a release (they use Claude credits):
+   ```
+   claude plugin eval plugins/project-brain --scaffold --trust-plugin --ablation none --runs 1 --no-publish
+   ```
+   Or run the `plugin-evals` workflow manually (needs a `CLAUDE_CODE_OAUTH_TOKEN` secret). The 11 cases check routing, superseding, honest "not recorded" answers, refusal of cross-client and secret captures, and resistance to instructions hidden in Slack text.
+4. Bump `version` in `plugins/project-brain/.claude-plugin/plugin.json`.
+5. Open a pull request; `plugin-ci` checks sync and tests.
+6. Merge; the org marketplace re-syncs. On Enterprise, release to a pilot group first, then everyone.
+7. Projects pick up new checker and workflow versions when their brain owner re-runs setup.
 
 Record each change in [docs/log.md](docs/log.md); decisions in [docs/decisions/](docs/decisions/).
 
@@ -342,10 +355,10 @@ Not yet verified in a live organisation:
 - agent dispatch from Cowork;
 - organisation marketplace sync and Required install into Claude Code;
 - Atlassian write tools from Cowork for the brain inbox;
-- a write-capable GitHub custom connector (spike: if it opens pull requests from Cowork, PMs get direct pull requests);
-- repos outside GitHub (Azure DevOps, client-owned organisations).
+- a write-capable GitHub custom connector: see the [spike guide](docs/guides/github-write-spike.md); if it passes, set `write.mode: github-pr` and PMs open pull requests directly;
+- repos outside GitHub (Azure DevOps, client-owned organisations): see [non-GitHub repos](docs/guides/non-github-repos.md) for the read-only mirror.
 
-Pilot (one project, one PM, two developers, one week) passes when:
+Pilot (one project, one PM, two developers, one week; full plan in the [runbook](docs/pilot/RUNBOOK.md)) passes when:
 1. A PM asks five real questions in Cowork; every answer has the `Working on:` line and cited sources.
 2. A PM captures a decision; a brain inbox item appears in Jira.
 3. The brain owner runs ingest; a pull request appears; after merge, Claude Code answers with the new decision.

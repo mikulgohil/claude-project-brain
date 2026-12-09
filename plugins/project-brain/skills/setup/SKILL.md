@@ -8,7 +8,7 @@ description: >
   docs and every component card from the code, generates CODEOWNERS, adds the CI check,
   verifies branch protection, and opens one pull request.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Set up or upgrade a project brain

@@ -6,7 +6,7 @@ description: >
   me", "knowledge transfer", "what only I know", "close the project brain". It checks the
   brain is complete, captures what only the leaving person knows, and produces the handover.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Handover and offboarding

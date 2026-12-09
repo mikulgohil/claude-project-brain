@@ -8,7 +8,7 @@ description: >
   project's scope, rules, components, decisions, environments, risks or progress. It answers
   from the brain first, then live Jira, Slack, Teams and Confluence, and cites every source.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Ask the project brain
@@ -38,7 +38,8 @@ Before anything else, read `${CLAUDE_SKILL_DIR}/references/standard.md` and `${C
 4. Resolve conflicts with the lifecycle rule (section 5.3) and say which doc replaced which.
 5. Answer in the style of section 8: `Working on:` line, plain answer, sources as clickable links, then "Was this useful? (yes / no / partly)".
 6. If Slack, Teams, Jira or Confluence had an answer the brain lacks, end with "This is not in the project brain yet. Want me to capture it?" and follow `/project-brain:capture` on a yes.
-7. If nothing has the answer: "Not in the project brain yet", and suggest who would know from `project/stakeholders.md`.
+7. Before saying something is missing, check `KEYWORDS.md` (the generated map of every doc and card).
+8. If nothing has the answer, say these exact words (people are told to look for them): "Not in the project brain yet." Then say what you checked and suggest who would know from `project/stakeholders.md`.
 
 ## Do not
 

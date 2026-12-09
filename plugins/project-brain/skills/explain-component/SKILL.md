@@ -7,7 +7,7 @@ description: >
   "can authors change the banner colour", "list all components". It reads the component card
   and CMS notes first, and the code only when needed.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Explain a component

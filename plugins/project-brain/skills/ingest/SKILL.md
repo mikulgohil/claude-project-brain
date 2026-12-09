@@ -6,7 +6,7 @@ description: >
   inbox into a PR", or "what's waiting in the brain inbox". It turns Jira issues labelled
   brain-inbox (captured from Cowork or Chat) into one reviewed pull request and closes them.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Ingest the brain inbox

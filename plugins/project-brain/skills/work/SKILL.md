@@ -7,7 +7,7 @@ description: >
   to done", "what's in the current sprint", "assign this to the QA lead". It uses the
   project's Jira key from the brain and links tickets to brain docs.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Work with Jira from the chat

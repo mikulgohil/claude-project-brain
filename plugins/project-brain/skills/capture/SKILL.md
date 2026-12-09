@@ -9,7 +9,7 @@ description: >
   or an email and wants it recorded. It files each fact in the right place and proposes the
   change as a pull request (Claude Code) or a brain inbox item (Cowork and Chat).
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Capture knowledge into the brain
@@ -28,5 +28,6 @@ Before anything else, read `${CLAUDE_SKILL_DIR}/references/standard.md` and `${C
 8. Review before writing: if the `brain-reviewer` agent is available, dispatch it with the drafts and the sources and apply its fixes; otherwise check routing, duplicates, conflicts, secrets and personal data yourself.
 9. Write by the path that fits (section 7.1):
    - Claude Code with a local clone: branch, write, run `node scripts/brain-check.mjs --write`, commit, open the pull request.
-   - Cowork or Chat: create one Jira brain inbox item in the exact section 7.1 format.
+   - Cowork or Chat with `write.mode: inbox` (default): create one Jira brain inbox item in the exact section 7.1 format.
+   - Cowork or Chat with `write.mode: github-pr`: open the pull request through the write-capable GitHub connector; fall back to the inbox if that fails.
 10. Reply in plain words: what was proposed, where it is (pull request or Jira key), and who approves it (`brain_owner`, backup `backup_owner` from `brain.yaml`), usually within 2 working days.

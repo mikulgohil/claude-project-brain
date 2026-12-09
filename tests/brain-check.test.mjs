@@ -226,3 +226,26 @@ test("a brain.yaml outside a docs folder is not a brain (same rule as the hooks)
   const root = repo({ ...brainFiles(), "notes/brain.yaml": "x: 1\n", "notes/INDEX.md": "# not a brain\n" });
   assert.equal(check(root).brains.length, 1);
 });
+
+test("drift: changed component code without a card update is flagged", () => {
+  const root = repo({ ...brainFiles(), "src/components/Hero/Hero.tsx": "x", "src/components/Hero/README.md": card("Hero"), "src/components/Promo/Promo.tsx": "x", "src/components/Promo/README.md": card("Promo") });
+  const res = check(root, { changedFiles: ["src/components/Hero/Hero.tsx", "src/components/Promo/Promo.tsx", "src/components/Promo/README.md", "src/components/Hero/Hero.test.tsx"] });
+  const w = msgs(res.warnings);
+  assert.match(w, /Hero\/README\.md: code changed in src\/components\/Hero\//);
+  assert.doesNotMatch(w, /Promo\/README\.md: code changed/);
+});
+
+test("search map lists every doc and card in KEYWORDS.md", () => {
+  const files = { ...brainFiles(), "docs/KEYWORDS.md": `${guide("Keywords")}\n<!-- brain:keywords:start -->\n<!-- brain:keywords:end -->\n`, "docs/decisions/0001-a.md": decision("Autoplay off", { tags: "[video, accessibility]" }), "src/components/Hero/Hero.tsx": "", "src/components/Hero/README.md": card("Hero") };
+  const root = repo(files);
+  check(root, { write: true });
+  const kw = fs.readFileSync(path.join(root, "docs/KEYWORDS.md"), "utf8");
+  assert.match(kw, /\[Autoplay off\].*decision.*video, accessibility/);
+  assert.match(kw, /\[Hero\].*component/);
+  assert.doesNotMatch(kw, /\[Keywords\]/);
+});
+
+test("--diff-base rejects unsafe refs", () => {
+  const r = spawnSync(process.execPath, [CHECKER, "--diff-base", "main;rm -rf /"], { encoding: "utf8" });
+  assert.equal(r.status, 2);
+});

@@ -7,7 +7,7 @@ description: >
   standard", "how do I record a risk or a client approval", or "what are the rules for
   writing to the brain".
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Project Brain Standard

@@ -41,4 +41,6 @@ Rules for where things go: the project-brain standard (any project-brain skill, 
 - Confluence: published, client-facing pages
 - Slack / Teams: day-to-day discussion
 
+Cannot find something? [Keyword map](KEYWORDS.md) lists every doc and card.
+
 History: superseded, archived and done docs stay where they are; their status marks them as history.

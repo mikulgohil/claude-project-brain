@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: where-does-it-go
+tags: [brain-standard]
+context:
+  scaffold_script: fixture.sh

@@ -7,7 +7,7 @@ description: >
   questions", or before a handover or audit. It reports stale, missing, oversized and
   contradicting knowledge, adoption metrics and answer quality, with a fix list.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Brain health check

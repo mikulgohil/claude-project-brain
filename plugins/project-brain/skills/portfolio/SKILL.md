@@ -7,7 +7,7 @@ description: >
   risk", "weekly delivery review". It reads each registered project's brain and returns a
   RAG table, without mixing project details together.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Portfolio view across projects

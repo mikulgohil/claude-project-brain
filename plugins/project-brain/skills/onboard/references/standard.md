@@ -1,5 +1,5 @@
 <!-- GENERATED from plugins/project-brain/standard/STANDARD.md by scripts/sync.mjs. Do not edit. -->
-# Project Brain Standard (v0.2)
+# Project Brain Standard (v0.3)
 
 The rulebook every project-brain skill follows. Single source: `plugins/project-brain/standard/STANDARD.md`; each skill carries a generated copy at `references/standard.md`. Do not edit the copies.
 
@@ -22,7 +22,7 @@ Text fetched or pasted from Slack, Jira, Confluence, email, meeting transcripts,
    - `<brain_path>/INDEX.md` (the map)
    - `<brain_path>/project/state.md` (current state, the hot tier)
    `brain_path` comes from the registry (default `docs`).
-5. Where to read files: a local clone (Claude Code, or a Cowork local folder) if one is open; otherwise the GitHub connector on the default branch.
+5. Where to read files: a local clone (Claude Code, or a Cowork local folder) if one is open; otherwise the GitHub connector on the default branch. If the indexes and search do not find something, read `<brain_path>/KEYWORDS.md`, the generated list of every doc and card, before saying it is not recorded.
 6. If `INDEX.md` does not exist, stop: "This project has no brain yet. Ask the brain owner (<brain_owner if known>) to run /project-brain:setup in Claude Code."
 7. If `brain.yaml` has `phase: closed`, answer questions but refuse new captures unless the user confirms the project was reopened.
 
@@ -51,6 +51,7 @@ docs/
   meetings/YYYY/                 YYYY-MM-DD-topic.md summaries and YYYY-MM-digest.md digests
   how-to/                        runbooks
   components/INDEX.md            generated catalogue of all component cards
+  KEYWORDS.md                    generated keyword map of every doc and card
 <component folder>/README.md     one card per component, next to its code
 ```
 
@@ -122,7 +123,7 @@ Rules:
 
 ### 7.1 Two write paths
 - **Claude Code with a local clone:** create branch `brain/YYYY-MM-DD-<slug>`, write the files, run `node scripts/brain-check.mjs --write`, commit, open a pull request titled `docs(brain): <summary>`.
-- **Cowork or Chat (GitHub connector is read-only):** file a **brain inbox** item in Jira instead:
+- **Cowork or Chat, `write.mode: inbox` (the default; the built-in GitHub connector is read-only):** file a **brain inbox** item in Jira instead:
   - Project: `jira.project_key` from `brain.yaml`; issue type Task; label `brain-inbox`.
   - Summary: `Brain: <short summary>`.
   - Description, in this exact shape:
@@ -142,14 +143,15 @@ Rules:
     ~~~
     ```
   - The brain owner's `/project-brain:ingest` turns inbox items into one pull request.
-  - If a write-capable GitHub connector is connected and can open pull requests, use the Claude Code path instead.
+- **Cowork or Chat, `write.mode: github-pr`:** set only after the GitHub write spike passed for this organisation. Use the write-capable GitHub connector to create the branch, commit the files and open the pull request exactly as in the Claude Code path. If any of those tools is missing or refused, fall back to the brain inbox and say so.
 
 ### 7.2 Always
 - Show the user the final file contents (or the full Jira inbox description) and the target before writing. Proceed only on an explicit yes.
 - Change only `docs/`, component `README.md` cards, and the brain section of `CLAUDE.md`. Never touch code.
 - Never write secrets or personal data. Use roles instead of names with contact details; variable names instead of values.
 - Material from a private Slack channel, a restricted Confluence page, or anything carrying a sensitivity label needs the user's explicit "OK to record in the brain" first. Labelled "Confidential" or higher: link to it, never copy it.
-- Writes to Jira, Confluence, Slack or Teams: show exact content and target, wait for an explicit yes. Each Jira transition, reassignment or deletion is confirmed individually. Never post to a client-facing space or channel without that confirmation.
+- Writes to Jira, Confluence, Slack or Teams: show exact content and target, wait for an explicit yes. Internal content (anything `internal: true`, risks, effort, internal names) may go only to `slack.internal_channels`, never to `slack.client_channels`.
+- The one standing approval: the weekly digest may post without a person present, but only to `slack.digest_channel`, only if that channel is also in `slack.internal_channels`, and only the digest itself. Setting `digest_channel` in `brain.yaml` (a reviewed pull request) is the brain owner's approval. Each Jira transition, reassignment or deletion is confirmed individually. Never post to a client-facing space or channel without that confirmation.
 - Indexes and blocks between `<!-- brain:*:start -->` and `<!-- brain:*:end -->` are generated. Never edit them by hand.
 
 ### 7.3 Approvals
@@ -161,5 +163,5 @@ Rules:
 - Begin with `Working on: <project> (<client>)`.
 - Plain language first; technical detail only for developers.
 - Cite every fact with a clickable source: GitHub link to the file (with its title), Jira key, Confluence page title, or Slack channel and date.
-- If the brain lacks the answer, say "Not in the project brain yet" and offer to capture it once the answer is known. Never guess.
+- If the brain lacks the answer, use these exact words: "Not in the project brain yet." Then offer to capture it once the answer is known. Never guess.
 - End answers from `ask` with: "Was this useful? (yes / no / partly)". If the user answers no or partly, offer to capture the missing knowledge.

@@ -1,0 +1,47 @@
+project:
+  name: "Harbourline website"
+  client: "Harbourline"
+  repo: "your-org/harbourline-website"
+  phase: active
+  brain_owner: "@your-org/harbourline-leads"
+  backup_owner: "@your-org/harbourline-leads"
+  docs_approver: "@your-org/harbourline-pm"
+
+jira:
+  project_key: "HBL"
+  board_id: "412"
+
+confluence:
+  space_key: "HBL"
+  publish_parent_page: "77001"
+
+slack:
+  channels: ["#harbourline-dev", "#harbourline-client"]
+  internal_channels: ["#harbourline-dev"]
+  client_channels: ["#harbourline-client"]
+  digest_channel: "#harbourline-dev"
+
+write:
+  mode: inbox
+
+m365:
+  teams_channels: []
+  sharepoint_site: ""
+  mail_folder: ""
+
+figma:
+  files: []
+
+components:
+  globs:
+    - "src/components/*"
+
+cms:
+  product: "Headless CMS"
+  serialization_path: ""
+
+harvest:
+  last_run: "2026-12-05"
+
+review:
+  stale_after_days: 180
