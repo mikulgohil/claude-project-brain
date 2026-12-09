@@ -5,7 +5,7 @@ You talk to Claude; Claude looks things up and records knowledge for you.
 
 ## Try it first
 
-Before your own project is set up, ask your admin which repo holds the demo brain and say "Work on Harbourline website". Everything in it is sample data.
+Before your own project is set up, make sure you can see the demo repo (`project-brain-demo`) and say "Work on Harbourline website". Everything in it is sample data.
 
 ## One-time setup (about 2 minutes)
 

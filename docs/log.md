@@ -39,3 +39,9 @@
 - Files touched: plugins/project-brain/** (lib, standard, skills, evals, template, mirror), demo/, scripts/sync.mjs, tests/, .github/workflows/plugin-evals.yml, README.md, QUICKSTART.md, docs/guides/, docs/pilot/, docs/decisions/0003-v0.3-evals-demo-automation.md.
 - Decisions: docs/decisions/0003-v0.3-evals-demo-automation.md.
 - Follow-ups: run the pilot; run the GitHub write spike; publish the demo brain as its own repo if PMs should try it through the connector.
+
+## 2026-12-09 (local) - v0.3.1 demo repo
+- Summary: Published the demo brain as private repo mikulgohil/project-brain-demo and registered it, so "Work on Harbourline website" resolves through the GitHub connector.
+- Files touched: plugins/project-brain/standard/registry.yaml (+ generated copies), demo/harbourline-website/docs/brain.yaml, eval fixtures, QUICKSTART.md, plugin.json.
+- Decisions: demo/harbourline-website in this repo stays the source of truth; the demo repo is a copy.
+- Follow-ups: copy demo changes to project-brain-demo when the demo changes.

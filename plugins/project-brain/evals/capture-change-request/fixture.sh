@@ -88,7 +88,7 @@ cat > 'docs/brain.yaml' <<'BRAIN_FIXTURE_EOF_4'
 project:
   name: "Harbourline website"
   client: "Harbourline"
-  repo: "your-org/harbourline-website"
+  repo: "mikulgohil/project-brain-demo"
   phase: active
   brain_owner: "@your-org/harbourline-leads"
   backup_owner: "@your-org/harbourline-leads"
