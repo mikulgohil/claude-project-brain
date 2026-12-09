@@ -51,3 +51,9 @@
 - Files touched: docs/STATUS.md, README.md, docs/explainer/index.html, docs/log.md.
 - Decisions: STATUS.md is the single live list of pending work.
 - Follow-ups: see docs/STATUS.md.
+
+## 2026-12-09 (local) - training video first cut
+- Summary: Remotion training video (13 scenes, about 6.5 minutes, Horizontal brand, captions) with a Piper placeholder voice; scene lengths follow the narration so ElevenLabs MP3s re-time it automatically.
+- Files touched: video/ (SCRIPT.md, README.md, scripts/, src/, package.json), docs/STATUS.md.
+- Decisions: narration source is video/SCRIPT.md; fonts and audio WAVs are not committed; no logo redraw, a placeholder slot until the official file arrives.
+- Follow-ups: ElevenLabs voice, music, official logo (docs/STATUS.md V1 to V4).

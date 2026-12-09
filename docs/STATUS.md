@@ -16,6 +16,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | Demo brain | Built | [mikulgohil/project-brain-demo](https://github.com/mikulgohil/project-brain-demo), 0 errors, 0 warnings |
 | Docs | Built | README, QUICKSTART, pilot runbook, guides, decisions 0001-0003, expert review |
 | Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" |
+| Training video | First cut rendered (placeholder voice) | `video/`, 13 scenes, about 6.5 minutes, Horizontal brand, captions |
 
 ## Pending: decisions for the sponsor
 
@@ -57,6 +58,15 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 | E2 | Test the Azure DevOps mirror pipeline on a real project | Template written, never run |
 | E3 | Run evals with 3 runs per case before each release | 1 run per case today; more runs show flakiness |
 | E4 | Plugin icon and licence | Only if it is ever submitted to the public plugin directory |
+
+## Pending: training video
+
+| # | Item | How |
+|---|---|---|
+| V1 | ElevenLabs voice | One MP3 per scene in `video/public/audio/`, then re-run voice and render ([video/README.md](../video/README.md)) |
+| V2 | Music | `video/public/music.mp3` |
+| V3 | Official Horizontal logo | `video/public/logo.svg` or `.png` (brand rules forbid redrawing it) |
+| V4 | Review the first cut | Watch it and note scene ids to change in `video/SCRIPT.md` |
 
 ## After the pilot (only if the pilot shows the need)
 
