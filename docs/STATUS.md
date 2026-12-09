@@ -16,7 +16,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | Demo brain | Built | [mikulgohil/project-brain-demo](https://github.com/mikulgohil/project-brain-demo), 0 errors, 0 warnings |
 | Docs | Built | README, QUICKSTART, pilot runbook, guides, decisions 0001-0003, expert review |
 | Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" |
-| Training video | v2 rendered (placeholder voice) | `video/`, 4:5 portrait, 12 scenes, about 6 minutes, story first then three habits, official logo |
+| Explainer video | Final, approved | `explainer/`, 3:29, 4:5, for leadership and delivery teams, ElevenLabs Daniel voice and Eleven Music, DX Lab style (explainer-video skill) |
 
 ## Pending: decisions for the sponsor
 
@@ -63,9 +63,8 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 
 | # | Item | How |
 |---|---|---|
-| V1 | ElevenLabs voice | One MP3 per scene in `video/public/audio/`, then re-run voice and render ([video/README.md](../video/README.md)) |
-| V2 | Music | `video/public/music.mp3` |
-| V4 | Review v2 | Watch it and note scene ids to change in `video/SCRIPT.md` |
+| V5 | Retire the Remotion video | `video/` is superseded by `explainer/`, and Remotion needs a paid company licence at Horizontal's size. Delete once confirmed |
+| V6 | Share the explainer | Rendered files are not committed: render from `explainer/` ([README](../explainer/README.md)) and share the MP4 |
 
 ## After the pilot (only if the pilot shows the need)
 

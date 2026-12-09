@@ -63,3 +63,9 @@
 - Files touched: video/SCRIPT.md, video/src/{kit,Video,Root,scenes}.tsx, video/src/timing.json, video/scripts/{voice,stills}.mjs, video/public/logo-{white,black}.svg, video/package.json, video/README.md, docs/STATUS.md.
 - Decisions: motion rules from the iart-ai remotion-video and kinetic-typography skills (read, not installed): few words per beat set large, mask reveals, no chrome, verify with per-beat contact sheets before a full render. Room motif = two mirrored lively-lines quarter rings over the rectangle; Claude = Cobalt intern.
 - Follow-ups: ElevenLabs voice, music, review v2 (docs/STATUS.md V1, V2, V4).
+
+## 2026-12-09 (local) - explainer video
+- Summary: Replaced the Remotion training video with a narrated explainer built with the explainer-video skill (DX Lab pipeline): 12 scenes, 3:29, for leadership and delivery teams, ElevenLabs Daniel voice and an Eleven Music underscore. Two Remotion redesigns (v2 story, v3 launch film) were rejected first.
+- Files touched: explainer/ (BRIEF, STORYBOARD, README, page/, src/ including new voice-piper.mjs and music.mjs), video/ (last v3 attempt, kept for history), docs/STATUS.md, docs/log.md.
+- Decisions: original script, nothing from the reference "Claude story"; picture agreed on a free Piper placeholder before spending ElevenLabs credits; DX Lab look and Horizontal colours per the skill; fixed a mix.mjs filter bug (music longer than video) here and in the skill template.
+- Follow-ups: retire video/ (STATUS V5); share the rendered MP4 (V6).

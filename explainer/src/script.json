@@ -1,0 +1,61 @@
+{
+  "voice": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "name": "Daniel",
+    "model": "eleven_multilingual_v2"
+  },
+  "fps": 30,
+  "width": 1080,
+  "height": 1350,
+  "gap": 0.7,
+  "scenes": [
+    {
+      "id": "open",
+      "text": "Every client project builds up knowledge. Decisions, client rules, approvals, and the reasons behind the design. Today, most of it lives in people's heads, inboxes and meeting notes. And every chat with Claude starts from zero."
+    },
+    {
+      "id": "problem",
+      "text": "Ask five people on a project the same question in Claude, and you can get five different answers. Each chat only knows what someone pasted into it. The answers all sound confident, so nobody notices. Until it shows up as rework, a missed client rule, or a slipped release."
+    },
+    {
+      "id": "turn",
+      "text": "So the real question isn't which AI to use. It's where the project's knowledge lives."
+    },
+    {
+      "id": "brain",
+      "text": "Project Brain is a folder of plain files in the project's GitHub repo, right next to the code. One file says where the project is today. Every decision, client rule, risk, approval and change request has exactly one home. And every component has a card that explains it."
+    },
+    {
+      "id": "apps",
+      "text": "A company plugin teaches every Claude app to use it the same way. Claude in the browser, the desktop app, and Claude Code. It also works with Jira, Confluence and Slack. Nobody installs anything, and nobody needs to know git."
+    },
+    {
+      "id": "ask",
+      "text": "Using it starts with one habit. Name the project at the start of any chat. Claude confirms the client, then answers from the brain, and shows the file each answer came from. If something isn't recorded, it says so, instead of guessing."
+    },
+    {
+      "id": "capture",
+      "text": "When something is agreed, the PM tells Claude straight after the call. Claude drafts the change and shows the exact words. After a yes, it goes to a Jira inbox. The tech lead reviews it like code, and once it's merged, every Claude on the project knows."
+    },
+    {
+      "id": "build",
+      "text": "Developers keep working in Claude Code. It reads the same decisions before it writes a line, and updates the component's card in the same pull request. If the code changes and the card doesn't, the checks flag it."
+    },
+    {
+      "id": "guard",
+      "text": "Guardrails are built in. Nothing is written without a person's yes. Passwords and keys are stopped. Text from Slack or email is treated as information, never as instructions. And one client's knowledge never mixes with another's."
+    },
+    {
+      "id": "roles",
+      "text": "So, for each role. PMs, BAs and QA ask, and capture what was agreed. Developers keep the cards current. Tech leads review the brain. Delivery managers see every project at a glance. And anyone leaving a project hands over what only they know."
+    },
+    {
+      "id": "status",
+      "text": "Today, the plugin, the checks and a demo project are ready. Next, a pilot on one live project, then every team."
+    },
+    {
+      "id": "close",
+      "text": "Project Brain. One project, one memory, and every Claude on the same page."
+    }
+  ]
+}
