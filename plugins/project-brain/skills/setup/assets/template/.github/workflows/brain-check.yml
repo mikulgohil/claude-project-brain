@@ -1,0 +1,55 @@
+name: brain-check
+
+# Validates the project brain on pull requests and regenerates its indexes on the
+# default branch. Standard: project-brain plugin, skill "brain-standard".
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "**/README.md"
+      - "CLAUDE.md"
+      - "scripts/brain-check.mjs"
+  push:
+    paths:
+      - "docs/**"
+      - "**/README.md"
+      - "scripts/brain-check.mjs"
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate brain (fails on structural errors only)
+        run: node scripts/brain-check.mjs --report
+
+  regenerate-indexes:
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Regenerate indexes
+        run: node scripts/brain-check.mjs --write
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "Indexes already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/components/INDEX.md docs/decisions/README.md
+          git commit -m "chore(brain): regenerate indexes [skip ci]"
+          git push

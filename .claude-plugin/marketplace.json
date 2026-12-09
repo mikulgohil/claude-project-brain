@@ -1,0 +1,14 @@
+{
+  "name": "claude-project-brain",
+  "description": "Company marketplace for the Project Brain plugin: one shared, GitHub-backed knowledge base per project, usable from Claude Chat, Cowork and Claude Code.",
+  "owner": {
+    "name": "Mikul Gohil"
+  },
+  "plugins": [
+    {
+      "name": "project-brain",
+      "source": "./plugins/project-brain",
+      "description": "Ask, capture, organise and publish project knowledge stored in each project's GitHub repo, with Jira, Confluence and Slack in the loop."
+    }
+  ]
+}

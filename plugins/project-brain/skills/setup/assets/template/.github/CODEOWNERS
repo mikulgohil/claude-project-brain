@@ -1,0 +1,9 @@
+# Project brain: every knowledge change is reviewed by the brain owner.
+# Replace @brain-owner with a GitHub user or team (for example @org/project-leads).
+/docs/                          @brain-owner
+/CLAUDE.md                      @brain-owner
+/AGENTS.md                      @brain-owner
+/scripts/brain-check.mjs        @brain-owner
+/.github/workflows/brain-check.yml @brain-owner
+# Component cards (adjust the path to where components live)
+/src/components/**/README.md    @brain-owner

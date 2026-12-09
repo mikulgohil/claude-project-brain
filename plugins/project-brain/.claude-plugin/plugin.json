@@ -1,0 +1,9 @@
+{
+  "name": "project-brain",
+  "version": "0.1.0",
+  "description": "A shared project brain for everyone on a project. Knowledge lives in each project's GitHub repo under docs/, organised by one standard. Ask questions, capture decisions, consolidate long-running projects, and work with Jira, Confluence and Slack from the chat.",
+  "author": {
+    "name": "Mikul Gohil"
+  },
+  "keywords": ["knowledge-base", "project", "github", "jira", "confluence", "slack", "cowork"]
+}

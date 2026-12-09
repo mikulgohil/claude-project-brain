@@ -1,0 +1,32 @@
+# Project brain connections. Read by every project-brain skill.
+# No secrets here: connectors authenticate each person with their own account.
+
+project:
+  name: "<Project name>"
+  client: "<Client>"
+  repo: "<github-org>/<repo>"
+  brain_owner: "@<github-handle-or-team>"
+
+jira:
+  project_key: "<KEY>"
+  board_id: "<board id>"
+
+confluence:
+  space_key: "<SPACE>"
+  publish_parent_page: "<page id where generated pages go>"
+
+slack:
+  channels:
+    - "#<project>-dev"
+    - "#<project>-client"
+
+components:
+  # Where component folders live; each gets a README.md component card.
+  glob: "src/components/*"
+
+harvest:
+  last_run: "YYYY-MM-DD"
+
+review:
+  # Docs with last_reviewed older than this are flagged as stale.
+  stale_after_days: 180
