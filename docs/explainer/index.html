@@ -162,10 +162,10 @@ footer{color:var(--soft);font-size:14px}
 <div><i style="background:var(--amber)"></i><span><b>Connector line.</b> Harvest from chat and mail, publish to Confluence.</span></div>
 </div>
 <div class="facts">
-<div><b>14</b><span>skills in one org plugin</span></div>
+<div><b>15</b><span>skills in one org plugin</span></div>
 <div><b>0</b><span>setup steps for PMs beyond connecting</span></div>
 <div><b>No API</b><span>runs on existing Claude seats</span></div>
-<div><b>29</b><span>automated tests on the checker and hooks</span></div>
+<div><b>11 + 32</b><span>skill evals and code tests, all passing</span></div>
 </div>
 </div></header>
 
@@ -236,7 +236,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <section class="band" id="rollout"><div class="wrap">
-<h2>From switch-on to every project in five stops</h2>
+<h2>From demo to every project in five stops</h2>
 <div class="line" id="line"></div>
 <div class="two" style="margin-top:36px">
 <div><h3>Pilot checklist</h3><p class="prog" id="prog"></p><div class="check" id="check"></div></div>
@@ -250,7 +250,7 @@ footer{color:var(--soft);font-size:14px}
 <h3 style="margin-top:24px">Decisions for the sponsor</h3><ul class="plain" style="margin-top:10px"><li>Who owns the nightly scheduled task on each project.</li><li>How repos outside the company GitHub are handled.</li><li>Which client contracts allow business rules in git.</li></ul></div>
 </div></section>
 
-<footer class="band"><div class="wrap">Project Brain v0.2.0. Source, README and quick start: <a href="https://github.com/mikulgohil/claude-project-brain">github.com/mikulgohil/claude-project-brain</a> (private). Sample project names on this page are illustrative.</div></footer>
+<footer class="band"><div class="wrap">Project Brain v0.3.1. Try the demo project "Harbourline website". Source, README and quick start: <a href="https://github.com/mikulgohil/claude-project-brain">github.com/mikulgohil/claude-project-brain</a> (private). Sample project names on this page are illustrative.</div></footer>
 
 <script>
 {
@@ -334,7 +334,7 @@ $('pick').innerHTML = routes.map(([w],i)=>`<button type="button" data-i="${i}">$
 $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRoute(+b.dataset.i); });
 showRoute(0);
 
-const matrix = [['Skills',1,1,1,'14 skills: ask, capture, ingest, publish and more'],['Agents',0,1,1,'Independent review; parallel card drafting'],['Hooks',0,1,1,'Block secrets; validate brain files at once'],['Connectors',1,1,1,'GitHub (read), Atlassian, Slack, Microsoft 365'],['CLAUDE.md and rules',0,0,1,'Developer rules and the card reminder'],['CI checks',1,1,1,'Run on every pull request, whatever the app']];
+const matrix = [['Skills',1,1,1,'15 skills: ask, capture, ingest, publish, digest and more'],['Agents',0,1,1,'Independent review; parallel card drafting'],['Hooks',0,1,1,'Block secrets; validate brain files at once'],['Connectors',1,1,1,'GitHub (read), Atlassian, Slack, Microsoft 365'],['CLAUDE.md and rules',0,0,1,'Developer rules and the card reminder'],['CI checks',1,1,1,'Run on every pull request, whatever the app']];
 const dot = v => v ? '<span class="y" aria-label="yes"></span>Yes' : '<span class="n" aria-label="no"></span>No';
 $('matrix').innerHTML = matrix.map(([p,a,b,c,u])=>`<tr><td><b>${esc(p)}</b></td><td>${dot(a)}</td><td>${dot(b)}</td><td>${dot(c)}</td><td>${esc(u)}</td></tr>`).join('');
 
@@ -351,7 +351,7 @@ const layers = [
 ];
 $('layers').innerHTML = layers.map(([n,d,w,s])=>`<div class="layer" style="--s:${s}%"><b>${esc(n)}</b><span>${esc(d)}</span><small>${esc(w)}</small></div>`).join('');
 
-const stops = [['Admin switches on','Plugin set to Required, connectors enabled'],['Brain owner runs setup','One command per project, one pull request'],['People connect','PMs connect accounts once, nothing to install'],['Pilot week','1 PM, 2 developers, 7 checks below'],['Every project','Add to registry, run setup, done']];
+const stops = [['Try the demo','Ask about Harbourline website before your own project'],['Admin switches on','Plugin set to Required, connectors enabled'],['Brain owner runs setup','One command per project, one pull request'],['Pilot week','1 PM, 2 developers, 7 checks below'],['Every project','Add to registry, run setup, done']];
 $('line').innerHTML = stops.map(([b,s])=>`<div class="stop"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 const checks = ['A PM asks five real questions; every answer is cited','A PM capture appears as a Jira brain inbox item','Ingest opens a pull request; after merge Claude Code knows it','A PM gets an unseen component explained correctly','A status report reaches Confluence with internal items withheld','A test secret pasted into a capture is blocked','Golden questions score at least 8 of 10'];
@@ -364,7 +364,7 @@ const renderChecks = () => {
 $('check').addEventListener('change', e => { const i = e.target.id.slice(2); done[i] = e.target.checked; try { localStorage.setItem('pb-pilot', JSON.stringify(done)); } catch(err){} renderChecks(); });
 renderChecks();
 
-const rhythm = [['After meetings','PM','Capture notes'],['Nightly','Scheduled task','Ingest the inbox'],['Weekly','Brain owner','Harvest'],['Weekly','Delivery manager','Portfolio'],['Sprint end','Brain owner','Consolidate'],['Monthly','Brain owner','Health check']];
+const rhythm = [['After meetings','PM','Capture notes'],['Nightly','Scheduled task','Ingest the inbox'],['Weekly','Brain owner','Harvest'],['Weekly','Delivery manager','Portfolio'],['Sprint end','Brain owner','Consolidate'],['Weekly','Scheduled task','Digest to the team channel'],['Monthly','Brain owner','Health check']];
 $('rhythm').innerHTML = rhythm.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 
 const faq = [

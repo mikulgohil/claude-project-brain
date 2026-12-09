@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: v0.3.0, ready for a pilot. Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
+> Status: v0.3.1, ready for a pilot. What is done and pending: [docs/STATUS.md](docs/STATUS.md). Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md).

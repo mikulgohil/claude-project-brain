@@ -45,3 +45,9 @@
 - Files touched: plugins/project-brain/standard/registry.yaml (+ generated copies), demo/harbourline-website/docs/brain.yaml, eval fixtures, QUICKSTART.md, plugin.json.
 - Decisions: demo/harbourline-website in this repo stays the source of truth; the demo repo is a copy.
 - Follow-ups: copy demo changes to project-brain-demo when the demo changes.
+
+## 2026-12-09 (local) - status doc
+- Summary: Added docs/STATUS.md (done vs pending by owner); updated README status line, the visual explainer (v0.3.1 numbers, demo stop) and the Claude Doc guide.
+- Files touched: docs/STATUS.md, README.md, docs/explainer/index.html, docs/log.md.
+- Decisions: STATUS.md is the single live list of pending work.
+- Follow-ups: see docs/STATUS.md.
