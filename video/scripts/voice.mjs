@@ -42,10 +42,10 @@ for (const s of scenes) {
   if (fs.existsSync(mp3)) {
     file = mp3;
   } else {
-    const hash = crypto.createHash("sha1").update(`${s.text}|${process.env.PIPER_LENGTH_SCALE || "1.2"}`).digest("hex");
+    const hash = crypto.createHash("sha1").update(`${s.text}|${process.env.PIPER_LENGTH_SCALE || "1.05"}`).digest("hex");
     if (!fs.existsSync(wav) || !fs.existsSync(stamp) || fs.readFileSync(stamp, "utf8") !== hash) {
       if (!fs.existsSync(model)) throw new Error(`Piper voice not found at ${model}`);
-      execFileSync("piper", ["-m", model, "-f", wav, "--sentence-silence", "0.45", "--length-scale", process.env.PIPER_LENGTH_SCALE || "1.2"], { input: s.text, stdio: ["pipe", "ignore", "ignore"] });
+      execFileSync("piper", ["-m", model, "-f", wav, "--sentence-silence", "0.45", "--length-scale", process.env.PIPER_LENGTH_SCALE || "1.05"], { input: s.text, stdio: ["pipe", "ignore", "ignore"] });
       fs.writeFileSync(stamp, hash);
       console.log(`voiced ${s.id}`);
     }

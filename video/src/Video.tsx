@@ -5,7 +5,7 @@ import timing from "./timing.json";
 import { C, FONT, LEAD, M, T, TAIL, SceneCtx, Camera, Label, Reveal, useP } from "./kit";
 import { SCENES } from "./scenes";
 
-const COVER = 4; // seconds, no narration
+const COVER = 0; // v3 opens cold on the hook; the title lands in scene 2
 const END = 4;
 const XFADE = 10; // frames of overlap between scenes
 
@@ -21,7 +21,7 @@ const Captions: React.FC<{ captions: { text: string; start: number; end: number 
   if (!c) return null;
   return (
     <div style={{ position: "absolute", left: M, right: M, bottom: 88, display: "flex", justifyContent: "center" }}>
-      <div style={{ background: C.black, color: C.white, fontFamily: FONT, fontWeight: 500, fontSize: T.caption, lineHeight: 1.33, padding: "16px 24px", textAlign: "center", maxWidth: 920 }}>{c.text}</div>
+      <div style={{ background: C.black, color: C.white, fontFamily: FONT, fontWeight: 500, fontSize: 32, lineHeight: 1.33, padding: "14px 22px", textAlign: "center", maxWidth: 920 }}>{c.text}</div>
     </div>
   );
 };
@@ -67,7 +67,7 @@ export const ProjectBrainVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.black }}>
       <Series>
-        <Series.Sequence durationInFrames={Math.round(COVER * fps)}><Cover /></Series.Sequence>
+        {COVER > 0 ? <Series.Sequence durationInFrames={Math.round(COVER * fps)}><Cover /></Series.Sequence> : null}
         {timing.scenes.map((s) => {
           const def = SCENES[s.id];
           if (!def) throw new Error(`no scene component for ${s.id}`);

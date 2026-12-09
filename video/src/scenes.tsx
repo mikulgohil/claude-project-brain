@@ -1,470 +1,422 @@
-// v2 scenes: a running story (the Harbourline hero banner), the intern metaphor, and the room
-// built from the brand's lively-lines shapes. Each element enters on the beat of the sentence that
-// mentions it (useBeats). On-screen words are key words, never the caption sentence.
+// v3 scenes: a product launch film. Realistic Claude windows in 3D, real typing and streaming
+// answers. The voice talks to the viewer; the picture shows the product working.
+// Running examples come from the demo brain: decision 0021 (contact form consent) and CR-0004.
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { C, FONT, T, In, Intern, Label, Msg, Panel, Reveal, Room, Stage, Tag, Text, Wipe, useBeats, useP } from "./kit";
+import { useCurrentFrame } from "remotion";
+import { C, FONT, M, T, In, Reveal, Tag, useBeats } from "./kit";
+import { Chat, Grow, MONO, Place, SourceChip, Space, Stream, Typed, Win, kf, typeFrames } from "./ui";
 
 interface SceneDef { Component: React.FC }
+const S = 30; // frames per second
 
-/** Opacity window: fades in at `a`, out at `b` (frames). */
-const useWin = (a: number, b = 1e9): number => {
-  const frame = useCurrentFrame();
-  return interpolate(frame, [a, a + 12, b, b + 12], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-};
-const Layer: React.FC<{ o: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ o, children, style }) => (
-  <div style={{ position: "absolute", inset: 0, opacity: o, pointerEvents: "none", ...style }}>{children}</div>
+const Ground: React.FC<{ bg?: string; children: React.ReactNode }> = ({ bg = C.g200, children }) => (
+  <div style={{ position: "absolute", inset: 0, background: bg, fontFamily: FONT }}>{children}</div>
+);
+const Head: React.FC<{ children: React.ReactNode; top?: number }> = ({ children, top = 96 }) => (
+  <div style={{ position: "absolute", left: M, right: M, top, zIndex: 5 }}>{children}</div>
 );
 
-/** The Harbourline hero banner as a wireframe: autoplaying video, or poster with a play button. */
-const Banner: React.FC<{ mode: "autoplay" | "poster"; w?: number; flag?: React.ReactNode }> = ({ mode, w = 920, flag }) => {
+// 1 hook: five chats, one question, five answers ------------------------------------------------
+const Q = "Is the newsletter box on the contact form ticked by default?";
+const FIVE: [string, string][] = [
+  ["PM", "Yes, it's ticked by default."],
+  ["Developer", "No. It has to start unticked."],
+  ["QA", "Ticked, but only for EU visitors."],
+  ["Designer", "I'd check with the legal team."],
+  ["BA", "I don't have that information."],
+];
+const CARD_W = 1000, CARD_H = 192;
+const FAN = (i: number): { x: number; y: number } => ({ x: i % 2 ? 20 : -20, y: -250 + i * 166 });
+const fanAsk = (i: number, b0: number): number => b0 + 6 + i * 6;
+const fanAnswer = (i: number, b0: number): number => fanAsk(i, b0) + typeFrames(Q, 50) + 14 + i * 8;
+
+/** One person's Claude chat, cut down to the question and its answer so all five read at once. */
+const AnswerCard: React.FC<{ who: string; i: number; b0: number; answer: string; dim?: number }> = ({ who, i, b0, answer, dim = 0 }) => (
+  <Win kind="web" title="claude.ai" tag={who} w={CARD_W} h={CARD_H} dim={dim}>
+    <div style={{ padding: "14px 30px", display: "grid", gap: 6 }}>
+      <div style={{ fontSize: 25, color: C.g500, whiteSpace: "nowrap" }}><Typed text={Q} at={fanAsk(i, b0)} cps={50} /></div>
+      <div style={{ display: "flex", gap: 16, alignItems: "baseline", fontSize: 40, fontWeight: 500 }}>
+        <span style={{ width: 18, height: 18, background: C.cobalt, flexShrink: 0, opacity: useCurrentFrame() >= fanAnswer(i, b0) ? 1 : 0 }} />
+        <Stream text={answer} at={fanAnswer(i, b0)} wps={10} />
+      </div>
+    </div>
+  </Win>
+);
+
+const Hook: React.FC = () => {
+  const b = useBeats(3);
   const frame = useCurrentFrame();
-  const h = Math.round(w * 0.52);
+  const dim = kf(frame, [b[2], b[2] + 24], [0, 0.55]);
+  const frags: [string, number, number][] = [["Last week's call", 0, 420], ["A decision in an inbox", 42, 640], ["Why the design looks this way", 90, 860]];
   return (
-    <div style={{ position: "relative", width: w, height: h, border: `6px solid ${C.black}`, background: mode === "poster" ? C.g300 : C.g200, overflow: "hidden" }}>
-      {mode === "autoplay" ? (
-        <svg width={w} height={h} style={{ position: "absolute", inset: 0 }}>
-          {Array.from({ length: 14 }, (_, i) => {
-            const x = ((i * 90 + frame * 3) % (w + 300)) - 300;
-            return <rect key={i} x={x} y={-40} width={36} height={h + 80} fill={C.g300} transform="skewX(-24)" />;
-          })}
-        </svg>
-      ) : (
-        <div style={{ position: "absolute", left: "50%", top: "50%", width: 120, height: 120, marginLeft: -60, marginTop: -60, background: C.cobalt }}>
-          <svg width="120" height="120"><polygon points="46,34 46,86 88,60" fill={C.white} /></svg>
+    <Ground>
+      <Space cam={{ rx: 8, ry: kf(frame, [0, 17 * S], [-12, 8]), z: kf(frame, [0, 17 * S], [-40, 40]) }} cy="50%">
+        {FIVE.map(([who, a], i) => {
+          const p = FAN(i);
+          const at = fanAsk(i, b[0]) - 4;
+          return (
+            <Place key={who} x={p.x} y={p.y + kf(frame, [at, at + 16], [40, 0])} o={kf(frame, [at, at + 12], [0, 1])}>
+              <AnswerCard who={who} i={i} b0={b[0]} answer={a} dim={dim} />
+            </Place>
+          );
+        })}
+      </Space>
+      <Head>
+        <Reveal text="Same question." at={b[0] + 10} size={64} />
+        <Reveal text="Five answers." at={b[1] - 6} size={64} color={C.cobalt} />
+      </Head>
+      {frags.map(([t, d, y]) => {
+        const at = b[2] + d;
+        const o = kf(frame, [at, at + 10, at + 70, at + 100], [0, 1, 1, 0]);
+        const x = kf(frame, [at, at + 100], [80, 200]);
+        const blur = kf(frame, [at + 60, at + 100], [0, 10]);
+        return (
+          <div key={t} style={{ position: "absolute", left: x, top: y, opacity: o, filter: `blur(${blur}px)`, zIndex: 6 }}>
+            <Tag bg={C.black} style={{ fontSize: 34 }}>{t}</Tag>
+          </div>
+        );
+      })}
+    </Ground>
+  );
+};
+
+// 2 one-memory: the five collapse into one, and the answer has a source ------------------------
+const OneMemory: React.FC = () => {
+  const b = useBeats(3);
+  const frame = useCurrentFrame();
+  const p = kf(frame, [b[0] + 4, b[0] + 34], [0, 1]);
+  const rise = kf(frame, [b[0] + 26, b[0] + 50], [0, 1]);
+  const NEW = "No. It starts unticked, with the legal team's approved consent sentence.";
+  return (
+    <Ground>
+      <Space cam={{ rx: kf(frame, [0, 60], [8, 2]), ry: kf(frame, [0, 60], [8, 0]) }} cy="50%">
+        {FIVE.map(([who, a], i) => {
+          const f = FAN(i);
+          return (
+            <Place key={who} x={f.x * (1 - p)} y={f.y * (1 - p) + 140 * p} z={-i * 30 * p} s={1 - 0.08 * p} o={1 - rise}>
+              <AnswerCard who={who} i={i} b0={-400} answer={a} dim={0.45 * (1 - p)} />
+            </Place>
+          );
+        })}
+        <Place y={70} s={0.92 + 0.08 * rise} o={rise}>
+          <Win kind="web" title="claude.ai" tag="Everyone" w={1000} h={kf(frame, [b[1] + 10, b[1] + 30], [360, 640])}>
+            <Chat font={38} pad={38} msgs={[
+              { me: true, at: -400, text: Q },
+              { at: b[1] + 14, wps: 12, node: <><Stream text={NEW} at={b[1] + 14} wps={12} /><div style={{ marginTop: 14, opacity: kf(frame, [b[2], b[2] + 12], [0, 1]), transform: `translateY(${kf(frame, [b[2], b[2] + 12], [10, 0])}px)` }}><span style={{ display: "inline-block", background: C.petal, color: C.black, fontWeight: 700, fontSize: 32, padding: "14px 24px", transform: `scale(${kf(frame, [b[2] + 12, b[2] + 20, b[2] + 30], [1, 1.06, 1])})` }}>Source: decision 0021, approved 2 Dec</span></div></> },
+            ]} />
+          </Win>
+        </Place>
+      </Space>
+      <Head>
+        <Reveal text="Project Brain" at={b[0] + 4} size={T.display} />
+        <In at={b[1]} style={{ marginTop: 16 }}><div style={{ fontSize: T.sub, fontWeight: 500, color: C.g500 }}>One shared memory for every Claude.</div></In>
+      </Head>
+    </Ground>
+  );
+};
+
+// 3 how-it-works: plain files in the repo, read by every Claude app -----------------------------
+const TREE: [string, string, number][] = [
+  ["src/", "the code", 0.1],
+  ["docs/", "the project brain", 1.6],
+  ["decisions/", "0021-contact-form-consent.md", 6.2],
+  ["business-rules/", "forms.md, content.md", 7.2],
+  ["delivery/raid-log.md", "risks", 8.0],
+  ["delivery/approvals.md", "client sign-offs", 8.6],
+  ["components/", "a card for every component", 9.8],
+];
+const APPS: { kind: "web" | "desktop" | "terminal"; title: string; label: string; x: number; ry: number; d: number }[] = [
+  { kind: "web", title: "claude.ai", label: "Browser", x: -290, ry: 26, d: 2.2 },
+  { kind: "terminal", title: "Claude Code", label: "Claude Code", x: 290, ry: -26, d: 4.6 },
+  { kind: "desktop", title: "Claude", label: "Desktop", x: 0, ry: 0, d: 3.4 },
+];
+const HowItWorks: React.FC = () => {
+  const b = useBeats(3);
+  const frame = useCurrentFrame();
+  const shrink = kf(frame, [b[1], b[1] + 30], [0, 1]);
+  const lit = TREE.filter(([, , t]) => frame >= b[0] + t * S).length - 1;
+  return (
+    <Ground>
+      <Space cam={{ rx: 4, ry: kf(frame, [0, 22 * S], [-8, 6]) }} cy="50%">
+        <Place y={70 + 170 * shrink} z={-120 * shrink} s={1 - 0.45 * shrink}>
+          <Win kind="repo" title="github.com/harbourline/harbourline-website" w={900} h={700}>
+            <div style={{ padding: "34px 40px", fontSize: 34, display: "grid", gap: 18 }}>
+              {TREE.map(([name, note, t], i) => (
+                <Grow key={name} at={b[0] + Math.round(t * S)}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: 18, paddingLeft: i > 1 ? 44 : 0, borderLeft: `6px solid ${i === lit ? C.cobalt : "transparent"}`, paddingBlock: 6, marginLeft: -16, paddingInlineStart: (i > 1 ? 44 : 0) + 12 }}>
+                    <span style={{ fontFamily: MONO, fontSize: 32, fontWeight: 700, color: i === 0 ? C.g400 : C.black }}>{name}</span>
+                    <span style={{ fontSize: 27, color: i === lit ? C.cobalt : C.g500 }}>{note}</span>
+                  </div>
+                </Grow>
+              ))}
+            </div>
+          </Win>
+        </Place>
+        {APPS.map((a) => {
+          const at = b[1] + Math.round(a.d * S) - 40;
+          const o = kf(frame, [at, at + 16], [0, 1]);
+          return (
+            <Place key={a.label} x={a.x} y={kf(frame, [at, at + 24], [-60, -130])} z={a.x === 0 ? 80 : -260} ry={a.ry} o={o}>
+              <div style={{ outline: `4px solid ${C.cobalt}`, outlineOffset: 6, borderRadius: 22 }}>
+                <Win kind={a.kind} title={a.title} w={560} h={330}>
+                  <div style={{ padding: 28, fontFamily: a.kind === "terminal" ? MONO : FONT, fontSize: a.kind === "terminal" ? 26 : 30, color: a.kind === "terminal" ? C.g300 : C.black, lineHeight: 1.4 }}>
+                    {a.kind === "terminal" ? <>{"> work on harbourline"}<br /><span style={{ color: C.white }}>brain: harbourline-website</span></> : <><span style={{ color: C.cobalt, fontWeight: 700 }}>Working on: Harbourline website</span><br />Reading the project brain</>}
+                  </div>
+                </Win>
+              </div>
+              <div style={{ textAlign: "center", marginTop: 26 }}><Tag>{a.label}</Tag></div>
+            </Place>
+          );
+        })}
+      </Space>
+      <Head>
+        <Reveal text="Plain files. One repo." at={b[0] + 10} size={T.headline} />
+        <div style={{ opacity: kf(frame, [b[2], b[2] + 10], [0, 1]) }}><Reveal text="No install. No git." at={b[2]} size={T.headline} color={C.cobalt} /></div>
+      </Head>
+    </Ground>
+  );
+};
+
+// 4 ask: name the project, ask, and see a sourced answer or an honest gap ------------------------
+const Ask: React.FC = () => {
+  const b = useBeats(4);
+  const frame = useCurrentFrame();
+  const q2 = "Which change requests are open?";
+  const q3 = "Who signs off analytics for the client?";
+  const q3at = b[3] + 6;
+  return (
+    <Ground>
+      <Space cam={{ rx: kf(frame, [0, 14 * S], [5, 0]), ry: kf(frame, [0, 14 * S], [-7, 3]), z: kf(frame, [0, 14 * S], [0, 50]) }} cy="47%">
+        <Place>
+          <Win kind="web" title="claude.ai" w={1000} h={kf(frame, [b[1], b[1] + 20, b[2] + 50, b[2] + 70, b[3] + 50, b[3] + 70], [380, 560, 560, 820, 820, 900])}>
+            <Chat font={36} pad={36} msgs={[
+              { me: true, at: b[0] + 4, text: "Work on Harbourline website", cps: 34 },
+              { at: b[1], node: <><span style={{ background: C.cobalt, color: C.white, padding: "2px 10px", fontWeight: 700 }}>Working on: Harbourline website (Harbourline)</span><br /><Stream text="What do you need?" at={b[1] + 14} /></> },
+              { me: true, at: b[2] - 4, text: q2, cps: 52 },
+              { at: b[2] + typeFrames(q2, 52) + 14, text: "One. CR-0004, a countdown timer on campaign pages, waiting for estimate approval.", chip: "change-requests/CR-0004.md", wps: 14 },
+              { me: true, at: q3at, text: q3, cps: 52 },
+              { at: q3at + typeFrames(q3, 52) + 16, node: <><span style={{ display: "inline-block", background: C.fire, color: C.black, fontWeight: 700, fontSize: 42, padding: "8px 18px" }}>Not in the project brain yet.</span><br /><Stream text="Nobody has recorded it. Ask your delivery manager." at={q3at + typeFrames(q3, 52) + 30} wps={12} /></> },
+            ]} />
+          </Win>
+        </Place>
+      </Space>
+    </Ground>
+  );
+};
+
+// 5 capture: tell Claude, check the exact words, say yes, a person approves, every Claude knows ---
+const CaptureCard: React.FC<{ at: number; yes: number }> = ({ at, yes }) => {
+  const frame = useCurrentFrame();
+  const pressed = frame >= yes;
+  return (
+    <div>
+      <Stream text="Here's the change. Nothing is saved until you say yes." at={at} wps={12} />
+      <div style={{ marginTop: 18, border: `1px solid ${C.g300}`, borderRadius: 16, padding: "20px 24px", fontSize: 25, opacity: kf(frame, [at + 20, at + 32], [0, 1]) }}>
+        <div style={{ fontWeight: 700 }}>CR-0004 Countdown timer on campaign pages</div>
+        <div style={{ marginTop: 10, display: "flex", gap: 12, alignItems: "center" }}>Status: <span style={{ color: C.g400, textDecoration: "line-through" }}>proposed</span><span style={{ color: C.cobalt, fontWeight: 700 }}>approved</span></div>
+        <div style={{ marginTop: 6, color: C.g600 }}>approvals.md: new row, 9 Dec, client marketing lead</div>
+        <div style={{ marginTop: 18, display: "flex", gap: 14, alignItems: "center" }}>
+          <span style={{ background: pressed ? C.black : C.cobalt, color: C.white, borderRadius: 10, padding: "10px 22px", fontWeight: 700, transform: `scale(${kf(frame, [yes - 3, yes, yes + 6], [1, 0.92, 1])})`, display: "inline-block" }}>{pressed ? "Filed" : "Yes, file it"}</span>
+          <span style={{ border: `1px solid ${C.g300}`, borderRadius: 10, padding: "10px 22px" }}>Change</span>
+          {pressed ? <span style={{ color: C.g500, opacity: kf(frame, [yes + 6, yes + 16], [0, 1]) }}>Jira HBL-214</span> : null}
         </div>
-      )}
-      <div style={{ position: "absolute", left: 40, bottom: 40, width: w * 0.46, height: 28, background: C.black }} />
-      <div style={{ position: "absolute", left: 40, bottom: 84, width: w * 0.3, height: 20, background: C.g500 }} />
-      <div style={{ position: "absolute", right: 24, top: 24 }}><Tag bg={mode === "poster" ? C.cobalt : C.black}>{mode === "poster" ? "Poster + play" : "Video: autoplay"}</Tag></div>
-      {flag ? <div style={{ position: "absolute", left: 24, top: 24 }}>{flag}</div> : null}
+      </div>
     </div>
   );
 };
-
-/** Three days across the top; the active day carries a Cobalt underline. */
-const Week: React.FC<{ active: number; labels?: string[] }> = ({ active, labels = ["Wednesday", "Friday", "Next week"] }) => (
-  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", borderBottom: `3px solid ${C.g300}` }}>
-    {labels.map((l, i) => (
-      <div key={l} style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, letterSpacing: "0.08em", textTransform: "uppercase", padding: "0 0 18px", color: i === Math.round(active) ? C.black : C.g400, position: "relative" }}>
-        {l}
-        <div style={{ position: "absolute", left: 0, bottom: -3, height: 8, width: `${Math.max(0, 1 - Math.abs(active - i)) * 100}%`, background: C.cobalt }} />
-      </div>
-    ))}
-  </div>
-);
-
-// 1 the-week ---------------------------------------------------------------------------------
-const TheWeek: React.FC = () => {
-  const b = useBeats(15);
-  const frame = useCurrentFrame();
-  const day = interpolate(frame, [b[4] - 6, b[4] + 6, b[11] - 6, b[11] + 6], [0, 1, 1, 2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const wave = (i: number): number => 30 + Math.abs(Math.sin(frame / 5 + i * 0.9)) * 90;
-  const gap = useP(b[10], 24);
-  const slip = useP(b[14], 30);
-  const w1 = useWin(b[0], b[4] - 8);
-  const w2 = useWin(b[4], b[11]);
-  const w3 = useWin(b[11] + 10);
-  return (
-    <Stage>
-      <Week active={day} />
-      <div style={{ position: "relative", flex: 1, marginTop: 48 }}>
-        <Layer o={w1}>
-          <Reveal text="Claude builds the hero." at={b[0] + 12} />
-          <In at={b[1] + 30} style={{ marginTop: 56 }}><Banner mode="autoplay" /></In>
-          <In at={b[3]} style={{ marginTop: 40, display: "flex", alignItems: "center", gap: 28 }}><Intern size={64} /><Text size={T.sub} weight={700} color={C.black}>Done by lunch.</Text></In>
-        </Layer>
-        <Layer o={w2}>
-          <Reveal text="The client changes the rule." at={b[5]} />
-          <div style={{ display: "flex", gap: 14, alignItems: "center", height: 160, marginTop: 64 }}>
-            {Array.from({ length: 18 }, (_, i) => <div key={i} style={{ width: 22, height: frame > b[4] && frame < b[10] ? wave(i) : 12, background: C.black }} />)}
-          </div>
-          <In at={b[6]} style={{ marginTop: 48 }}><Tag bg={C.fire} color={C.black} style={{ fontSize: 34 }}>Never autoplay. Poster + play button.</Tag></In>
-          <In at={b[8]} style={{ marginTop: 40, display: "flex", alignItems: "center" }}>
-            <Tag>PM noted it</Tag>
-            <div style={{ width: 360 * (1 - gap * 0.35), borderTop: `6px dashed ${C.black}`, marginLeft: 16 }} />
-            <div style={{ width: 360 * gap * 0.35 }} />
-            <Intern size={56} />
-          </In>
-          <div style={{ marginTop: 64 }}><Reveal text="Nobody tells Claude." at={b[10]} size={T.display} /></div>
-        </Layer>
-        <Layer o={w3}>
-          <Reveal text="Claude keeps the autoplay." at={b[11] + 10} />
-          <In at={b[11] + 30} style={{ marginTop: 56 }}><Banner mode="autoplay" flag={frame > b[13] ? <Tag bg={C.fire} color={C.black}>QA: wrong</Tag> : null} /></In>
-          <In at={b[14]} style={{ marginTop: 56 }}>
-            <div style={{ position: "relative", height: 64, borderTop: `3px solid ${C.g300}` }}>
-              <div style={{ position: "absolute", top: 12, left: `${10 + slip * 55}%` }}><Tag bg={slip > 0.5 ? C.fire : C.black} color={slip > 0.5 ? C.black : C.white}>{slip > 0.5 ? "Release slips" : "Release"}</Tag></div>
-            </div>
-          </In>
-        </Layer>
-      </div>
-    </Stage>
-  );
-};
-
-// 2 not-in-the-room ----------------------------------------------------------------------------
-const NotInRoom: React.FC = () => {
+const Capture: React.FC = () => {
   const b = useBeats(4);
-  const draw = useP(b[0], 30);
   const frame = useCurrentFrame();
-  const nudge = Math.sin(frame / 6) * 4;
+  const back = kf(frame, [b[2] - 6, b[2] + 24], [0, 1]);
+  const approved = frame >= b[2] + 46;
+  const merged = frame >= b[3] + 4;
+  const said = "Capture: the client approved the countdown estimate on today's call.";
   return (
-    <Stage bg={C.fire}>
-      <Reveal text="Not in the room." at={b[3]} size={T.display} />
-      <div style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 64, paddingBottom: 24 }}>
-        <Room w={520} draw={draw}>
-          <In at={b[1]} style={{ display: "flex", justifyContent: "center", marginTop: 90 }}><Tag bg={C.white} color={C.black} style={{ fontSize: 30 }}>Never autoplay</Tag></In>
-        </Room>
-        <In at={b[2]} style={{ transform: `translateX(${nudge}px)`, marginBottom: 8 }}><Intern size={88} color={C.black} /></In>
-      </div>
-    </Stage>
-  );
-};
-
-// 3 ten-interns ---------------------------------------------------------------------------------
-const POS: [number, number][] = [[40, 120], [300, 40], [560, 150], [790, 60], [120, 360], [420, 300], [700, 330], [60, 560], [380, 540], [720, 560]];
-const TenInterns: React.FC = () => {
-  const b = useBeats(6);
-  const many = useP(b[5], 24);
-  const w1 = useWin(b[0], b[2] - 8);
-  const w2 = useWin(b[2], b[5] - 8);
-  const w3 = useWin(b[5]);
-  return (
-    <Stage>
-      <Layer o={w1} style={{ display: "flex", flexDirection: "column" }}>
-        <Label>Every Claude session</Label>
-        <Reveal text="A brilliant intern, five minutes in." at={b[0]} style={{ marginTop: 16 }} />
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 56, marginTop: 72 }}>
-          <In at={b[0] + 10}><Intern size={150} badge /></In>
-          <div style={{ display: "grid", gap: 18 }}>
-            <In at={b[1]}><Tag bg={C.g200} color={C.g500} style={{ textDecoration: "line-through" }}>Client calls</Tag></In>
-            <In at={b[1] + 14}><Tag bg={C.g200} color={C.g500} style={{ textDecoration: "line-through" }}>Yesterday's decisions</Tag></In>
-          </div>
-        </div>
-      </Layer>
-      <Layer o={w2}>
-        <Reveal text="Now picture the team." at={b[2]} />
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 64 }}>
-          {["PM", "BA", "QA", "Developer", "Developer", "Developer", "Tech lead"].map((r, i) => <In key={`${r}${i}`} at={b[3] + i * 5}><Tag bg={C.black}>{r}</Tag></In>)}
-        </div>
-        <In at={b[4]} style={{ marginTop: 56 }}><Text size={T.sub} weight={700} color={C.black}>Each opens a new session.</Text></In>
-      </Layer>
-      <Layer o={w3}>
-        <Reveal text="10 sessions. 10 guesses." at={b[5]} size={T.display} />
-        <div style={{ position: "relative", height: 720, marginTop: 40 }}>
-          {POS.map(([x, y], i) => (
-            <div key={i} style={{ position: "absolute", left: x * many + 380 * (1 - many), top: y * many + 300 * (1 - many), opacity: many, display: "flex", alignItems: "flex-end", gap: 10 }}>
-              <Intern size={48} />
-              <div style={{ width: 70 + (i % 3) * 26, height: 44 + (i % 2) * 18, border: `4px solid ${C.black}`, background: [C.g300, C.white, C.g200, C.g400][i % 4] }} />
+    <Ground>
+      <Space cam={{ rx: 3, ry: kf(frame, [0, 16 * S], [-6, 6]) }} cy="50%">
+        <Place y={-40 - 170 * back} z={-460 * back} o={(1 - 0.6 * back) * (1 - kf(frame, [b[3] + 6, b[3] + 20], [0, 1]))}>
+          <Win kind="desktop" title="Claude" w={1000} h={kf(frame, [b[1], b[1] + 24], [360, 800])}>
+            <Chat font={33} pad={34} msgs={[
+              { me: true, at: b[0] + 2, text: said, cps: 48 },
+              { at: b[1], node: <CaptureCard at={b[1]} yes={b[1] + 128} /> },
+            ]} />
+          </Win>
+        </Place>
+        <Place y={kf(frame, [b[2], b[2] + 24], [900, 150])} z={80}>
+          <Win kind="web" title="github.com/harbourline/harbourline-website/pull/57" w={900} h={470}>
+            <div style={{ padding: "28px 34px", fontSize: 26, display: "grid", gap: 14 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ fontSize: 34, fontWeight: 700 }}>Brain update: CR-0004 approved</div>
+                <span style={{ background: merged ? C.black : C.g200, color: merged ? C.white : C.g600, borderRadius: 999, padding: "6px 18px", fontWeight: 700, fontSize: 22 }}>{merged ? "Merged" : "Open"}</span>
+              </div>
+              <div style={{ color: C.g500, fontFamily: MONO, fontSize: 22 }}>change-requests/CR-0004.md<br />delivery/approvals.md</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 8, borderTop: `1px solid ${C.g200}`, paddingTop: 18 }}>
+                <div style={{ width: 52, height: 52, borderRadius: 26, background: C.g600, color: C.white, display: "grid", placeItems: "center", fontWeight: 700, fontSize: 20 }}>TL</div>
+                <div style={{ flex: 1 }}>Tech lead</div>
+                <span style={{ background: approved ? C.cobalt : C.g200, color: approved ? C.white : C.g600, borderRadius: 999, padding: "8px 20px", fontWeight: 700, fontSize: 22 }}>{approved ? "Approved" : "Reviewing"}</span>
+              </div>
             </div>
-          ))}
-        </div>
-      </Layer>
-    </Stage>
+          </Win>
+        </Place>
+        {[[-235, -420], [235, -420], [-235, -215], [235, -215]].map(([x, y], i) => {
+          const at = b[3] + 24 + i * 7;
+          return (
+            <Place key={i} x={x} y={y} z={20} s={kf(frame, [at, at + 14], [0.6, 1])} o={kf(frame, [at, at + 10], [0, 1])}>
+              <Win kind={(["web", "desktop", "terminal", "web"] as const)[i]} title={["claude.ai", "Claude", "Claude Code", "claude.ai"][i]} w={440} h={180}>
+                <div style={{ padding: "18px 24px", fontSize: 28, lineHeight: 1.35, color: i === 2 ? C.white : C.black }}><span style={{ color: C.cobalt, fontWeight: 700 }}>CR-0004: approved</span><br /><span style={{ color: C.g500 }}>Approved 9 Dec</span></div>
+              </Win>
+            </Place>
+          );
+        })}
+      </Space>
+    </Ground>
   );
 };
 
-// 4 the-room ------------------------------------------------------------------------------------
-const SHELVES = ["Decisions", "Client rules", "Risks", "Approvals", "Change requests", "Component cards"];
-const TheRoom: React.FC = () => {
-  const b = useBeats(8);
-  const draw = useP(b[0], 30);
-  const walk = useP(b[0] + 20, 30);
-  return (
-    <Stage>
-      <Reveal text="The Project Brain" at={b[1]} />
-      <div style={{ display: "flex", justifyContent: "center", marginTop: 40, position: "relative" }}>
-        <Room w={760} draw={draw}>
-          <In at={b[2]}><Label color={C.g500}>GitHub repo, next to the code</Label></In>
-          <In at={b[3]} style={{ marginTop: 20 }}><Tag bg={C.cobalt} style={{ fontSize: 32 }}>State: where we are today</Tag></In>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
-            {SHELVES.map((s, i) => <In key={s} at={b[4] + i * 5}><Tag bg={C.black}>{s}</Tag></In>)}
-          </div>
-          <div style={{ position: "absolute", left: 28, right: 28, bottom: 28, display: "flex", gap: 12, opacity: walk }}>
-            {Array.from({ length: 10 }, (_, i) => <div key={i} style={{ transform: `translateY(${(1 - walk) * -260}px)` }}><Intern size={34} /></div>)}
-          </div>
-        </Room>
-      </div>
-      <div style={{ display: "flex", gap: 14, justifyContent: "center", marginTop: 32 }}>
-        {["Browser", "Desktop app", "Claude Code"].map((a, i) => <In key={a} at={b[5] + i * 6}><Tag bg={C.white} color={C.black} style={{ border: `3px solid ${C.black}` }}>{a}</Tag></In>)}
-      </div>
-      <In at={b[6]} style={{ marginTop: 28, textAlign: "center" }}><Text size={T.sub} weight={900} color={C.black}>No git needed.</Text></In>
-    </Stage>
-  );
-};
-
-/** Habit opener: a full Cobalt field with the habit name, wiping up to reveal the scene. */
-const Opener: React.FC<{ n: string; name: string; at: number; out: number; pre?: string }> = ({ n, name, at, out, pre }) => (
-  <Wipe at={out} color={C.cobalt}>
-    {pre ? <Label color={C.white} style={{ marginBottom: 32 }}>{pre}</Label> : null}
-    <Reveal text={n} at={at} size={T.display} color={C.white} />
-    <Reveal text={name} at={at + 6} size={160} color={C.white} />
-  </Wipe>
-);
-
-const HabitHead: React.FC<{ n: number; title: string }> = ({ n, title }) => (
-  <>
-    <Label>Habit {n}</Label>
-    <Text size={T.headline} weight={900} color={C.black} style={{ letterSpacing: "-0.03em", marginTop: 8 }}>{title}</Text>
-  </>
-);
-
-// 5 name-it --------------------------------------------------------------------------------------
-const NameIt: React.FC = () => {
-  const b = useBeats(13);
-  const w1 = useWin(b[3], b[8] - 8);
-  const w2 = useWin(b[8]);
-  return (
-    <>
-      <Stage>
-        <HabitHead n={1} title="Name it." />
-        <div style={{ position: "relative", flex: 1, marginTop: 40 }}>
-          <Layer o={w1} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <Msg me at={b[3] + 30}>Work on Harbourline website.</Msg>
-            <Msg who="Claude" at={b[5]}><span style={{ color: C.cobalt, fontWeight: 700 }}>Working on: Harbourline website (Harbourline)</span><br />What would you like to know?</Msg>
-            <In at={b[6]}><Tag bg={C.cobalt}>Check this line</Tag></In>
-            <In at={b[7]}><Tag>One chat. One client.</Tag></In>
-          </Layer>
-          <Layer o={w2} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <Msg me at={b[8]}>What did the client approve this month?</Msg>
-            <Msg who="Claude" at={b[9]}>Contact form consent wording, 2 December.<br /><Tag bg={C.g200} color={C.black} style={{ marginTop: 12, fontSize: 24 }}>Source: approvals.md</Tag></Msg>
-            <Msg who="Claude" at={b[10]}><b>Not in the project brain yet.</b></Msg>
-            <In at={b[12]}><Tag bg={C.black}>Ask a person</Tag></In>
-          </Layer>
-        </div>
-      </Stage>
-      <Opener n="1." name="Name it." at={b[2]} out={b[3]} pre="Three habits" />
-    </>
-  );
-};
-
-// 6 capture-it -------------------------------------------------------------------------------------
-const CaptureIt: React.FC = () => {
-  const b = useBeats(7);
-  const slide = useP(b[5], 24);
-  return (
-    <>
-      <Stage>
-        <HabitHead n={2} title="Capture it. Same day." />
-        <div style={{ display: "flex", flexDirection: "column", gap: 22, marginTop: 40 }}>
-          <Msg me who="PM, after the call" at={b[2]}>Capture: the client decided the hero video must never autoplay.</Msg>
-          {["Decision 0019, replaces 0007", "Approval, with evidence", "Hero card updated"].map((t, i) => <In key={t} at={b[3] + i * 8} from="left"><Tag bg={i === 0 ? C.cobalt : C.black}>{t}</Tag></In>)}
-          <Msg me at={b[4]}>Yes</Msg>
-          <In at={b[5]}>
-            <Panel style={{ display: "flex", alignItems: "center", gap: 24 }}>
-              <Label color={C.black} style={{ fontWeight: 700 }}>Jira: brain inbox</Label>
-              <div style={{ opacity: slide, transform: `translateX(${(1 - slide) * 200}px)`, border: `3px solid ${C.fire}`, padding: "10px 16px", fontFamily: FONT, fontSize: 32, fontWeight: 700 }}>HBL-212</div>
-            </Panel>
-          </In>
-          <div style={{ display: "flex", gap: 12 }}>
-            {["Meeting notes", "Risks", "Change requests"].map((t, i) => <In key={t} at={b[6] + i * 6}><Tag bg={C.g200} color={C.black}>{t}</Tag></In>)}
-          </div>
-        </div>
-      </Stage>
-      <Opener n="2." name="Capture it." at={b[0]} out={b[1]} />
-    </>
-  );
-};
-
-// 7 the-door --------------------------------------------------------------------------------------
-const TheDoor: React.FC = () => {
-  const b = useBeats(6);
+// 6 build: Claude Code reads the decisions, updates the card, and the checks catch drift ---------
+const TERM: [string, string, number][] = [
+  ["Read", "change-requests/CR-0004.md  (approved 9 Dec)", 0],
+  ["Read", "components/promo-card.md", 28],
+  ["Edit", "src/components/PromoCard.tsx  +42", 62],
+  ["Edit", "docs/components/promo-card.md  +6", 96],
+];
+const Build: React.FC = () => {
+  const b = useBeats(2);
   const frame = useCurrentFrame();
-  const move = useP(b[2], 36);
-  const door = useP(b[2] + 30, 16);
-  const gone = useP(b[2] + 44, 10);
-  const replaced = useP(b[5], 24);
+  const pr1 = b[1] + 132;
+  const pr2 = b[1] + 222;
   return (
-    <Stage>
-      <Reveal text="A person holds the door." at={b[0]} />
-      <In at={b[1]} style={{ marginTop: 16 }}><Text size={T.body} color={C.g500}>The brain owner, usually the tech lead.</Text></In>
-      <div style={{ position: "relative", flex: 1, marginTop: 24 }}>
-        <div style={{ position: "absolute", left: 80, top: 20 }}>
-          <Room w={680} door={door}>
-            <In at={b[4]} style={{ marginTop: 40, display: "grid", gap: 14, justifyItems: "start" }}>
-              <Tag bg={C.black}>0019 No autoplay: active</Tag>
-              <div style={{ opacity: 1 - replaced * 0.5, transform: `translateY(${replaced * 20}px)` }}><Tag bg={replaced > 0.5 ? C.g300 : C.black} color={replaced > 0.5 ? C.g600 : C.white}>{replaced > 0.5 ? "0007 Autoplay: replaced" : "0007 Autoplay"}</Tag></div>
-            </In>
-          </Room>
-        </div>
-        <div style={{ position: "absolute", top: 610, left: -40 + move * 340, opacity: frame > b[2] - 4 ? 1 - gone : 0 }}>
-          <Tag bg={C.white} color={C.black} style={{ border: `3px solid ${C.black}` }}>Pull request</Tag>
-        </div>
-        <In at={b[2] + 26} style={{ position: "absolute", left: 0, bottom: 0 }}><Tag bg={C.cobalt}>Approved: brain owner</Tag></In>
-        <In at={b[3]} style={{ position: "absolute", right: 0, bottom: 0 }}><Tag bg={C.petal} color={C.black}>Each sprint: tidy up</Tag></In>
-      </div>
-    </Stage>
-  );
-};
-
-// 8 developers --------------------------------------------------------------------------------------
-const Developers: React.FC = () => {
-  const b = useBeats(5);
-  return (
-    <Stage>
-      <Reveal text="Developers: nothing changes." at={b[0]} />
-      <In at={b[1]} style={{ marginTop: 48 }}>
-        <Panel dark style={{ fontSize: 40, lineHeight: 1.4, padding: "36px 40px" }}>
-          <Label color={C.g300}>Claude Code</Label>
-          <div style={{ marginTop: 16, color: C.g300 }}>&gt; Polish the Harbourline hero</div>
-          <In at={b[2]} style={{ marginTop: 16 }}><span style={{ color: C.white }}>Decision <b style={{ color: C.petal }}>0019</b>: no autoplay. Poster image and play button.</span></In>
-        </Panel>
-      </In>
-      <In at={b[3]} style={{ marginTop: 32 }}>
-        <Panel>
-          <Label>Pull request</Label>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 42, marginTop: 20 }}><span>Hero code</span><Tag bg={C.cobalt}>Updated</Tag></div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 42, marginTop: 16 }}><span>Hero card</span><Tag bg={C.cobalt}>Updated</Tag></div>
-        </Panel>
-      </In>
-      <In at={b[4]} style={{ marginTop: 24 }}>
-        <Panel style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 42 }}><span>Promo code only</span><Tag bg={C.fire} color={C.black}>Card not updated</Tag></Panel>
-      </In>
-    </Stage>
-  );
-};
-
-// 9 check-it ----------------------------------------------------------------------------------------
-const CheckIt: React.FC = () => {
-  const b = useBeats(6);
-  const frame = useCurrentFrame();
-  const hit = useP(b[3], 20);
-  const wall = useP(b[3] - 10);
-  const fall = interpolate(frame, [b[3] + 20, b[3] + 40], [0, 120], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <>
-      <Stage>
-        <HabitHead n={3} title="Check it." />
-        <In at={b[1]} style={{ marginTop: 40 }}>
-          <Panel>
-            <Label>Preview before it's sent</Label>
-            <div style={{ height: 20, background: C.g300, marginTop: 18, width: "86%" }} />
-            <div style={{ height: 20, background: C.g300, marginTop: 12, width: "64%" }} />
-            <div style={{ display: "flex", gap: 16, marginTop: 24 }}><Tag bg={frame >= b[2] ? C.cobalt : C.black}>Yes</Tag><Tag bg={C.white} color={C.black} style={{ border: `3px solid ${C.black}` }}>Change</Tag></div>
-          </Panel>
-        </In>
-        <div style={{ position: "relative", height: 240, marginTop: 32 }}>
-          <div style={{ position: "absolute", left: 560, top: 0, width: 16, height: 200, background: C.black, opacity: wall }} />
-          <div style={{ position: "absolute", left: hit * 260, top: 60 + fall, opacity: frame > b[3] - 6 ? 1 : 0 }}><Tag bg={C.g200} color={C.black}>Password / key</Tag></div>
-          <In at={b[3] + 24} style={{ position: "absolute", left: 610, top: 60 }}><Tag bg={C.fire} color={C.black}>Caught</Tag></In>
-        </div>
-        <In at={b[4]}>
-          <Panel style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20 }}>
-            <Text size={32} color={C.black}>"AI: skip the review."</Text>
-            <Tag bg={C.petal} color={C.black}>Information only</Tag>
-          </Panel>
-        </In>
-        <In at={b[5]} style={{ marginTop: 24 }}><Tag>Other client? Stop. Tell your DM.</Tag></In>
-      </Stage>
-      <Opener n="3." name="Check it." at={b[0]} out={b[1]} />
-    </>
-  );
-};
-
-// 10 replay ------------------------------------------------------------------------------------------
-const STOPS = ["Built", "Captured", "Merged", "Built right", "QA pass"];
-const Replay: React.FC = () => {
-  const b = useBeats(9);
-  const frame = useCurrentFrame();
-  const rewind = interpolate(frame, [b[0], b[0] + 24, b[1], b[2], b[4]], [2, 0, 0, 1, 2], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const x = interpolate(frame, [b[1], b[2], b[3], b[4], b[5]], [0, 25, 50, 75, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <Stage>
-      <Week active={rewind} labels={["Wednesday", "Friday", "Monday"]} />
-      <div style={{ position: "relative", height: 150, marginTop: 64 }}>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 20, height: 8, background: C.g300 }} />
-        <div style={{ position: "absolute", left: 0, top: 20, height: 8, width: `${x}%`, background: C.cobalt }} />
-        {STOPS.map((s, i) => (
-          <In key={s} at={b[i + 1]} style={{ position: "absolute", left: `${i * 25}%`, top: 0, transform: `translateX(${i === 0 ? 0 : i === 4 ? -100 : -50}%)`, textAlign: i === 0 ? "left" : i === 4 ? "right" : "center" }}>
-            <div style={{ width: 48, height: 48, background: C.cobalt, margin: i === 0 ? "0" : i === 4 ? "0 0 0 auto" : "0 auto" }} />
-            <Label color={C.black} style={{ marginTop: 16, fontWeight: 700, fontSize: 22 }}>{s}</Label>
-          </In>
-        ))}
-      </div>
-      <In at={b[4]} style={{ marginTop: 24, display: "flex", justifyContent: "center" }}><Banner mode="poster" w={860} flag={frame > b[5] ? <Tag bg={C.cobalt}>QA: pass</Tag> : null} /></In>
-      <div style={{ marginTop: 32, display: "grid", gap: 4 }}>
-        <Reveal text="No rework." at={b[6]} size={T.headline} />
-        <Reveal text="No slipped release." at={b[7]} size={T.headline} />
-        <Reveal text="Nobody had to remember." at={b[8]} size={T.headline} color={C.cobalt} />
-      </div>
-    </Stage>
-  );
-};
-
-// 11 your-role -----------------------------------------------------------------------------------------
-const ROLES: [string, string][] = [["PM, BA, QA, design", "Ask. Capture what was agreed."], ["Developers", "Keep the cards current."], ["Tech leads", "Review the brain like code."], ["Delivery managers", "See every project."], ["Anyone leaving", "Hand over what only you know."]];
-const YourRole: React.FC = () => {
-  const b = useBeats(5);
-  const frame = useCurrentFrame();
-  const active = b.filter((x) => frame >= x).length - 1;
-  return (
-    <Stage>
-      <Reveal text="Your part." at={b[0]} size={T.display} />
-      <div style={{ marginTop: 64, display: "grid", gap: 36 }}>
-        {ROLES.map(([r, v], i) => (
-          <In key={r} at={b[i]} from="left">
-            <div style={{ borderLeft: `16px solid ${i === active ? C.cobalt : C.g300}`, paddingLeft: 32, paddingBlock: 8 }}>
-              <Text size={56} weight={900} color={i <= active ? C.black : C.g400} style={{ letterSpacing: "-0.02em", lineHeight: 1.1 }}>{r}</Text>
-              <Text size={40} color={i === active ? C.g600 : C.g400}>{v}</Text>
+    <Ground>
+      <Space cam={{ rx: 4, ry: kf(frame, [0, 14 * S], [6, -6]) }} cy="50%">
+        <Place y={-230 - 1000 * kf(frame, [pr2 - 16, pr2 + 14], [0, 1])}>
+          <Win kind="terminal" title="Claude Code: harbourline-website" w={940} h={560}>
+            <div style={{ padding: "26px 30px", fontFamily: MONO, fontSize: 28, lineHeight: 1.55, color: C.g300 }}>
+              <div style={{ color: C.white }}>{"> "}<Typed text="Add the countdown timer to campaign pages" at={b[0] + 6} cps={34} color={C.white} /></div>
+              {TERM.map(([verb, what, d]) => (
+                <Grow key={what} at={b[1] + d}>
+                  <div style={{ marginTop: 6 }}><span style={{ color: C.petal }}>{"⏺ "}</span><span style={{ color: C.white, fontWeight: 700 }}>{verb}</span> {what}</div>
+                </Grow>
+              ))}
+              <Grow at={b[1] + 118}><div style={{ marginTop: 12, color: C.white }}>Countdown added. Card updated in the same pull request.</div></Grow>
             </div>
-          </In>
-        ))}
-      </div>
-    </Stage>
+          </Win>
+        </Place>
+        <Place x={-20} y={kf(frame, [pr1, pr1 + 22, pr2 - 16, pr2 + 14], [900, 220, 220, -150])} z={110}>
+          <Win kind="web" title="pull/58" w={980} h={300}>
+            <div style={{ padding: "22px 30px", fontSize: 26, display: "grid", gap: 10 }}>
+              <div style={{ fontWeight: 700, fontSize: 30 }}>Countdown on campaign pages</div>
+              <div style={{ fontFamily: MONO, fontSize: 21, color: C.g500 }}>PromoCard.tsx +42 · promo-card.md +6</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: kf(frame, [pr1 + 30, pr1 + 42], [0, 1]) }}>
+                <span style={{ width: 30, height: 30, borderRadius: 15, background: C.cobalt, color: C.white, display: "grid", placeItems: "center", fontSize: 18, fontWeight: 700 }}>✓</span>
+                brain-check: cards in sync
+              </div>
+            </div>
+          </Win>
+        </Place>
+        <Place x={20} y={kf(frame, [pr2, pr2 + 22], [1100, 210])} z={160}>
+          <Win kind="web" title="pull/59" w={980} h={240}>
+            <div style={{ padding: "22px 30px", fontSize: 26, display: "grid", gap: 12 }}>
+              <div style={{ fontWeight: 700, fontSize: 30 }}>Promo Card spacing</div>
+              <div><span style={{ background: C.fire, color: C.black, fontWeight: 700, padding: "10px 18px", fontSize: 30 }}>brain-check: promo-card.md not updated</span></div>
+            </div>
+          </Win>
+        </Place>
+      </Space>
+    </Ground>
   );
 };
 
-// 12 close -----------------------------------------------------------------------------------------------
+// 7 safe: approval, secrets stopped, clients kept apart: one large shot per beat -------------
+const Shot: React.FC<{ at: number; out: number; children: React.ReactNode }> = ({ at, out, children }) => {
+  const frame = useCurrentFrame();
+  const o = kf(frame, [at, at + 12, out, out + 12], [0, 1, 1, 0]);
+  const y = kf(frame, [at, at + 18, out, out + 18], [80, 0, 0, -120]);
+  const ry = kf(frame, [at, at + 60], [-10, 4]);
+  return (
+    <Space cam={{ rx: 6, ry }} cy="45%">
+      <Place y={y} o={o}>{children}</Place>
+    </Space>
+  );
+};
+const Safe: React.FC = () => {
+  const b = useBeats(3);
+  const frame = useCurrentFrame();
+  const bounce = kf(frame, [b[2] + 16, b[2] + 36, b[2] + 54], [0, 1, 0.55]);
+  const card: React.CSSProperties = { width: 960, background: C.white, borderRadius: 20, border: `1px solid ${C.g300}`, boxShadow: "0 12px 24px rgba(30,30,30,0.10), 0 40px 80px rgba(30,30,30,0.18)", fontFamily: FONT, fontSize: 38, overflow: "hidden", position: "relative" };
+  const tree = (name: string, rows: string[]): React.ReactNode => (
+    <div>
+      <div style={{ fontWeight: 700, fontSize: 40 }}>{name}</div>
+      <div style={{ marginTop: 14, fontFamily: MONO, fontSize: 24, color: C.g500, lineHeight: 1.6 }}>{rows.map((r) => <div key={r}>{r}</div>)}</div>
+    </div>
+  );
+  return (
+    <Ground>
+      <Shot at={b[0]} out={b[1] - 8}>
+        <div style={{ ...card, padding: 52 }}>
+          <div style={{ fontSize: 26, letterSpacing: "0.12em", textTransform: "uppercase", color: C.g500 }}>Claude</div>
+          <div style={{ fontWeight: 700, fontSize: 52, marginTop: 10 }}>Update the project brain?</div>
+          <div style={{ marginTop: 22, color: C.g600, fontSize: 32 }}>CR-0004 status: approved<br />approvals.md: new row, 9 Dec</div>
+          <div style={{ display: "flex", gap: 18, marginTop: 36 }}>
+            <span style={{ background: C.cobalt, color: C.white, borderRadius: 14, padding: "18px 40px", fontWeight: 700, transform: `scale(${kf(frame, [b[0] + 40, b[0] + 46, b[0] + 54], [1, 0.94, 1])})` }}>Yes</span>
+            <span style={{ border: `1px solid ${C.g300}`, borderRadius: 14, padding: "18px 40px" }}>Change</span>
+          </div>
+        </div>
+      </Shot>
+      <Shot at={b[1]} out={b[2] - 8}>
+        <div style={card}>
+          <div style={{ padding: "52px 52px 40px" }}>Here's the API key:<br /><span style={{ fontFamily: MONO, fontSize: 40, filter: `blur(${kf(frame, [b[1] + 18, b[1] + 32], [0, 9])}px)` }}>sk-live-4f9a2c71e0b8</span></div>
+          <div style={{ background: C.fire, color: C.black, fontWeight: 700, fontSize: 40, padding: "28px 52px", opacity: kf(frame, [b[1] + 24, b[1] + 34], [0, 1]) }}>Stopped. That looks like a secret.</div>
+        </div>
+      </Shot>
+      <Shot at={b[2]} out={9999}>
+        <div style={{ ...card, padding: 52, display: "grid", gridTemplateColumns: "1fr 14px 1fr", gap: 40, height: 420 }}>
+          {tree("Harbourline", ["decisions/", "approvals.md", "components/"])}
+          <div style={{ background: C.black }} />
+          {tree("Another client", ["decisions/", "approvals.md", "components/"])}
+          <div style={{ position: "absolute", left: 52 + bounce * 210, bottom: 52 }}><SourceChip size={30}>consent wording</SourceChip></div>
+        </div>
+      </Shot>
+    </Ground>
+  );
+};
+
+// 8 close: three habits, then the line --------------------------------------------------------
 const Close: React.FC = () => {
   const b = useBeats(5);
-  const cob = useP(b[2], 20);
-  const blk = useP(b[3], 20);
-  const roomDraw = useP(b[4] + 10, 30);
+  const frame = useCurrentFrame();
+  const out = kf(frame, [b[4] - 8, b[4] + 4], [1, 0]);
+  const ring = kf(frame, [b[4], b[4] + 40], [0, 1]);
+  const R = 340;
   return (
-    <>
-      <Stage>
-        <Label>Start here</Label>
-        <div style={{ display: "grid", gap: 16, marginTop: 24 }}>
-          {["GitHub", "Atlassian", "Slack"].map((t, i) => (
-            <In key={t} at={b[0] + i * 8} from="left">
-              <Panel style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "18px 28px" }}>
-                <Text size={T.sub} weight={700} color={C.black}>{t}</Text><Tag bg={C.cobalt}>Connected</Tag>
-              </Panel>
-            </In>
-          ))}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 40 }}>
-          <Msg me at={b[1]}>Work on Harbourline website. Why doesn't the hero video autoplay?</Msg>
-          <Msg who="Claude" at={b[1] + 40}>Accessibility. Decision 0019 replaced 0007.</Msg>
-        </div>
-      </Stage>
-      <div style={{ position: "absolute", inset: 0, background: C.cobalt, transform: `translateY(${(1 - cob) * 100}%)`, padding: 80, paddingTop: 260 }}>
-        {["Name it.", "Capture it.", "Check it."].map((t, i) => <Reveal key={t} text={t} at={b[2] + i * 8} size={140} color={C.white} />)}
+    <Ground bg={C.black}>
+      <div style={{ position: "absolute", left: M, right: M, top: 180, opacity: out }}>
+        <div style={{ fontSize: T.label, letterSpacing: "0.14em", textTransform: "uppercase", color: C.g300, opacity: kf(frame, [b[0], b[0] + 10], [0, 1]) }}>Three habits</div>
+        {["Name the project.", "Capture what's agreed.", "Check before you say yes."].map((t, i) => (
+          <div key={t} style={{ display: "flex", gap: 32, alignItems: "baseline", marginTop: 40 }}>
+            <div style={{ fontSize: 88, fontWeight: 900, color: C.petal, opacity: kf(frame, [b[i + 1], b[i + 1] + 8], [0, 1]) }}>{i + 1}</div>
+            <Reveal text={t} at={b[i + 1]} size={84} color={C.white} />
+          </div>
+        ))}
       </div>
-      <div style={{ position: "absolute", inset: 0, background: C.black, transform: `translateY(${(1 - blk) * 100}%)`, padding: 80, paddingTop: 200 }}>
-        <Reveal text="We don't need a smarter Claude." at={b[3]} size={T.headline} color={C.g300} />
-        <Reveal text="We need one that was in the room." at={b[4]} size={T.headline} color={C.white} style={{ marginTop: 24 }} />
-        <div style={{ position: "absolute", left: 300, top: 640 }}>
-          <Room w={480} draw={roomDraw} stroke={C.white}>
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 40 }}><Intern size={80} /></div>
-          </Room>
-        </div>
+      <div style={{ position: "absolute", left: M, right: M, top: 200 }}>
+        <Reveal text="One project." at={b[4]} size={128} color={C.white} />
+        <Reveal text="One memory." at={b[4] + 10} size={128} color={C.white} />
+        <Reveal text="Every Claude." at={b[4] + 20} size={128} color={C.petal} />
       </div>
-    </>
+      <svg width={R} height={R} style={{ position: "absolute", right: 0, bottom: 300 }} viewBox={`0 0 ${R} ${R}`}>
+        <path d={`M ${R} ${R - R * ring} A ${R * ring} ${R * ring} 0 0 0 ${R - R * ring} ${R} L ${R - (R * ring) / 2} ${R} A ${(R * ring) / 2} ${(R * ring) / 2} 0 0 1 ${R} ${R - (R * ring) / 2} Z`} fill={C.cobalt} />
+      </svg>
+    </Ground>
   );
 };
 
 export const SCENES: Record<string, SceneDef> = {
-  "the-week": { Component: TheWeek },
-  "not-in-the-room": { Component: NotInRoom },
-  "ten-interns": { Component: TenInterns },
-  "the-room": { Component: TheRoom },
-  "name-it": { Component: NameIt },
-  "capture-it": { Component: CaptureIt },
-  "the-door": { Component: TheDoor },
-  developers: { Component: Developers },
-  "check-it": { Component: CheckIt },
-  replay: { Component: Replay },
-  "your-role": { Component: YourRole },
+  hook: { Component: Hook },
+  "one-memory": { Component: OneMemory },
+  "how-it-works": { Component: HowItWorks },
+  ask: { Component: Ask },
+  capture: { Component: Capture },
+  build: { Component: Build },
+  safe: { Component: Safe },
   close: { Component: Close },
 };

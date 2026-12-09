@@ -1,4 +1,4 @@
-// Verify loop: render one still per narration beat (1.4s after each sentence starts), then tile
+// Verify loop: render one still every STILL_STEP seconds (default 1.5) of each scene, then tile
 // them into one contact sheet per scene in out/stills/. Review these before a full render.
 // Usage: npm run stills [-- scene-id ...]
 import { bundle } from "@remotion/bundler";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const timing = JSON.parse(readFileSync(path.join(root, "src/timing.json"), "utf8"));
-const FPS = 30, COVER = 4, XFADE = 10, LEAD = 0.6, TAIL = 1.2;
+const FPS = 30, COVER = 0, XFADE = 10, LEAD = 0.6, TAIL = 1.2;
 const only = process.argv.slice(2);
 const out = path.join(root, "out/stills");
 mkdirSync(out, { recursive: true });
@@ -23,8 +23,9 @@ for (const s of timing.scenes) {
   const len = Math.ceil((LEAD + s.seconds + TAIL) * FPS);
   if (!only.length || only.includes(s.id)) {
     const files = [];
-    for (const [i, c] of s.captions.entries()) {
-      const f = start + Math.min(Math.round((LEAD + c.start + 1.4) * FPS), len - 1);
+    const step = Number(process.env.STILL_STEP || 1.5);
+    for (let i = 0; (i * step + 0.8) * FPS < len; i++) {
+      const f = start + Math.round((i * step + 0.8) * FPS);
       const file = path.join(out, `${s.id}-${String(i).padStart(2, "0")}.png`);
       await renderStill({ composition, serveUrl, frame: f, output: file, scale: 0.4 });
       files.push(file);
