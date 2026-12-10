@@ -6,19 +6,19 @@
 <title>Set up Project Brain</title>
 <meta name="claude:search" content="A setup guide for adding Project Brain to the Claude desktop app on a Mac or Windows laptop, made for people who are not technical. Choose your computer, check whether your company already installed it for a three-step quick setup, or do the full setup by pasting one line into Claude's Code tab or by following five click-only steps. Looks like a quick-start card from a new device box, with a sticky computer switch, troubleshooting, optional developer tools and an admin section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: calm, friendly, every instruction exact, nothing assumed
    IDEA the quick-start card folded inside a new laptop box: choose your model, numbered panels, tick boxes, an "if this fails" flap
    PICTURE two large laptop cards to choose from, then the six-station route filling as steps are ticked
-   COLOUR white, emerald field, pale pink fallback flaps, black ink; night #04140d
-   TYPE Schibsted Grotesk 800 for titles and numerals, Schibsted Grotesk for text
-   LAYOUT sticky bar (computer + progress) on every screen; emerald band: title, computer cards, two ways; steps in one column with a help card; phone: stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e8f3ee);--soft:light-dark(#4a5550,#a9bdb4);--em:light-dark(#00a86b,#0c5a3c);--em-ink:light-dark(#0b0f0d,#eafff5);--em-deep:light-dark(#00764b,#4fe0a6);--pink:light-dark(#ffd6e0,#3a1f29);--pink-ink:light-dark(#3d0f1c,#ffd6e0);--panel:light-dark(#f3f7f5,#0b2219);--line:light-dark(#d5ded9,#1f3a2e);--code:light-dark(#0b0f0d,#020a06);--code-ink:#d9fbe9}
+   COLOUR Horizontal, as in the README diagrams: white, cobalt #182fff field, petal-tint fallback flaps, ink #1e1e1e; night #0b0d24
+   TYPE Inter 800 for titles and numerals, Inter for text
+   LAYOUT sticky bar (computer + progress) on every screen; cobalt band: title, computer cards, two ways; steps in one column with a help card; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d24);--ink:light-dark(#1e1e1e,#eef0ff);--soft:light-dark(#515152,#a9aec8);--em:light-dark(#182fff,#2233e0);--em-ink:#ffffff;--em-deep:light-dark(#182fff,#8f9bff);--pink:light-dark(#ffe6f8,#3a1f35);--pink-ink:light-dark(#1e1e1e,#ffd6f5);--petal:#ff9ae9;--panel:light-dark(#f5f5f5,#15183a);--line:light-dark(#cfcdc8,#2a2f5c);--code:light-dark(#1e1e1e,#05061a);--code-ink:#e6e9ff;--barbg:light-dark(#1e1e1e,#05061a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px)}
 h2{font-size:clamp(26px,3.2vw,34px)}
@@ -32,15 +32,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{o
 .narrow{max-width:900px}
 .meta{color:var(--soft);font-size:15px;margin-top:4px}
 
-.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--bg);padding:10px max(5vw,16px)}
+.bar{position:sticky;top:0;z-index:20;background:var(--barbg);color:#fff;padding:10px max(5vw,16px)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
 .bar-os{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
-.bar-os button{border:2px solid color-mix(in srgb,var(--bg) 45%,transparent);background:none;color:var(--bg);border-radius:9px;padding:6px 14px;min-height:40px;font-weight:600}
+.bar-os button{border:2px solid color-mix(in srgb,#fff 45%,transparent);background:none;color:#fff;border-radius:9px;padding:6px 14px;min-height:40px;font-weight:600}
 .bar-os button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:var(--em-ink)}
 .bar-prog{display:flex;gap:10px;align-items:center;font-weight:600;white-space:nowrap}
-.bar-prog .meter{width:120px;height:8px;border-radius:5px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.bar-prog .meter{width:120px;height:8px;border-radius:5px;background:color-mix(in srgb,#fff 25%,transparent);overflow:hidden}
 .bar-prog .meter i{display:block;height:100%;width:0;background:var(--em);transition:width .4s ease}
-.unsure{color:#ffd6e0}
+.unsure{color:var(--petal)}
 
 .top{background:var(--em);color:var(--em-ink)}
 .top a{color:inherit}

@@ -175,3 +175,7 @@
 
 ## 2026-12-10 (local) - demo repo deletion pending
 - Summary: deleting mikulgohil/project-brain-demo from the CLI failed (token lacks the delete_repo scope; the browser refresh was abandoned). Listed as A0 in STATUS for Mikul to delete in GitHub settings. Videos keep the demo for now: not in use.
+
+## 2026-12-10 (local) - setup page in the Horizontal theme
+- Summary: the setup page now uses the README diagram theme: cobalt #182fff field, ink #1e1e1e, petal accents, #cfcdc8 lines, Inter; the sticky bar keeps its own dark colours so it reads in dark mode. Layout and behaviour unchanged. Republished.
+- Files touched: docs/setup-guide/index.html, docs/log.md.
