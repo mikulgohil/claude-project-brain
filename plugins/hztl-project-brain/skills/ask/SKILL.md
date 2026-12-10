@@ -2,7 +2,7 @@
 name: ask
 description: >
   This skill should be used when anyone asks a question about a client project that has a
-  project brain: "work on <project>", "what does the Hero component do", "why did we decide
+  project brain: "work on (project)", "what does the Hero component do", "why did we decide
   X", "what is blocking the release", "who approves content changes", "what is the status",
   "what did the client approve", "what are the open risks", or any question about a
   project's scope, rules, components, decisions, environments, risks or progress. It answers

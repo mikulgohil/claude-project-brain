@@ -2,8 +2,8 @@
 name: onboard
 description: >
   This skill should be used when someone is new to a project or returning after time away:
-  "onboard me to <project>", "I'm new on this project", "give me the project tour", "catch
-  me up", "what changed while I was away", "what do I need to know about <project>". It
+  "onboard me to (project)", "I'm new on this project", "give me the project tour", "catch
+  me up", "what changed while I was away", "what do I need to know about (project)". It
   gives a guided, role-aware tour built from the project brain.
 metadata:
   version: "0.3.0"

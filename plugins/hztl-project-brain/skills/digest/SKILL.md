@@ -3,7 +3,7 @@ name: digest
 description: >
   This skill should be used to post or preview a project's weekly brain digest: "weekly
   digest", "post the brain digest", "send the project health summary to Slack", "what changed
-  in the brain this week", or when a scheduled task runs "/hztl-project-brain:digest <project>".
+  in the brain this week", or when a scheduled task runs "/hztl-project-brain:digest (project)".
   It summarises the week's knowledge changes and health in a few lines and posts them to the
   project's internal digest channel.
 metadata:

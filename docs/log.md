@@ -138,3 +138,9 @@
 - Files touched: 106 files by a pattern replace that skipped longer names, plus plugins/ moved with git mv; generated copies re-synced (45, none out of date); setup page, both Claude instruction files, installers, build script and workflow, README, QUICKSTART, guides, runbook, explainer page, setup-video (narration says "the Project Brain plugin", screens show hztl-project-brain).
 - Decisions: history entries in this log are not rewritten. Anyone who uploaded the old project-brain plugin must remove it and upload the new zip (or receive it from the admin). The old project-brain-plugin.zip release asset is removed once the new one is built.
 - Verified: 32 tests pass; sync --check clean; claude plugin validate passes for the plugin and the marketplace.
+
+## 2026-12-10 (local) - plugin 0.3.2: upload accepted by the Claude app
+- Summary: Uploading the plugin in the Claude app failed: "SKILL.md description cannot contain XML tags" for ask, digest and onboard (the placeholder <project> in their descriptions), although claude plugin validate passed. Descriptions now say (project); version 0.3.2.
+- Files touched: plugins/hztl-project-brain/skills/{ask,digest,onboard}/SKILL.md, plugins/hztl-project-brain/.claude-plugin/plugin.json, tests/skill-frontmatter.test.mjs, docs/log.md.
+- Decisions: new test fails on any tag-like text in a skill description (proved by reintroducing <project>: it failed, then passed after the revert). Agent descriptions keep their <example> blocks, the documented agent format, which the app did not flag.
+- Follow-ups: confirm the 0.3.2 upload in the Claude app.
