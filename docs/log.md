@@ -158,3 +158,8 @@
 - Summary: replaced the ASCII "How it works" block with a drawn SVG (docs/images/how-it-works.svg) in Horizontal colours; idea 2 now says the plugin is published to the whole organisation; removed a duplicate scripts/sync.mjs line from the file tree and put evals/ under the plugin.
 - Files touched: README.md, docs/images/how-it-works.svg, docs/log.md.
 - Decisions: hand-drawn SVG rather than an AI image, because generated images garble text; system fonts, because GitHub does not load web fonts inside SVG images.
+
+## 2026-12-10 (local) - README why and in/out diagrams
+- Summary: added two diagrams in the style of the earlier explainer art (no recording feature): section 1 "Everyone, every session, the same knowledge" with a Without it card, and section 2 "Everything in. Everything out." above the who-does-what flow.
+- Files touched: README.md, docs/images/why-project-brain.svg, docs/images/everything-in-out.svg, scripts/build-readme-diagrams.py, docs/log.md.
+- Decisions: only claims the plugin supports (nightly ingest, decisions/changes/approvals, sourced answers, status reports, onboarding packs, reviewed changes); edit the script and rerun it instead of hand-editing the SVGs.

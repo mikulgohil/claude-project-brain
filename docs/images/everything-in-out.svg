@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 872" width="960" height="872" role="img" aria-labelledby="brain-inout-title brain-inout-desc">
+<title id="brain-inout-title">Everything in. Everything out.</title>
+<desc id="brain-inout-desc">Meeting notes, decisions, Jira, Slack and Teams, and changes go into Claude, which keeps them in the Project Brain and gives back answers with sources, status reports, onboarding packs and code with context; every session starts knowing what was agreed, by whom and what changed, and people review and approve every change.</desc>
+<style>text{font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Inter, Helvetica, Arial, sans-serif;}</style>
+<rect width="960" height="872" rx="16" fill="#ffffff"/>
+<text x="40" y="52" font-size="14" font-weight="700" fill="#182fff" text-anchor="start" letter-spacing="2">HOW IT WORKS</text>
+<text x="40" y="108" font-size="52" font-weight="800" fill="#1e1e1e" text-anchor="start" letter-spacing="-1">Everything in. Everything out.</text>
+<path d="M280,190 C328.0,190 328.0,292 376,292" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M280,258 C328.0,258 328.0,292 376,292" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M280,326 C328.0,326 328.0,292 376,292" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M280,394 C328.0,394 328.0,292 376,292" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M584,292 C632.0,292 632.0,190 680,190" fill="none" stroke="#182fff" stroke-width="2.4"/>
+<path d="M584,292 C632.0,292 632.0,258 680,258" fill="none" stroke="#182fff" stroke-width="2.4"/>
+<path d="M584,292 C632.0,292 632.0,326 680,326" fill="none" stroke="#182fff" stroke-width="2.4"/>
+<path d="M584,292 C632.0,292 632.0,394 680,394" fill="none" stroke="#182fff" stroke-width="2.4"/>
+<line x1="480" y1="392" x2="480" y2="424" stroke="#182fff" stroke-width="2.4"/>
+<path d="M480,552 C480,584.0 120,584.0 120,616" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M480,552 C480,584.0 300,584.0 300,616" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M480,552 C480,584.0 480,584.0 480,616" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M480,552 C480,584.0 660,584.0 660,616" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<path d="M480,552 C480,584.0 840,584.0 840,616" fill="none" stroke="#cfcdc8" stroke-width="2.4"/>
+<rect x="40" y="164" width="240" height="52" rx="12" fill="#f5f5f5"/>
+<text x="60" y="196.0" font-size="18" font-weight="700" fill="#1e1e1e" text-anchor="start" >Meeting notes</text>
+<rect x="40" y="232" width="240" height="52" rx="12" fill="#f5f5f5"/>
+<text x="60" y="264.0" font-size="18" font-weight="700" fill="#1e1e1e" text-anchor="start" >Decisions</text>
+<rect x="40" y="300" width="240" height="52" rx="12" fill="#f5f5f5"/>
+<text x="60" y="332.0" font-size="18" font-weight="700" fill="#1e1e1e" text-anchor="start" >Jira · Slack · Teams</text>
+<rect x="40" y="368" width="240" height="52" rx="12" fill="#f5f5f5"/>
+<text x="60" y="400.0" font-size="18" font-weight="700" fill="#1e1e1e" text-anchor="start" >Changes</text>
+<rect x="680" y="164" width="240" height="52" rx="12" fill="#fff" stroke="#182fff" stroke-width="2"/>
+<text x="732" y="196.0" font-size="18" font-weight="700" fill="#182fff" text-anchor="start" >Sourced answers</text>
+<path d="M700,189.0 l5,5 l10,-11" fill="none" stroke="#182fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="232" width="240" height="52" rx="12" fill="#fff" stroke="#182fff" stroke-width="2"/>
+<text x="732" y="264.0" font-size="18" font-weight="700" fill="#182fff" text-anchor="start" >Status reports</text>
+<path d="M700,257.0 l5,5 l10,-11" fill="none" stroke="#182fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="300" width="240" height="52" rx="12" fill="#fff" stroke="#182fff" stroke-width="2"/>
+<text x="732" y="332.0" font-size="18" font-weight="700" fill="#182fff" text-anchor="start" >Onboarding packs</text>
+<path d="M700,325.0 l5,5 l10,-11" fill="none" stroke="#182fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="368" width="240" height="52" rx="12" fill="#fff" stroke="#182fff" stroke-width="2"/>
+<text x="732" y="400.0" font-size="18" font-weight="700" fill="#182fff" text-anchor="start" >Code with context</text>
+<path d="M700,393.0 l5,5 l10,-11" fill="none" stroke="#182fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="192" width="200" height="200" rx="32" fill="#182fff"/>
+<text x="480" y="308" font-size="44" font-weight="800" fill="#fff" text-anchor="middle" >Claude</text>
+<circle cx="480" cy="488" r="64" fill="#eef0ff" stroke="#182fff" stroke-width="2.4"/>
+<text x="480" y="484" font-size="20" font-weight="800" fill="#182fff" text-anchor="middle" >Project</text>
+<text x="480" y="508" font-size="20" font-weight="800" fill="#182fff" text-anchor="middle" >Brain</text>
+<rect x="40" y="616" width="160" height="112" rx="14" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
+<circle cx="100" cy="646" r="9.9" fill="#182fff"/>
+<path d="M84.7,680.2 v-5.4 a15.3,14.4 0 0 1 30.6,0 v5.4 z" fill="#182fff"/>
+<circle cx="142" cy="664" r="18" fill="#182fff"/>
+<path d="M134.8,664 l5.3999999999999995,5.3999999999999995 l9.9,-10.799999999999999" fill="none" stroke="#fff" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="712" font-size="17" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Session 1</text>
+<rect x="220" y="616" width="160" height="112" rx="14" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
+<circle cx="280" cy="646" r="9.9" fill="#182fff"/>
+<path d="M264.7,680.2 v-5.4 a15.3,14.4 0 0 1 30.6,0 v5.4 z" fill="#182fff"/>
+<circle cx="322" cy="664" r="18" fill="#182fff"/>
+<path d="M314.8,664 l5.3999999999999995,5.3999999999999995 l9.9,-10.799999999999999" fill="none" stroke="#fff" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="712" font-size="17" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Session 2</text>
+<rect x="400" y="616" width="160" height="112" rx="14" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
+<circle cx="460" cy="646" r="9.9" fill="#182fff"/>
+<path d="M444.7,680.2 v-5.4 a15.3,14.4 0 0 1 30.6,0 v5.4 z" fill="#182fff"/>
+<circle cx="502" cy="664" r="18" fill="#182fff"/>
+<path d="M494.8,664 l5.3999999999999995,5.3999999999999995 l9.9,-10.799999999999999" fill="none" stroke="#fff" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="712" font-size="17" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Session 3</text>
+<rect x="580" y="616" width="160" height="112" rx="14" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
+<circle cx="640" cy="646" r="9.9" fill="#182fff"/>
+<path d="M624.7,680.2 v-5.4 a15.3,14.4 0 0 1 30.6,0 v5.4 z" fill="#182fff"/>
+<circle cx="682" cy="664" r="18" fill="#182fff"/>
+<path d="M674.8,664 l5.3999999999999995,5.3999999999999995 l9.9,-10.799999999999999" fill="none" stroke="#fff" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="660" y="712" font-size="17" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Session 4</text>
+<rect x="760" y="616" width="160" height="112" rx="14" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
+<circle cx="820" cy="646" r="9.9" fill="#182fff"/>
+<path d="M804.7,680.2 v-5.4 a15.3,14.4 0 0 1 30.6,0 v5.4 z" fill="#182fff"/>
+<circle cx="862" cy="664" r="18" fill="#182fff"/>
+<path d="M854.8,664 l5.3999999999999995,5.3999999999999995 l9.9,-10.799999999999999" fill="none" stroke="#fff" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="840" y="712" font-size="17" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Session 5</text>
+<text x="480" y="768" font-size="20" font-weight="700" fill="#1e1e1e" text-anchor="middle" >Every session knows what was agreed, by whom, and what changed.</text>
+<rect x="40" y="796" width="430" height="56" rx="12" fill="#182fff"/>
+<text x="255.0" y="830.0" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" >Reads only what the question needs</text>
+<rect x="490" y="796" width="430" height="56" rx="12" fill="#1e1e1e"/>
+<text x="705" y="830" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" >People review and approve every change</text>
+</svg>

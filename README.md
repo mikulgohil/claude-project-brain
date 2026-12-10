@@ -47,7 +47,13 @@ Developers keep knowledge in GitHub; non-technical people cannot set up or navig
 Claude's memory is per person; there is no shared organisation memory.
 So knowledge about one project is scattered across people and tools.
 
+![Why Project Brain: project managers, BAs and QA, developers and designers all use one Project Brain, updated every night, holding decisions, changes and approvals. Without it, knowledge sits in people's heads and chats and every Claude session starts from zero](docs/images/why-project-brain.svg)
+
 ## 2. How it works
+
+![Everything in, everything out: meeting notes, decisions, Jira, Slack, Teams and changes go into Claude and the Project Brain; out come sourced answers, status reports, onboarding packs and code with context; every session knows what was agreed, by whom and what changed](docs/images/everything-in-out.svg)
+
+Who does what, day to day:
 
 ![How Project Brain works: the project GitHub repo is the brain; PMs read it from Chat or Cowork and suggest changes through a Jira brain inbox; developers read it in Claude Code and turn the inbox into one reviewed pull request; everyone has the same org plugin and their own connector logins](docs/images/how-it-works.svg)
 
