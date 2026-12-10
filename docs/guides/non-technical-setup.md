@@ -6,7 +6,7 @@ Follow the parts in order; each part has a plan B and a plan C if plan A does no
 
 ## The quickest way (start here)
 
-**If your company already installed Project Brain** (you see **project-brain** on the **Plugins** page, in the left sidebar), there is nothing to download.
+**If your company already installed Project Brain** (you see **hztl-project-brain** on the **Plugins** page, in the left sidebar), there is nothing to download.
 Connect GitHub (plus Atlassian and Slack if used) under Plugins, Connectors tab; get read access to the project from your tech lead; then say "Work on <project name>".
 The setup page shows this as the 3-step quick setup.
 Everything below is for when it is not installed yet.
@@ -24,7 +24,7 @@ Set up Project Brain on this computer. Read and follow the instructions at https
 
   Claude Code follows [setup/CLAUDE-CODE-SETUP.md](../../setup/CLAUDE-CODE-SETUP.md): it explains its plan, asks before each action, downloads and checks the files, fixes errors itself, installs developer tools only if asked (per user, never with a password), keeps the `What was installed.txt` record, and then guides the three clicks it cannot do (Upload plugin, Project or folder, connectors).
   Claude Code is included in Pro, Max, Team (Standard and Premium seats) and Enterprise per Anthropic's help centre; without a Code tab use one of the two ways below.
-- **Follow five click-only steps.** Step 2 has one download button, the plugin (`project-brain-plugin.zip`). No Terminal, no scripts.
+- **Follow five click-only steps.** Step 2 has one download button, the plugin (`hztl-project-brain-plugin.zip`). No Terminal, no scripts.
 - **Let Claude guide you.** Paste this one line into a new Claude conversation:
 
 ```text
@@ -123,7 +123,7 @@ Local folders (part 3, options 2 and 3) need the desktop app; the GitHub connect
 
 **Plan A: your admin installed it for everyone.**
 If your admin set Project Brain to **Required**, there is nothing to do.
-Check: click **Plugins** in the left sidebar and look for **project-brain**, usually under **From your organization**.
+Check: click **Plugins** in the left sidebar and look for **hztl-project-brain**, usually under **From your organization**.
 
 **Plan B0: let Claude do it (no Terminal).**
 In the Claude app's **Code** tab, choose the **Documents** folder and paste the one line from "The quickest way" above; Claude Code downloads the plugin, sets up the project folder from a zip if there is one, and guides the remaining clicks.
@@ -163,7 +163,7 @@ Then upload the plugin:
 4. Choose `Documents/Project Brain/project-brain-plugin.zip`.
 
 **Plan C: the tech lead sends you the plugin zip.**
-The tech lead runs the script once and sends `project-brain-plugin.zip` by Teams, Slack or email.
+The tech lead runs the script once and sends `hztl-project-brain-plugin.zip` by Teams, Slack or email.
 You upload it as in plan B.
 
 To update the plugin later, run the script again and upload the new zip.
@@ -285,7 +285,7 @@ On Windows a declined or failed admin prompt falls back to the per-user install,
 Tools only:
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" project-brain --tools
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" hztl-project-brain --tools
 ```
 
 ```powershell
@@ -318,7 +318,7 @@ For anyone who wants to check before running them: [`setup/mac/install-project-b
 
 1. Check the Claude app is installed; if not, open the download page and wait.
 2. Download this repo as a zip from GitHub (no git needed).
-3. Package `plugins/project-brain` (without its test suite) as `Documents/Project Brain/project-brain-plugin.zip`.
+3. Package `plugins/hztl-project-brain` (without its test suite) as `Documents/Project Brain/project-brain-plugin.zip`.
 4. Optionally unpack a project zip from your tech lead into `Documents/Project Brain/<name>`.
    A folder that already exists is renamed with the date, never deleted.
 5. Write `START HERE.txt` with the next steps, open the folder, and open Claude.

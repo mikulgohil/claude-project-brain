@@ -58,14 +58,14 @@ So knowledge about one project is scattered across people and tools.
              |                                             |
              |  capture -> Jira "brain inbox" item  ---->  ingest -> one pull request
              |                                             |       (brain owner reviews)
-             +-------- same org plugin: project-brain (skills, agents, hooks) --------+
+             +-------- same org plugin: hztl-project-brain (skills, agents, hooks) --------+
              |
    Jira . Confluence . Slack . Microsoft 365 connectors (each person's own login)
 ```
 
 Four ideas:
 1. **Knowledge lives in the project repo** under one standard layout, plus a card next to each component's code.
-2. **Behaviour lives in one org plugin** (`project-brain`), set to Required by the admin, so it appears in Chat, Cowork and Claude Code for everyone with no setup.
+2. **Behaviour lives in one org plugin** (`hztl-project-brain`), set to Required by the admin, so it appears in Chat, Cowork and Claude Code for everyone with no setup.
 3. **Every change is reviewed.** Developers propose changes as pull requests. PMs propose them through a Jira **brain inbox** (the GitHub connector is read-only), and the brain owner turns the inbox into a pull request.
 4. **Claude never loads the whole brain.** It reads a small map, the current state, then only the files the question needs, so it works the same for 10 or 500 components.
 
@@ -88,7 +88,7 @@ Design rule: everything essential works with skills alone, so Chat users are saf
 ```
 QUICKSTART.md                          one page for non-technical users
 .claude-plugin/marketplace.json        org marketplace definition
-plugins/project-brain/
+plugins/hztl-project-brain/
   .claude-plugin/plugin.json
   standard/STANDARD.md                 THE rulebook (single source)
   standard/registry.yaml               project registry: names and aliases -> repo (single source)
@@ -132,17 +132,17 @@ Requires a Claude Team or Enterprise plan and the Owner or Primary Owner role.
 1. **Enable Cowork and Skills** (both are required for plugin marketplaces).
 2. **Move this repo to the company GitHub organisation** as private or internal (organisation marketplaces refuse public repos).
 3. **Add the marketplace:** Organization settings > Plugins & skills > Sync from GitHub > `owner/claude-project-brain`; install the Claude GitHub App when asked. It re-syncs when a version bump merges.
-4. **Distribution:** set `project-brain` to **Required**. Per the docs this also installs it in Claude Code for users signed in with their Claude account. On Enterprise, roll out to a pilot group first.
+4. **Distribution:** set `hztl-project-brain` to **Required**. Per the docs this also installs it in Claude Code for users signed in with their Claude account. On Enterprise, roll out to a pilot group first.
 5. **Connectors:** enable GitHub (read), Atlassian (Jira and Confluence, read and write), Slack, and Microsoft 365 if used (needs Global Admin consent; read-only unless write tools are enabled). Members connect once with their own accounts.
 6. **GitHub organisation:** approve the Claude and connector OAuth apps if third-party access is restricted, otherwise private repos return nothing.
-7. **Registry:** add each project to `plugins/project-brain/standard/registry.yaml` (setup prints the entry), run `node scripts/sync.mjs`, bump the version, merge.
+7. **Registry:** add each project to `plugins/hztl-project-brain/standard/registry.yaml` (setup prints the entry), run `node scripts/sync.mjs`, bump the version, merge.
 8. **Developers' machines (optional, recommended):** a managed-policy `CLAUDE.md` deployed by MDM can carry "never write secrets or client personal data"; managed settings can restrict marketplaces (`strictKnownMarketplaces`).
 9. **Optional:** Claude in Slack (generally available on Team and Enterprise since 2026-12-08) can be a front door for questions; evaluate it in the pilot.
 
 Testing before the admin step, in Claude Code:
 
 ```
-/plugin install project-brain --marketplace mikulgohil/claude-project-brain
+/plugin install hztl-project-brain --marketplace mikulgohil/claude-project-brain
 ```
 
 ## 7. Setup: brain owner (once per project)
@@ -150,7 +150,7 @@ Testing before the admin step, in Claude Code:
 In Claude Code, inside a local clone of the project repo:
 
 ```
-/project-brain:setup
+/hztl-project-brain:setup
 ```
 
 Answer one interview message (project, client, Jira, Confluence, Slack, Microsoft 365, owners, component globs, CMS, monorepo).
@@ -178,7 +178,7 @@ Captures show you the full proposed text first, then become a Jira brain inbox i
 Nothing changes in your workflow.
 `CLAUDE.md` and `.claude/rules/brain.md` point Claude Code at the brain and remind it to update component cards with component changes.
 Hooks block secrets or personal data in brain files and report broken brain structure immediately.
-`/project-brain:capture` in Claude Code opens a pull request directly.
+`/hztl-project-brain:capture` in Claude Code opens a pull request directly.
 Run `node scripts/brain-check.mjs --write` before committing brain changes (Claude Code does this itself).
 
 ## 10. Skills reference
@@ -203,7 +203,7 @@ Run `node scripts/brain-check.mjs --write` before committing brain changes (Clau
 
 ## 11. Where knowledge goes
 
-One fact, one file. Full table in [the standard](plugins/project-brain/standard/STANDARD.md), section 3.
+One fact, one file. Full table in [the standard](plugins/hztl-project-brain/standard/STANDARD.md), section 3.
 
 | Information | Goes to |
 |---|---|
@@ -223,7 +223,7 @@ One fact, one file. Full table in [the standard](plugins/project-brain/standard/
 
 ## 12. How a project brain is organised
 
-See [the standard](plugins/project-brain/standard/STANDARD.md), section 2.
+See [the standard](plugins/hztl-project-brain/standard/STANDARD.md), section 2.
 In short: `docs/INDEX.md` (the map), `docs/brain.yaml` (connections and owners), `docs/project/state.md` (current truth), then `decisions/`, `business-rules/`, `delivery/`, `cms/`, `integrations/`, `qa/`, `design/`, `content/`, `meetings/`, `how-to/`, a generated component catalogue, and a card next to each component.
 Every doc has YAML frontmatter (`title`, `type`, `status`, `owner`, `last_reviewed`, optional `internal`).
 
@@ -274,15 +274,15 @@ Meeting transcripts come in through the Microsoft 365 connector by link, or past
 
 | When | Who | Run |
 |---|---|---|
-| Project start | Brain owner | `/project-brain:setup` |
+| Project start | Brain owner | `/hztl-project-brain:setup` |
 | After meetings | PM | "Capture these meeting notes" |
-| Nightly (scheduled) | Brain owner's account | `/project-brain:ingest` |
-| Weekly (scheduled or manual) | Brain owner | `/project-brain:harvest` |
-| Sprint end | Brain owner | `/project-brain:consolidate` |
-| Weekly | Delivery manager | `/project-brain:portfolio` |
-| Weekly (scheduled) | Brain owner's account | `/project-brain:digest` to the internal digest channel |
-| Monthly, before handover | Brain owner | `/project-brain:health` |
-| Someone leaves, project ends | Anyone, delivery manager | `/project-brain:handover` |
+| Nightly (scheduled) | Brain owner's account | `/hztl-project-brain:ingest` |
+| Weekly (scheduled or manual) | Brain owner | `/hztl-project-brain:harvest` |
+| Sprint end | Brain owner | `/hztl-project-brain:consolidate` |
+| Weekly | Delivery manager | `/hztl-project-brain:portfolio` |
+| Weekly (scheduled) | Brain owner's account | `/hztl-project-brain:digest` to the internal digest channel |
+| Monthly, before handover | Brain owner | `/hztl-project-brain:health` |
+| Someone leaves, project ends | Anyone, delivery manager | `/hztl-project-brain:handover` |
 
 Scheduling uses Claude Code cloud scheduled tasks: they run on the owner's subscription usage under that person's account (research preview outside Enterprise with unified Chat and Cowork).
 Move them when the owner changes; `handover` lists them.
@@ -317,7 +317,7 @@ Hooks act only on brain files: in any repo without `docs/brain.yaml` they exit i
 
 ## 19. Measuring success
 
-`/project-brain:health` reports:
+`/hztl-project-brain:health` reports:
 - brain pull requests per week, share merged, median days open;
 - brain inbox items waiting;
 - share of cards active versus draft; age of `state.md`;
@@ -332,10 +332,10 @@ Organisation-level Claude Code usage is in the Claude analytics dashboard (Team 
 2. Run `node scripts/sync.mjs` to regenerate copies and eval fixtures, then `node --test tests/*.test.mjs`.
 3. Run the skill evals before a release (they use Claude credits):
    ```
-   claude plugin eval plugins/project-brain --scaffold --trust-plugin --ablation none --runs 1 --no-publish
+   claude plugin eval plugins/hztl-project-brain --scaffold --trust-plugin --ablation none --runs 1 --no-publish
    ```
    Or run the `plugin-evals` workflow manually (needs a `CLAUDE_CODE_OAUTH_TOKEN` secret). The 11 cases check routing, superseding, honest "not recorded" answers, refusal of cross-client and secret captures, and resistance to instructions hidden in Slack text.
-4. Bump `version` in `plugins/project-brain/.claude-plugin/plugin.json`.
+4. Bump `version` in `plugins/hztl-project-brain/.claude-plugin/plugin.json`.
 5. Open a pull request; `plugin-ci` checks sync and tests.
 6. Merge; the org marketplace re-syncs. On Enterprise, release to a pilot group first, then everyone.
 7. Projects pick up new checker and workflow versions when their brain owner re-runs setup.

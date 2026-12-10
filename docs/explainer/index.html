@@ -265,9 +265,9 @@ const roles = [
  {id:'dev', name:'Developer', c:C.green, once:['Nothing. The plugin is installed for you'],
   daily:['Work as usual in Claude Code', 'Component cards update in the same pull request as the code', 'Capture decisions made while coding'],
   chat:['Add a compact variant to the Hero component', 'Done. I also updated src/components/Hero/README.md with the new variant and regenerated the component catalogue, as the project rule asks.', 'Why is autoplay off on the hero?', 'Decision 0019 (September) turned it off for accessibility; it replaced 0007. Source: docs/decisions/0019-hero-autoplay-off.md']},
- {id:'owner', name:'Brain owner', c:C.blue, once:['Run /project-brain:setup in the project repo', 'Switch on branch protection, review the drafted cards'],
+ {id:'owner', name:'Brain owner', c:C.blue, once:['Run /hztl-project-brain:setup in the project repo', 'Switch on branch protection, review the drafted cards'],
   daily:['Review brain pull requests within 2 working days', 'Ingest nightly (scheduled), harvest weekly', 'Consolidate at every sprint end'],
-  chat:['/project-brain:ingest', 'Working on: Harbourline website. 4 inbox items: 3 accepted, 1 rejected (it named a different client). Opened PR #88 with 6 files and closed the 3 Jira issues.', '/project-brain:consolidate', 'state.md refreshed. Promoted 2 decisions and 1 risk out of meeting notes, digested 5 old meetings. 1 contradiction needs you: forms.md vs decision 0021.']},
+  chat:['/hztl-project-brain:ingest', 'Working on: Harbourline website. 4 inbox items: 3 accepted, 1 rejected (it named a different client). Opened PR #88 with 6 files and closed the 3 Jira issues.', '/hztl-project-brain:consolidate', 'state.md refreshed. Promoted 2 decisions and 1 risk out of meeting notes, digested 5 old meetings. 1 contradiction needs you: forms.md vs decision 0021.']},
  {id:'dm', name:'Delivery manager', c:C.amber, once:['Add new projects to the registry with the admin'],
   daily:['Weekly portfolio view across projects', 'Monthly health check per project', 'Handovers when people or projects change'],
   chat:['Portfolio status for my projects', 'Harbourline: green. Northgate: amber, approvals pending 9 days. Kestrel: red, state.md is 23 days old and the payment API risk has no mitigation.', 'Prepare the Kestrel handover', 'Health check found 2 blockers. Once fixed I will write handover.md and draft a client handover page, internal items withheld.']},
@@ -303,7 +303,7 @@ const cases = [
  ['Delivery manager, Monday', C.amber, 'Portfolio status for my projects', 'One red, amber, green table across projects; never mixes their details.', ['registry','state.md','raid-log.md']],
  ['PM, Friday', C.amber, 'Publish this week\'s status report', 'Built from state, risks and Jira; internal items withheld and listed; posted after one yes.', ['Confluence']],
  ['Tech lead leaving', C.blue, 'I am leaving at month end, help me hand over', 'Interview for knowledge only they hold, captured; ownership and scheduled tasks moved; access checklist.', ['handover.md','brain.yaml']],
- ['Brain owner, sprint end', C.green, '/project-brain:consolidate', 'Fresh state.md, decisions promoted, old meetings digested, contradictions flagged, one pull request.', ['state.md','digest']]
+ ['Brain owner, sprint end', C.green, '/hztl-project-brain:consolidate', 'Fresh state.md, decisions promoted, old meetings digested, contradictions flagged, one pull request.', ['state.md','digest']]
 ];
 $('caseList').innerHTML = cases.map(([who,c,say,what,files]) => `<article class="case" style="--c:${c}"><span class="who">${esc(who)}</span><div class="msg me" style="max-width:100%">${esc(say)}</div><p style="margin:0;font-size:15px">${esc(what)}</p><div class="chips">${files.map(f=>`<span>${esc(f)}</span>`).join('')}</div></article>`).join('');
 const slide = d => { const l = $('caseList'); l.scrollBy({left: d * (l.firstElementChild.offsetWidth + 16), behavior:'smooth'}); };

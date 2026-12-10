@@ -32,7 +32,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | # | Task | Guide |
 |---|---|---|
 | A1 | Move `claude-project-brain` and `project-brain-demo` to the company GitHub organisation (private or internal) | README section 6 |
-| A2 | Enable Cowork and Skills; sync the marketplace; set `project-brain` to Required for a pilot group | README section 6 |
+| A2 | Enable Cowork and Skills; sync the marketplace; set `hztl-project-brain` to Required for a pilot group | README section 6 |
 | A3 | Enable connectors (GitHub, Atlassian, Slack, Microsoft 365 if used); approve the Claude apps in GitHub | README section 6 |
 | A4 | Run the direct pull request spike | [github-write-spike.md](guides/github-write-spike.md) |
 | A5 | Add a `CLAUDE_CODE_OAUTH_TOKEN` secret so the `plugin-evals` workflow can run | README section 20 |

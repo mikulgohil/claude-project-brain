@@ -1,0 +1,53 @@
+# Project brain connections. Read by every hztl-project-brain skill and by brain-check.mjs.
+# No secrets here: connectors authenticate each person with their own account.
+
+project:
+  name: "<Project name>"
+  client: "<Client>"
+  repo: "<github-org>/<repo>"
+  phase: active            # active | paused | closed
+  brain_owner: "@<github-user-or-team>"
+  backup_owner: "@<github-user-or-team>"
+  docs_approver: "@<pm-or-ba-github-user>"   # may approve meetings/ and delivery/ changes
+
+jira:
+  project_key: "<KEY>"     # also used for the brain inbox (label brain-inbox)
+  board_id: "<board id>"
+
+confluence:
+  space_key: "<SPACE>"
+  publish_parent_page: "<page id where generated pages go>"
+
+slack:
+  channels:                # every channel the brain may read
+    - "#<project>-dev"
+    - "#<project>-client"
+  internal_channels: ["#<project>-dev"]   # may receive internal posts
+  client_channels: ["#<project>-client"]  # client can read: never post internal content
+  digest_channel: ""       # internal channel for the scheduled weekly digest; setting it is the owner's approval
+
+write:
+  mode: inbox              # inbox (Jira brain inbox, default) | github-pr (only after the GitHub write spike passes)
+
+m365:                      # leave empty if the team does not use Microsoft 365
+  teams_channels: []
+  sharepoint_site: ""
+  mail_folder: ""
+
+figma:
+  files: []                # Figma file links
+
+components:
+  # Component folders; each gets a README.md card. Several globs allowed; ** matches any depth.
+  globs:
+    - "src/components/*"
+
+cms:
+  product: ""              # for example Sitecore XM Cloud
+  serialization_path: ""   # for example authoring/items
+
+harvest:
+  last_run: "YYYY-MM-DD"
+
+review:
+  stale_after_days: 180    # docs not reviewed for this long are flagged

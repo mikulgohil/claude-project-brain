@@ -1,6 +1,6 @@
 # Harbourline website
 
-Next.js site with headless CMS components. Sample project for the project-brain plugin.
+Next.js site with headless CMS components. Sample project for the hztl-project-brain plugin.
 
 ## Commands
 - Install: `npm install`

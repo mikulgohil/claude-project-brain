@@ -11,4 +11,4 @@ last_reviewed: 2026-12-05
 - Browser and device matrix
 - UAT scripts for client testing
 - Known issue patterns and their fixes
-- [Golden questions](golden-questions.md) - used by `/project-brain:health` to check answer quality
+- [Golden questions](golden-questions.md) - used by `/hztl-project-brain:health` to check answer quality

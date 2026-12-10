@@ -3,7 +3,7 @@ name: brain-check
 # Validates the project brain on pull requests. Read-only: it never pushes.
 # Generated indexes must be committed with the change (Claude Code runs
 # `node scripts/brain-check.mjs --write` before committing; so can you).
-# Standard: the project-brain plugin's references/standard.md.
+# Standard: the hztl-project-brain plugin's references/standard.md.
 
 on:
   pull_request:

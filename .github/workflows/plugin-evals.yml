@@ -1,6 +1,6 @@
 name: plugin-evals
 
-# Runs the skill eval suite (plugins/project-brain/evals) against the demo brain.
+# Runs the skill eval suite (plugins/hztl-project-brain/evals) against the demo brain.
 # Manual only: every case is a real Claude run billed to the credential below.
 # Needs a repository secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token` by the plugin
 # owner) or ANTHROPIC_API_KEY. Run it before releasing a new plugin version.
@@ -41,7 +41,7 @@ jobs:
           RUNS: ${{ inputs.runs }}
         run: |
           case "$RUNS" in ''|*[!0-9]*) echo "runs must be a number"; exit 2;; esac
-          claude plugin eval plugins/project-brain --scaffold --trust-plugin --ablation none \
+          claude plugin eval plugins/hztl-project-brain --scaffold --trust-plugin --ablation none \
             --runs "$RUNS" --threshold 0.75 --no-publish --max-cost-usd 10 -j 4 \
             --json evals-result.json --report evals-report.html
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

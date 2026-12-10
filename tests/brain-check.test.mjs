@@ -8,11 +8,11 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runCheck, parseYaml, parseFrontmatter, globToRegex, validDate } from "../plugins/project-brain/lib/brain-check.mjs";
-import { scanText } from "../plugins/project-brain/lib/brain-scan.mjs";
+import { runCheck, parseYaml, parseFrontmatter, globToRegex, validDate } from "../plugins/hztl-project-brain/lib/brain-check.mjs";
+import { scanText } from "../plugins/hztl-project-brain/lib/brain-scan.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const CHECKER = path.join(HERE, "..", "plugins", "project-brain", "lib", "brain-check.mjs");
+const CHECKER = path.join(HERE, "..", "plugins", "hztl-project-brain", "lib", "brain-check.mjs");
 const TODAY = new Date("2026-12-09T12:00:00Z");
 
 const fm = (o) => `---\n${Object.entries(o).map(([k, v]) => `${k}: ${v}`).join("\n")}\n---\n\n# x\n`;

@@ -6,7 +6,7 @@
 #
 # Usage: bash scripts/build-setup-assets.sh <output dir>
 #
-# project-brain-plugin.zip   the plugin, plugin.json at the zip's top level (what "Upload plugin" needs)
+# hztl-project-brain-plugin.zip   the plugin, plugin.json at the zip's top level (what "Upload plugin" needs)
 # project-brain-setup-assistant.md   the instructions Claude follows as a setup assistant
 set -euo pipefail
 
@@ -16,7 +16,7 @@ mkdir -p "$out"
 out="$(cd "$out" && pwd)"
 rm -f "$out/project-brain-plugin.zip" "$out/project-brain-setup-assistant.md"
 
-( cd "$root/plugins/project-brain" && zip -qrX "$out/project-brain-plugin.zip" . -x 'evals/*' -x '*.DS_Store' )
+( cd "$root/plugins/hztl-project-brain" && zip -qrX "$out/project-brain-plugin.zip" . -x 'evals/*' -x '*.DS_Store' )
 cp "$root/setup/CLAUDE-SETUP.md" "$out/project-brain-setup-assistant.md"
 
 # Fail loudly if a zip lost the layout Claude needs.

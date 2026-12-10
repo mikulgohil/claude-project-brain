@@ -194,10 +194,10 @@ td code{font-size:14px;overflow-wrap:anywhere}
   </div>
 
   <p class="q">2. Is Project Brain already in your Claude?</p>
-  <p class="check">Open the Claude app and click <b>Plugins</b> in the left sidebar. Look for <b>project-brain</b>, usually under <b>From your organization</b>.</p>
+  <p class="check">Open the Claude app and click <b>Plugins</b> in the left sidebar. Look for <b>hztl-project-brain</b>, usually under <b>From your organization</b>.</p>
   <div class="ways">
    <div class="way best" id="quick">
-    <p class="tag">Yes, I see project-brain</p>
+    <p class="tag">Yes, I see hztl-project-brain</p>
     <h3>Quick setup: 3 steps</h3>
     <p>Your company has installed it for you. Nothing to download.</p>
     <ol class="do">
@@ -282,7 +282,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
        <div class="dl">
         <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip">
          <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
-         <span class="ft"><b>Project Brain plugin</b><span>project-brain-plugin.zip · 165 KB</span><span>Adds Project Brain to Claude</span></span>
+         <span class="ft"><b>Project Brain plugin</b><span>hztl-project-brain-plugin.zip · 165 KB</span><span>Adds Project Brain to Claude</span></span>
          <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
          <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
         </a>
@@ -291,8 +291,8 @@ td code{font-size:14px;overflow-wrap:anywhere}
       <li>In Claude, click these in order:
        <div class="path"><b>Plugins</b><s>›</s><b>Add</b><s>›</s><b>Upload plugin</b></div>
        <b>Plugins</b> is in the left sidebar; <b>Add</b> is the dark button at the top right of that page.</li>
-      <li>A file window opens. Click <b>Downloads</b>, choose <b>project-brain-plugin.zip</b>, then click <b>Open</b>.</li>
-      <li><b>project-brain</b> now appears in your plugin list. From now on, start <b>new</b> conversations; ones that were already open do not see the plugin.</li>
+      <li>A file window opens. Click <b>Downloads</b>, choose <b>hztl-project-brain-plugin.zip</b>, then click <b>Open</b>.</li>
+      <li><b>hztl-project-brain</b> now appears in your plugin list. From now on, start <b>new</b> conversations; ones that were already open do not see the plugin.</li>
      </ol>
      <details class="flap mac-only"><summary>On a Mac the download became a folder, not a zip</summary><div>
       <p>Safari unzips some downloads by itself. Download it again using <b>Chrome</b> or <b>Edge</b>, or in Safari open <b>Settings › General</b>, untick <b>Open "safe" files after downloading</b>, delete the folder from Downloads, and download again.</p>
@@ -302,7 +302,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
       <p><b>No Upload plugin button, or the upload is refused:</b> your company has switched off plugins that people add themselves. Send your Claude admin: "Please install the Project Brain plugin for me." Once they have, use the quick setup at the top of this page.</p>
      </div></details>
      <details class="ask" data-step="2"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-2"> I can see project-brain in my plugins</label>
+     <label class="tick"><input type="checkbox" id="done-2"> I can see hztl-project-brain in my plugins</label>
     </div>
    </section>
 
@@ -463,7 +463,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
   <p class="meta">Sizes are approximate and vary by version. Everything comes from the official source: Apple or Git for Windows, GitHub, nodejs.org, npm, Anthropic, Microsoft.</p>
   <div class="mac-only">
    <p>Open <b>Terminal</b> (<kbd>Cmd</kbd> + <kbd>Space</kbd>, type Terminal), paste this and press <kbd>Return</kbd>:</p>
-   <div class="cmd"><pre id="cmd-mac-tools">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" project-brain --tools</pre><button type="button" class="copy" data-copy="cmd-mac-tools">Copy</button></div>
+   <div class="cmd"><pre id="cmd-mac-tools">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" hztl-project-brain --tools</pre><button type="button" class="copy" data-copy="cmd-mac-tools">Copy</button></div>
    <p class="meta">If your account is an admin, it first explains <b>Homebrew</b> (a free, widely used installer for developer tools) and asks whether you want it; it needs your Mac password, and the password does not show as you type. Say no and every tool installs just for you. Git comes from Apple: a window asks you to click Install.</p>
   </div>
   <div class="win-only">
@@ -505,7 +505,7 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  <div class="wrap narrow">
   <h2>For admins and tech leads</h2>
   <h3 style="margin-top:12px">Make it a 3-step setup for everyone</h3>
-  <p>A Claude admin can install Project Brain for the whole company, so people only need the quick setup: sync the plugin repo as an organisation marketplace, set <b>project-brain</b> to <b>Required</b>, switch on the GitHub, Atlassian and Slack connectors, and add each project to the project list. The full steps are in the plugin repo's README, section 6.</p>
+  <p>A Claude admin can install Project Brain for the whole company, so people only need the quick setup: sync the plugin repo as an organisation marketplace, set <b>hztl-project-brain</b> to <b>Required</b>, switch on the GitHub, Atlassian and Slack connectors, and add each project to the project list. The full steps are in the plugin repo's README, section 6.</p>
 
   <h3>Give someone your project</h3>
   <p><b>Through the GitHub connector</b>, both of these, for a private repo:</p>

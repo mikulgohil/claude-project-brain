@@ -34,7 +34,7 @@ function Install-ProjectBrain {
 
     # Documents may be redirected to OneDrive; GetFolderPath follows the redirect.
     $BrainHome = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Project Brain'
-    $PluginZip = Join-Path $BrainHome 'project-brain-plugin.zip'
+    $PluginZip = Join-Path $BrainHome 'hztl-project-brain-plugin.zip'
     $Record = Join-Path $BrainHome 'What was installed.txt'   # plain-language log of every change, with how to undo it
     $script:Route = @{}   # per tool: 'winget' or 'user', so the record says what really happened
     $Programs = Join-Path $env:LOCALAPPDATA 'Programs'
@@ -132,7 +132,7 @@ function Install-ProjectBrain {
         catch { throw 'Could not download from GitHub. Check your internet connection, or a company network may block GitHub downloads (use the files-from-your-tech-lead way in the guide).' }
         Expand-Archive -LiteralPath $repoZip -DestinationPath (Join-Path $Work 'repo') -Force
         $src = (Get-ChildItem -LiteralPath (Join-Path $Work 'repo') -Directory | Select-Object -First 1).FullName
-        $pluginSrc = Join-Path $src 'plugins\project-brain'
+        $pluginSrc = Join-Path $src 'plugins\hztl-project-brain'
         if (-not (Test-Path -LiteralPath (Join-Path $pluginSrc '.claude-plugin\plugin.json'))) { throw 'The download did not contain the plugin.' }
 
         Step 'Preparing the plugin file'
@@ -142,7 +142,7 @@ function Install-ProjectBrain {
         Write-RecordHeader 'Project Brain files'
         Write-Record @("- Plugin file (version $version): $PluginZip",
             '  What it is: the Project Brain add-on, ready to upload in Claude (Plugins, Add, Upload plugin).',
-            '  To remove: delete the file. To remove the plugin from Claude: Plugins, project-brain, then its ... menu.')
+            '  To remove: delete the file. To remove the plugin from Claude: Plugins, hztl-project-brain, then its ... menu.')
 
         Step 'How does your tech lead share your project?'
         Write-Host '  1  They sent me a zip file of the project'

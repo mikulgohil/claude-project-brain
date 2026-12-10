@@ -1,0 +1,24 @@
+# GENERATED from plugins/hztl-project-brain/standard/registry.yaml by scripts/sync.mjs. Do not edit.
+# Project registry: maps how people name projects to where each project's brain lives.
+# Maintained by the org admin or delivery lead in the claude-project-brain repo.
+# Every skill carries a generated copy (references/registry.yaml); bump the plugin version to roll out changes.
+# No secrets, no personal data.
+
+projects:
+  - name: Harbourline website
+    client: Harbourline
+    aliases: [harbourline, harbourline demo, demo brain]
+    repo: mikulgohil/project-brain-demo   # demo project, all data invented
+    brain_path: docs
+    brain_owner: "@your-org/harbourline-leads"
+    phase: active
+    delivery_manager: "Demo delivery manager"
+
+  # - name: Acme Website            # what people call it
+  #   client: Acme Corp
+  #   aliases: [acme, acme site, acme web]
+  #   repo: your-org/acme-website   # GitHub owner/repo
+  #   brain_path: docs              # monorepo site brains: apps/site-b/docs
+  #   brain_owner: "@your-org/acme-leads"
+  #   phase: active                 # active | paused | closed
+  #   delivery_manager: "Delivery manager role or team"

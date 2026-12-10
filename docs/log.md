@@ -132,3 +132,9 @@
 - Files touched: setup-video/ (BRIEF, STORYBOARD, RESEARCH, README, src/, page/, page/img/), docs/log.md.
 - Decisions: real screenshots only where they carry no personal or client data; typed text is overlaid rather than typed into the app (agent-desktop could not type into it); out/ stays untracked.
 - Follow-ups: review the cut; then ElevenLabs voice and music (src/voice.mjs, src/music.mjs) and re-render.
+
+## 2026-12-10 (local) - plugin renamed to hztl-project-brain
+- Summary: The plugin id is now hztl-project-brain (folder plugins/hztl-project-brain, plugin.json and marketplace entry, skill commands /hztl-project-brain:<skill>, Claude Code install hztl-project-brain@claude-project-brain, download hztl-project-brain-plugin.zip). The product name Project Brain, the repo names (claude-project-brain, project-brain-demo) and the installer script file names are unchanged so published links keep working.
+- Files touched: 106 files by a pattern replace that skipped longer names, plus plugins/ moved with git mv; generated copies re-synced (45, none out of date); setup page, both Claude instruction files, installers, build script and workflow, README, QUICKSTART, guides, runbook, explainer page, setup-video (narration says "the Project Brain plugin", screens show hztl-project-brain).
+- Decisions: history entries in this log are not rewritten. Anyone who uploaded the old project-brain plugin must remove it and upload the new zip (or receive it from the admin). The old project-brain-plugin.zip release asset is removed once the new one is built.
+- Verified: 32 tests pass; sync --check clean; claude plugin validate passes for the plugin and the marketplace.

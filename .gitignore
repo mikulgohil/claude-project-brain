@@ -1,5 +1,5 @@
 .DS_Store
 node_modules/
 *.plugin
-plugins/project-brain/evals/results/
+plugins/hztl-project-brain/evals/results/
 evals/results/

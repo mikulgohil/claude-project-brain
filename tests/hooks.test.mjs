@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const HOOKS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "plugins", "project-brain", "hooks");
+const HOOKS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "plugins", "hztl-project-brain", "hooks");
 const SECRET = "API_KEY=sk-ant-abcdefghijklmnopqrstuvwx";
 
 function run(hook, payload) {

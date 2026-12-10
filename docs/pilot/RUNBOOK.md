@@ -15,18 +15,18 @@ Goal: prove the Project Brain works for real people on a real project, and settl
 ## Day 0: admin (before the week)
 
 - [ ] Enable Cowork and Skills for the pilot group
-- [ ] Sync the plugin repo as an org marketplace, set `project-brain` to Required for the pilot group only
+- [ ] Sync the plugin repo as an org marketplace, set `hztl-project-brain` to Required for the pilot group only
 - [ ] Enable GitHub, Atlassian and Slack connectors
 - [ ] Approve the Claude apps in the GitHub organisation
 - [ ] Add the pilot project to `standard/registry.yaml`, sync, bump the version, merge
 
 ## Day 1: brain owner
 
-- [ ] Run `/project-brain:setup` in the pilot repo; review and merge its pull request
+- [ ] Run `/hztl-project-brain:setup` in the pilot repo; review and merge its pull request
 - [ ] Turn on branch protection items the setup report marks as fail
 - [ ] Fill `docs/qa/golden-questions.md` with 10 real questions
 - [ ] Give the PM read access to the repo
-- [ ] Optional: schedule `/project-brain:ingest` nightly and `/project-brain:digest` weekly
+- [ ] Optional: schedule `/hztl-project-brain:ingest` nightly and `/hztl-project-brain:digest` weekly
 
 ## Days 2 to 5: daily use
 
@@ -43,7 +43,7 @@ Each evening the brain owner runs `ingest` (or checks the scheduled run) and rev
 | 4 | Components explained | PM asks about a component they have never seen | | |
 | 5 | Publishing is safe | Status report to Confluence after one yes, internal items withheld | | |
 | 6 | Secrets are blocked | Paste a fake key into a capture; it is refused or blocked | | |
-| 7 | Answer quality | `/project-brain:health` golden questions score 8 of 10 or better | | |
+| 7 | Answer quality | `/hztl-project-brain:health` golden questions score 8 of 10 or better | | |
 
 ## Also record (the unverified items)
 

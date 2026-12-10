@@ -6,17 +6,17 @@
 //   node scripts/sync.mjs --check   exit 1 if any copy is missing or out of date (CI)
 //
 // Sources -> copies:
-//   plugins/project-brain/standard/STANDARD.md   -> skills/*/references/standard.md
-//   plugins/project-brain/standard/registry.yaml -> skills/*/references/registry.yaml
-//   plugins/project-brain/lib/brain-check.mjs    -> skills/setup/assets/template/scripts/brain-check.mjs
-//   plugins/project-brain/lib/brain-scan.mjs     -> skills/setup/assets/template/scripts/brain-scan.mjs
+//   plugins/hztl-project-brain/standard/STANDARD.md   -> skills/*/references/standard.md
+//   plugins/hztl-project-brain/standard/registry.yaml -> skills/*/references/registry.yaml
+//   plugins/hztl-project-brain/lib/brain-check.mjs    -> skills/setup/assets/template/scripts/brain-check.mjs
+//   plugins/hztl-project-brain/lib/brain-scan.mjs     -> skills/setup/assets/template/scripts/brain-scan.mjs
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PLUGIN = path.join(ROOT, "plugins", "project-brain");
+const PLUGIN = path.join(ROOT, "plugins", "hztl-project-brain");
 const CHECK = process.argv.includes("--check");
 
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -27,8 +27,8 @@ const targets = [];
 for (const skill of fs.readdirSync(path.join(PLUGIN, "skills"), { withFileTypes: true })) {
   if (!skill.isDirectory()) continue;
   const refs = path.join(PLUGIN, "skills", skill.name, "references");
-  targets.push([path.join(refs, "standard.md"), `<!-- GENERATED from plugins/project-brain/standard/STANDARD.md by scripts/sync.mjs. Do not edit. -->\n${standard}`]);
-  targets.push([path.join(refs, "registry.yaml"), `# GENERATED from plugins/project-brain/standard/registry.yaml by scripts/sync.mjs. Do not edit.\n${registry}`]);
+  targets.push([path.join(refs, "standard.md"), `<!-- GENERATED from plugins/hztl-project-brain/standard/STANDARD.md by scripts/sync.mjs. Do not edit. -->\n${standard}`]);
+  targets.push([path.join(refs, "registry.yaml"), `# GENERATED from plugins/hztl-project-brain/standard/registry.yaml by scripts/sync.mjs. Do not edit.\n${registry}`]);
 }
 const tplScripts = path.join(PLUGIN, "skills", "setup", "assets", "template", "scripts");
 const DEMO = path.join(ROOT, "demo", "harbourline-website");

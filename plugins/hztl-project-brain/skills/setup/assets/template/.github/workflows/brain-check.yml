@@ -1,0 +1,48 @@
+name: brain-check
+
+# Validates the project brain on pull requests. Read-only: it never pushes.
+# Generated indexes must be committed with the change (Claude Code runs
+# `node scripts/brain-check.mjs --write` before committing; so can you).
+# Standard: the hztl-project-brain plugin's references/standard.md.
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - "**/brain.yaml"
+      - "scripts/brain-check.mjs"
+      - "scripts/brain-scan.mjs"
+      - ".github/workflows/brain-check.yml"
+      - ".github/CODEOWNERS"
+
+permissions: {}
+
+concurrency:
+  group: brain-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  brain-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Validate brain (structure, links, secrets, personal data, card drift)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/brain-check.mjs --report --diff-base "origin/$BASE_REF"
+      - name: Generated indexes are up to date
+        run: |
+          node scripts/brain-check.mjs --write --quiet
+          if ! git diff --quiet; then
+            git --no-pager diff --stat
+            echo "::error::Generated indexes are out of date. Run: node scripts/brain-check.mjs --write and commit the result."
+            exit 1
+          fi

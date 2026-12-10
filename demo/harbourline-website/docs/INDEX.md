@@ -8,7 +8,7 @@ last_reviewed: 2026-12-05
 # Harbourline website: project brain
 
 Start here. Read [the current state](project/state.md) first: it is the current truth.
-Rules for where things go: the project-brain standard (any project-brain skill, `references/standard.md`).
+Rules for where things go: the hztl-project-brain standard (any hztl-project-brain skill, `references/standard.md`).
 
 ## Now
 - [Current state](project/state.md) - what is live, in progress, blocked, open questions

@@ -47,8 +47,8 @@ Example project in every screen: **Acme website** for client **Acme** (invented)
 
 ## Facts the script relies on (checked)
 
-- Menus: Customize (newer versions: Explore) › Plugins › Add › Upload plugin; Customize › Connectors. Source: Claude help centre, December 2026, and the setup page.
+- Menus, checked in the real app (18.57950.2, see RESEARCH.md): Plugins (left sidebar) › Add › Upload plugin; Plugins › Connectors tab; Project or folder › Add folder; Claude / Code switch at the top left.
 - The Code tab exists in the desktop app on Mac and Windows and is included in Pro, Max, Team and Enterprise per the help centre; Claude Code asks before each action and cannot click inside the Claude app or type passwords.
 - Claude Code following `setup/CLAUDE-CODE-SETUP.md` was verified headless on 2026-12-10 (downloads, checks, record file, then the three manual clicks).
-- An admin install (org marketplace, Required) puts project-brain in everyone's Plugins; people still connect their own GitHub and need repo access.
+- An admin install (org marketplace, Required) puts hztl-project-brain in everyone's Plugins; people still connect their own GitHub and need repo access.
 - Every answer starts "Working on: <project> (<client>)"; unknowns get "Not in the project brain yet."

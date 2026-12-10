@@ -271,7 +271,7 @@ Object.assign(ic, {
 }
 
 // =====================================================================
-// 3. WHERE ARE YOU: Plugins in the sidebar, project-brain under From your organization
+// 3. WHERE ARE YOU: Plugins in the sidebar, hztl-project-brain under From your organization
 {
   const id = "where";
   const { el, s } = makeScene(id);
@@ -283,11 +283,11 @@ Object.assign(ic, {
   const list = add(el, `<div class="abs cardw" style="${px(430, 390, 586, 330)}padding:22px 24px">
     <div class="lbl" style="font-family:Georgia,serif;font-weight:600;font-size:30px;margin-bottom:6px">Plugins</div>
     <div class="small" style="margin-bottom:8px">From your organization</div>
-    ${row("plug", "project-brain", "Plugin · From your organization")}
+    ${row("plug", "hztl-project-brain", "Plugin · From your organization")}
     ${row("doc", "brand-guidelines", "Skill · From your organization")}</div>`);
   inn(list, T(id, "click plugins") + 0.4, { y: 20 });
   simpl(el, 430, 728, T(id, "click plugins") + 0.6);
-  ring(el, 448, 488, 550, 74, T(id, "look for project brain"));
+  ring(el, 448, 488, 550, 74, T(id, "look for the project brain plugin"));
   const yes = add(el, `<div class="abs route cob" style="${px(64, 800, 466, 300)}"><div class="rk">It's there</div><div class="rt">Part 1<br>Quick setup</div><div class="rm">3 steps · starts ${fmt(sceneOf("p1connect").start)}</div></div>`);
   pop(yes, T(id, "if it's there"));
   const no = add(el, `<div class="abs route out" style="${px(550, 800, 466, 300)}"><div class="rk">It isn't</div><div class="rt">Part 2<br>Full setup</div><div class="rm">starts ${fmt(sceneOf("p2ways").start)}</div></div>`);
@@ -418,7 +418,7 @@ Object.assign(ic, {
   const plan = add(el, `<div class="abs ans" style="${px(64, 390, 952, 230)}"><div class="lbl" style="margin-bottom:10px">Here's my plan</div>
     <div class="al" style="font-size:24px">1. Download the Project Brain plugin (165 KB).<br>2. Set up your project folder in Documents.<br>3. Check everything. Nothing gets installed.</div></div>`);
   inn(plan, T(id, "explains its plan"), { y: 20 });
-  const ask = add(el, `<div class="abs dialog wide" style="${px(64, 650, 952, 200)}"><div style="font-weight:800;font-size:24px">Allow Claude to run this?</div><div class="small" style="font-size:22px">Download project-brain-plugin.zip into Documents › Project Brain</div><div style="display:flex;gap:14px;justify-content:flex-end;width:100%">${btn("Deny", "light")}${btn("Allow", "dark")}</div></div>`);
+  const ask = add(el, `<div class="abs dialog wide" style="${px(64, 650, 952, 200)}"><div style="font-weight:800;font-size:24px">Allow Claude to run this?</div><div class="small" style="font-size:22px">Download hztl-project-brain-plugin.zip into Documents › Project Brain</div><div style="display:flex;gap:14px;justify-content:flex-end;width:100%">${btn("Deny", "light")}${btn("Allow", "dark")}</div></div>`);
   inn(ask, T(id, "asks before each action"), { y: 20 });
   const sl9 = simpl(el, 64, 858, T(id, "asks before each action") + 0.2);
   const cur = cursor(el, 600, 980, T(id, "read each request"));
@@ -465,7 +465,7 @@ Object.assign(ic, {
   const [bx, by] = dl.at(0.35, 0.6);
   moveTo(cur, bx, by, T(id, "click download") - 0.6);
   click(cur, T(id, "click download"));
-  const zip = add(el, `<div class="abs chip" style="${px(530, 400, 486)}">${icon("zip", 30)}project-brain-plugin.zip</div>`);
+  const zip = add(el, `<div class="abs chip" style="${px(530, 400, 486)}">${icon("zip", 30)}hztl-project-brain-plugin.zip</div>`);
   pop(zip, T(id, "leave the file"));
   const zipn = add(el, `<div class="abs small" style="${px(530, 470, 486)}">In Downloads. Keep it as a zip.</div>`);
   inn(zipn, T(id, "as a zip"), { y: 10 });
@@ -483,7 +483,7 @@ Object.assign(ic, {
   moveTo(cur, ux + 90, uy + 20, T(id, "upload plugin") - 0.5);
   click(cur, T(id, "upload plugin"));
   ring(el, ux, uy, mw * 0.9, m.h * 0.125, T(id, "upload plugin"), 10);
-  const added = add(el, `<div class="abs cardw" style="${px(64, 1010, 650, 100)}padding:6px 22px">${row("plug", "project-brain", "Your plugins", `<div class="ok" style="width:36px;height:36px">${icon("check", 20, "#fff")}</div>`)}</div>`);
+  const added = add(el, `<div class="abs cardw" style="${px(64, 1010, 650, 100)}padding:6px 22px">${row("plug", "hztl-project-brain", "Your plugins", `<div class="ok" style="width:36px;height:36px">${icon("check", 20, "#fff")}</div>`)}</div>`);
   pop(added, T(id, "appears in your list"));
   out(cur, T(id, "appears in your list"));
 }

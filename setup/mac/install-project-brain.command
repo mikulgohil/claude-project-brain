@@ -18,7 +18,7 @@
 #   1. Double-click this file (if macOS blocks it, see the guide).
 #   2. Paste into Terminal:
 #      bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)"
-#      Developer tools only: add   project-brain --tools   after the closing quote.
+#      Developer tools only: add   hztl-project-brain --tools   after the closing quote.
 #
 # Environment: PB_NO_HOMEBREW=1 never uses or installs Homebrew.
 # Bash 3.2 compatible (the version macOS ships).
@@ -35,7 +35,7 @@ RECORD="$BRAIN_HOME/What was installed.txt"   # plain-language log of every chan
 LOCAL_BIN="$HOME/.local/bin"
 NODE_HOME="$HOME/.local/node"
 ARCH="$(uname -m)"   # arm64 or x86_64
-WORK="$(mktemp -d -t project-brain)"
+WORK="$(mktemp -d -t hztl-project-brain)"
 trap 'rm -rf "$WORK"' EXIT
 
 ask() { # ask "question" -> answer in REPLY, read from the keyboard even when piped
@@ -114,23 +114,23 @@ setup_brain() {
     || fail "Could not download from GitHub. Check your internet connection, or a company network may block GitHub downloads (use the files-from-your-tech-lead way in the guide)."
   unzip -q "$WORK/repo.zip" -d "$WORK/repo" || fail "The download was damaged. Run the setup again."
   SRC="$(find "$WORK/repo" -mindepth 1 -maxdepth 1 -type d | head -1)"
-  [ -f "$SRC/plugins/project-brain/.claude-plugin/plugin.json" ] || fail "The download did not contain the plugin."
+  [ -f "$SRC/plugins/hztl-project-brain/.claude-plugin/plugin.json" ] || fail "The download did not contain the plugin."
 
   step "Preparing the plugin file"
   local stage="$WORK/stage" version
-  cp -R "$SRC/plugins/project-brain" "$stage" || fail "Could not copy the plugin files."
+  cp -R "$SRC/plugins/hztl-project-brain" "$stage" || fail "Could not copy the plugin files."
   rm -rf "$stage/evals"                      # test suite, not needed to use the plugin
   find "$stage" -name '.DS_Store' -delete
   rm -f "$PLUGIN_ZIP"
   ( cd "$stage" && zip -qrX "$PLUGIN_ZIP" . ) 2>/dev/null \
     || ditto -c -k --norsrc "$stage" "$PLUGIN_ZIP" \
     || fail "Could not create the plugin zip."
-  version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SRC/plugins/project-brain/.claude-plugin/plugin.json")
+  version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SRC/plugins/hztl-project-brain/.claude-plugin/plugin.json")
   printf 'Plugin file ready (version %s): %s\n' "$version" "$PLUGIN_ZIP"
   record_header "Project Brain files"
   record "- Plugin file (version $version): $PLUGIN_ZIP" \
          "  What it is: the Project Brain add-on, ready to upload in Claude (Plugins, Add, Upload plugin)." \
-         "  To remove: delete the file. To remove the plugin from Claude: Plugins, project-brain, then its ... menu."
+         "  To remove: delete the file. To remove the plugin from Claude: Plugins, hztl-project-brain, then its ... menu."
 
   step "How does your tech lead share your project?"
   printf '  1  They sent me a zip file of the project\n'

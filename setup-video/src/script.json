@@ -19,7 +19,7 @@
     },
     {
       "id": "where",
-      "text": "First, find out where you are. Open Claude, and click Plugins in the left sidebar. Look for project brain, usually under From your organization. If it's there, your company has installed it, and you only need part one. If it isn't, skip to part two."
+      "text": "First, find out where you are. Open Claude, and click Plugins in the left sidebar. Look for the Project Brain plugin, usually under From your organization. If it's there, your company has installed it, and you only need part one. If it isn't, skip to part two."
     },
     {
       "id": "p1connect",
@@ -51,7 +51,7 @@
     },
     {
       "id": "diyplugin",
-      "text": "Doing it yourself? On the setup page, go to step two, and click Download. Leave the file as a zip. Then in Claude, click Plugins, then Add, then Upload plugin, and choose the file from your Downloads folder. Project brain now appears in your list."
+      "text": "Doing it yourself? On the setup page, go to step two, and click Download. Leave the file as a zip. Then in Claude, click Plugins, then Add, then Upload plugin, and choose the file from your Downloads folder. The Project Brain plugin now appears in your list."
     },
     {
       "id": "diyproject",
