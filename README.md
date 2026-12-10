@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: v0.3.1, ready for a pilot. What is done and pending: [docs/STATUS.md](docs/STATUS.md). Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
+> Status: `hztl-project-brain` v0.3.2, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md); on a new computer, or if the GitHub connector will not connect, use [the setup guide](docs/guides/non-technical-setup.md).
@@ -314,6 +314,7 @@ Hooks act only on brain files: in any repo without `docs/brain.yaml` they exit i
 - `internal: true` docs are never published to client-facing places; publish shows what it withheld.
 - Each Jira transition, reassignment or deletion is confirmed separately.
 - Check client contracts before storing client business rules or meeting summaries in git.
+- If a secret or personal data ever reaches git despite the checks: rotate the secret at once, then the brain owner and a GitHub admin remove it from the repo history (for example with `git filter-repo`) and force-push. This is the one exception to "never delete knowledge files", and it is done by people, not by a skill.
 
 ## 19. Measuring success
 
@@ -335,12 +336,23 @@ Organisation-level Claude Code usage is in the Claude analytics dashboard (Team 
    claude plugin eval plugins/hztl-project-brain --scaffold --trust-plugin --ablation none --runs 1 --no-publish
    ```
    Or run the `plugin-evals` workflow manually (needs a `CLAUDE_CODE_OAUTH_TOKEN` secret). The 11 cases check routing, superseding, honest "not recorded" answers, refusal of cross-client and secret captures, and resistance to instructions hidden in Slack text.
-4. Bump `version` in `plugins/hztl-project-brain/.claude-plugin/plugin.json`.
+4. Bump `version` in `plugins/hztl-project-brain/.claude-plugin/plugin.json`. Without a new version, marketplaces do not treat it as an update.
+   Skill descriptions must not contain tag-like text such as `<project>`: the Claude app refuses the upload ("SKILL.md description cannot contain XML tags") although `claude plugin validate` accepts it. `tests/skill-frontmatter.test.mjs` enforces this.
 5. Open a pull request; `plugin-ci` checks sync and tests.
 6. Merge; the org marketplace re-syncs. On Enterprise, release to a pilot group first, then everyone.
 7. Projects pick up new checker and workflow versions when their brain owner re-runs setup.
 
 Record each change in [docs/log.md](docs/log.md); decisions in [docs/decisions/](docs/decisions/).
+
+### How an update reaches people
+
+| How they have the plugin | How they get the new version |
+|---|---|
+| Installed by the admin from the org marketplace (the target setup) | Automatically, once the version bump is merged and the marketplace re-syncs (per Anthropic's docs; confirm in the pilot) |
+| Uploaded the zip themselves | Download `hztl-project-brain-plugin.zip` again (the `setup-assets` workflow rebuilds it on every relevant push to main) and upload it; remove the old one first if the app does not replace it |
+| Claude Code from the marketplace | Refresh the `claude-project-brain` marketplace in `/plugin`, then update the plugin |
+
+Problems and feature requests: GitHub issues on the plugin repo, plus a Teams or Slack channel for non-technical users; one owner triages and releases.
 
 ## 21. Known limits and pilot checklist
 

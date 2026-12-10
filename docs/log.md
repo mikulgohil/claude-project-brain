@@ -144,3 +144,7 @@
 - Files touched: plugins/hztl-project-brain/skills/{ask,digest,onboard}/SKILL.md, plugins/hztl-project-brain/.claude-plugin/plugin.json, tests/skill-frontmatter.test.mjs, docs/log.md.
 - Decisions: new test fails on any tag-like text in a skill description (proved by reintroducing <project>: it failed, then passed after the revert). Agent descriptions keep their <example> blocks, the documented agent format, which the app did not flag.
 - Follow-ups: confirm the 0.3.2 upload in the Claude app.
+
+## 2026-12-10 (local) - docs: updates, data incidents, status
+- Summary: README status line (hztl-project-brain 0.3.2, setup page link), section 18 adds what to do if a secret or personal data reaches git, section 20 adds the version-bump rule, the upload check that tag-like text breaks, and how an update reaches each kind of user. STATUS.md lists the setup page, download automation, setup helpers, setup video, rename and 0.3.2, plus new pending items (A6, E5, E6, V7).
+- Files touched: README.md, docs/STATUS.md, docs/log.md.

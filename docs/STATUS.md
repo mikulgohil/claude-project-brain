@@ -1,6 +1,6 @@
 # Project Brain: status and what is pending
 
-Last updated: 2026-12-09. Plugin version: 0.3.1.
+Last updated: 2026-12-10. Plugin: `hztl-project-brain` 0.3.2.
 
 The plugin, template, checker, hooks, agents, evals and demo are built and tested.
 Everything still pending needs a person outside the code: a decision, an admin setting, or a real pilot.
@@ -9,13 +9,17 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 | Area | State | Evidence |
 |---|---|---|
-| Org plugin (15 skills, 2 agents, 2 hooks) | Built | `claude plugin validate` passes |
-| Checker and hooks | Built | 32 automated tests pass in plugin CI |
+| Org plugin `hztl-project-brain` (15 skills, 2 agents, 2 hooks) | Built, 0.3.2 | `claude plugin validate` passes; renamed from `project-brain` on 2026-12-10 |
+| Checker, hooks and upload check | Built | 33 automated tests pass in plugin CI, including a check that skill descriptions have no tag-like text (the Claude app refuses such uploads; 0.3.1 failed upload for this reason, 0.3.2 fixes it) |
 | Skill behaviour | Built | 11 skill evals pass (`claude plugin eval`, run 2026-12-09, about $3 at list price) |
 | Project template and setup | Built | A fresh install checks with 0 errors |
 | Demo brain | Built | [mikulgohil/project-brain-demo](https://github.com/mikulgohil/project-brain-demo), 0 errors, 0 warnings |
 | Docs | Built | README, QUICKSTART, pilot runbook, guides, decisions 0001-0003, expert review |
-| Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" |
+| Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" (its source has the new plugin name; the published page is not yet republished) |
+| Setup page | Published (public) | [Set up Project Brain](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): quick setup for admin installs, full setup by Claude Code or by hand; menus checked against the Claude app 18.57950.2 |
+| Plugin download | Automatic | `setup-assets` workflow rebuilds `hztl-project-brain-plugin.zip` on the `setup` release on every relevant push |
+| Setup helpers | Built | `setup/CLAUDE-SETUP.md` (chat guide), `setup/CLAUDE-CODE-SETUP.md` (Claude Code does it; verified headless), Mac and Windows installers with an explain-first developer tools menu |
+| Setup video | First cut | `setup-video/`, 4:20, 4:5, real app screenshots, Piper placeholder voice |
 | Explainer video | Final, approved | `explainer/`, 3:29, 4:5, for leadership and delivery teams, ElevenLabs Daniel voice and Eleven Music, DX Lab style (explainer-video skill) |
 
 ## Pending: decisions for the sponsor
@@ -36,6 +40,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | A3 | Enable connectors (GitHub, Atlassian, Slack, Microsoft 365 if used); approve the Claude apps in GitHub | README section 6 |
 | A4 | Run the direct pull request spike | [github-write-spike.md](guides/github-write-spike.md) |
 | A5 | Add a `CLAUDE_CODE_OAUTH_TOKEN` secret so the `plugin-evals` workflow can run | README section 20 |
+| A6 | Tell anyone who uploaded the old `project-brain` plugin to remove it and add `hztl-project-brain` | README section 20 |
 
 ## Pending: pilot (one project, one week)
 
@@ -58,6 +63,8 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 | E2 | Test the Azure DevOps mirror pipeline on a real project | Template written, never run |
 | E3 | Run evals with 3 runs per case before each release | 1 run per case today; more runs show flakiness |
 | E4 | Plugin icon and licence | Only if it is ever submitted to the public plugin directory |
+| E5 | Confirm where the GitHub connector appears in the Claude app | Setup page and video say: search Plugins > Connectors, else look under + in the message box; not confirmed on 2026-12-10 |
+| E6 | Run the Windows installer and the Code-tab setup on real laptops | Mac installer and headless Claude Code verified; Windows and the interactive Code tab are not |
 
 ## Pending: training video
 
@@ -65,6 +72,7 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 |---|---|---|
 | V5 | Retire the Remotion video | `video/` is superseded by `explainer/`, and Remotion needs a paid company licence at Horizontal's size. Delete once confirmed |
 | V6 | Share the explainer | Rendered files are not committed: render from `explainer/` ([README](../explainer/README.md)) and share the MP4 |
+| V7 | Review the setup video, then final voice and music | `setup-video/` ([README](../setup-video/README.md)): ElevenLabs Daniel and Eleven Music after the picture is approved |
 
 ## After the pilot (only if the pilot shows the need)
 
