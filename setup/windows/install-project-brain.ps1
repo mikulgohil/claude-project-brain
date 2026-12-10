@@ -105,7 +105,7 @@ function Install-ProjectBrain {
         Step 'What this part does'
         Write-Host "  - Downloads Project Brain from GitHub (github.com/$Repo), about 1.5 MB."
         Write-Host "  - Creates the folder: $BrainHome"
-        Write-Host '    and puts the plugin file there, plus a project folder if you choose one.'
+        Write-Host "    and puts the plugin file there, plus your project's folder if you have a zip from your tech lead."
         Write-Host '  - Installs no apps, needs no admin rights, and changes no settings.'
         Write-Host '  - To remove it later: delete the Project Brain folder in Documents.'
         if ((Read-Host 'Press Enter to continue, or type n and press Enter to stop').Trim() -match '^(n|no)$') {
@@ -144,17 +144,12 @@ function Install-ProjectBrain {
             '  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin).',
             '  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove.')
 
-        Step 'Which project brain do you want on this computer?'
-        Write-Host '  1  The demo project (Harbourline website, sample data, good for trying it out)'
-        Write-Host '  2  A brain zip file my tech lead sent me'
-        Write-Host '  3  None, I use the GitHub connector'
-        $choice = (Read-Host 'Type 1, 2 or 3 and press Enter').Trim()
+        Step 'How does your tech lead share your project?'
+        Write-Host '  1  They sent me a zip file of the project'
+        Write-Host '  2  Through the GitHub connector (nothing to download)'
+        $choice = (Read-Host 'Type 1 or 2 and press Enter').Trim()
         $brainDir = $null
         if ($choice -eq '1') {
-            $brainDir = Join-Path $BrainHome 'Harbourline website'
-            Move-Aside $brainDir
-            Copy-Item -LiteralPath (Join-Path $src 'demo\harbourline-website') -Destination $brainDir -Recurse
-        } elseif ($choice -eq '2') {
             Write-Host 'Drag the zip file from File Explorer into this window, then press Enter.'
             $zipPath = (Read-Host '>').Trim().Trim('"').Trim("'")
             if (-not (Test-Path -LiteralPath $zipPath -PathType Leaf)) { throw "Could not find the file: $zipPath" }
@@ -195,7 +190,7 @@ C. Connect your work accounts (once)
    Customize (or Settings) > Connectors > Connect: Atlassian (Jira and Confluence), Slack, Microsoft 365.
 
 D. Say: "Work on <project name>"
-   The demo project is called "Harbourline website".
+   Use the project name your tech lead gave you.
 
 To update later, run the setup again. Your old folder is kept with a date in its name.
 Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setup.md

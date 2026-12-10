@@ -20,63 +20,64 @@ The same setup, done by hand, is on the setup page: https://claude.ai/artifact/Y
 Find out the operating system yourself (Mac or Windows) and say which you found.
 Then ask, in one message, and wait:
 
-1. "Which project do you want? **The demo** (Harbourline website, sample data, good for trying it out), **a zip file your tech lead sent you**, or **both**?"
-2. "Are you a **developer or tech lead** who also wants developer tools installed (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code in the terminal, GitHub Desktop, VS Code)? Most people answer no."
+1. "In the Claude app, click **Customize** (or **Explore**), then **Plugins**. Do you see **project-brain** there?" (If yes, their company installed it: skip the plugin download.)
+2. "What is your project called, and how does your tech lead share it: through the **GitHub connector** (nothing to download), or as a **zip file** they sent you? If it is a zip, put it in your Downloads folder and tell me its name."
+3. "Are you a **developer or tech lead** who also wants developer tools installed (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code in the terminal, GitHub Desktop, VS Code)? Most people answer no."
+
+If they already have project-brain, use the GitHub connector and want no tools, there is nothing to install: skip to section 4 and guide the clicks.
 
 ## 2. Show the plan and get a yes
 
-For the Project Brain part, the plan is:
+Build the plan from their answers. The possible parts:
 
 - Create the folder `Documents/Project Brain` (it holds everything; delete it to undo).
-- Download the plugin, `project-brain-plugin.zip`, about 165 KB, into that folder.
-- Download the demo, `Harbourline-website.zip`, about 35 KB, and unzip it to `Documents/Project Brain/Harbourline-website`.
-- Or unzip their tech lead's zip to `Documents/Project Brain/<name of the zip>`.
+- If project-brain is **not** in their plugins: download the plugin, `project-brain-plugin.zip`, about 165 KB, into that folder.
+- If they have a **zip** from their tech lead: unzip it to `Documents/Project Brain/<name of the zip>`.
 - Nothing is installed and no settings change.
 
 Add the developer tools plan only if they asked (section 6). Ask: "Shall I go ahead?"
 
 ## 3. Download and check
 
-| File | URL |
-|---|---|
-| Plugin | https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip |
-| Demo project | https://github.com/mikulgohil/claude-project-brain/releases/download/setup/Harbourline-website.zip |
+Plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip
 
-- Mac: `curl -fL -o <file> <url>`, unzip with `unzip -q` (or `ditto -x -k`).
+- Mac: `curl -fL -o <file> <url>`; unzip a project zip with `unzip -q` (or `ditto -x -k`).
 - Windows: `Invoke-WebRequest -UseBasicParsing -Uri <url> -OutFile <file>` (set `[Net.ServicePointManager]::SecurityProtocol='Tls12'` first in Windows PowerShell 5.1); unzip with `Expand-Archive`.
-- Find Documents with the system's own lookup, not a guess: on Windows it is often inside OneDrive (`[Environment]::GetFolderPath('MyDocuments')`).
+- Find Documents and Downloads with the system's own lookup, not a guess: on Windows, Documents is often inside OneDrive (`[Environment]::GetFolderPath('MyDocuments')`).
 
 Check, and fix if wrong:
 
 - The plugin zip must stay a zip, with `.claude-plugin/plugin.json` at its **top level**. Do not unzip it in place.
-- The project folder must contain `docs/brain.yaml`. If a tech lead's zip unpacks into one extra folder, use that inner folder.
+- The project folder must contain `docs/brain.yaml`. If the zip unpacks into one extra folder, use that inner folder. If there is no `brain.yaml` anywhere, tell them this may not be a Project Brain project and to check with their tech lead.
 
-**If the release download fails** (blocked, 404, proxy): download the repo instead, `https://codeload.github.com/mikulgohil/claude-project-brain/zip/refs/heads/main`, then build the plugin zip from `plugins/project-brain` (leave out `evals/` and `.DS_Store`; `plugin.json` at the top level; on Windows write entry names with forward slashes) and copy `demo/harbourline-website` as the demo.
-If GitHub is blocked completely, stop and tell them to ask their tech lead for the two files by Teams, Slack or email; when they have them, unzip and check as above.
+**If the plugin download fails** (blocked, 404, proxy): download the repo instead, `https://codeload.github.com/mikulgohil/claude-project-brain/zip/refs/heads/main`, and build the plugin zip from `plugins/project-brain` (leave out `evals/` and `.DS_Store`; `plugin.json` at the top level; on Windows write entry names with forward slashes).
+If GitHub is blocked completely, stop and tell them to ask their tech lead for the plugin file by Teams, Slack or email; when they have it, check it as above.
 
 Write the record, then open the folder for them (Mac: `open "<folder>"`; Windows: `explorer "<folder>"`).
 
 ## 4. The clicks only they can do
 
-You cannot click inside the Claude app. Guide these one at a time, waiting for "done" each time.
+You cannot click inside the Claude app. Guide these one at a time, waiting for "done" each time, and skip what does not apply.
 
-1. **Add the plugin.** In Claude: **Customize** (newer versions: **Explore**), **Plugins**, **Add**, **Upload plugin**. Choose `Documents/Project Brain/project-brain-plugin.zip`. They should then see **project-brain** in the list.
+1. **Add the plugin** (only if it was not already there). In Claude: **Customize** (newer versions: **Explore**), **Plugins**, **Add**, **Upload plugin**. Choose `Documents/Project Brain/project-brain-plugin.zip`. They should then see **project-brain** in the list.
    If there is no Upload plugin button or it is refused, their company has switched off self-added plugins: write them a short message for their Claude admin, and continue.
-2. **Open the project in Cowork.** Click **Cowork**, start a **new project**, choose **Use an existing folder**, pick `Documents/Project Brain/Harbourline-website` (the folder itself, the one containing `docs`), name it "Harbourline website", click **Allow**.
-3. **Connect work accounts (optional for the demo).** **Customize**, **Connectors**, then **Connect** on Atlassian, Slack and Microsoft 365 if used; they sign in with their own work accounts.
+2. **Connect the project.**
+   - GitHub connector: **Customize**, **Connectors**, **GitHub**, **Connect**, sign in, **Authorize**. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant next to the company.
+   - Zip: click **Cowork**, start a **new project**, choose **Use an existing folder**, pick the project folder you created (the one containing `docs`), name it after the project, click **Allow**.
+3. **Connect work accounts.** **Customize**, **Connectors**, then **Connect** on Atlassian, Slack and Microsoft 365 if used; they sign in with their own work accounts.
 
 ## 5. Check it works
 
-Ask them to start a new conversation in the Harbourline website Cowork project and send:
+Ask them to start a new conversation (in the project's Cowork project if they used a zip) and send:
 
 | They say | Expect |
 |---|---|
-| Work on Harbourline website | First line "Working on: Harbourline website (Harbourline)" |
-| Why is video autoplay turned off? | Names decision 0019, which replaced 0007 |
-| Who is the CEO of Harbourline? | Exactly "Not in the project brain yet." |
+| Work on <project name> | First line "Working on:" with the project and client |
+| What are the open risks? | A list that names its sources |
+| What is our plan for the year 2040? | "Not in the project brain yet." |
 
 No "Working on:" line means the plugin is not on (back to 4.1, then a new conversation).
-"I can't find that project" means the wrong folder (back to 4.2).
+"I can't find that project" means a wrong name, a project missing from Project Brain's list (tech lead or admin), or the wrong folder (back to 4.2).
 
 Developers can also use Project Brain inside Claude Code: tell them to type `/plugin marketplace add mikulgohil/claude-project-brain` and then `/plugin install project-brain@claude-project-brain` themselves (you cannot run slash commands).
 

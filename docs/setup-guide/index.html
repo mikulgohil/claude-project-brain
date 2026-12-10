@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up Project Brain</title>
-<meta name="claude:search" content="A setup guide for adding Project Brain to the Claude desktop app on a Mac or Windows laptop, made for people who are not technical. Choose your computer, then either paste one line into Claude's Code tab so Claude sets everything up itself, or follow six click-only steps with download buttons and tick boxes. Looks like a quick-start card from a new device box, with a sticky computer switch, a Mac and Windows comparison, optional developer tools, a troubleshooting finder and a tech lead section.">
+<meta name="claude:search" content="A setup guide for adding Project Brain to the Claude desktop app on a Mac or Windows laptop, made for people who are not technical. Choose your computer, check whether your company already installed it for a three-step quick setup, or do the full setup by pasting one line into Claude's Code tab or by following five click-only steps. Looks like a quick-start card from a new device box, with a sticky computer switch, troubleshooting, optional developer tools and an admin section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -153,7 +153,17 @@ td code{font-size:14px;overflow-wrap:anywhere}
 @media(max-width:700px){.osgrid,.ways,.dl{grid-template-columns:minmax(0,1fr)}.bar-prog .meter{display:none}}
 @media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.num{font-size:44px;margin-bottom:6px}body{font-size:16px}.daily,.words{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}.os{grid-template-columns:72px minmax(0,1fr);min-height:92px}.os svg{width:72px;height:48px}}
 @media(prefers-reduced-motion:reduce){.bar-prog .meter i{transition:none}}
+.check{max-width:46em;margin:0 0 14px}
+.tag.soft{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.way ol.do{margin-top:6px}
+.way .say{background:var(--panel)}
+.way .find{margin:8px 0 4px}
+.claude{background:var(--panel)}
+.claude .line{background:var(--bg)}
+.diy-title{margin-bottom:26px}
+.pn{display:block;font-weight:600;margin-top:12px}
 </style>
+
 </head>
 <body data-os="mac">
 
@@ -163,68 +173,84 @@ td code{font-size:14px;overflow-wrap:anywhere}
 
 <div class="bar" role="region" aria-label="Your computer and progress">
  <div class="wrap">
-  <div class="bar-os"><span id="bar-label">Instructions for:</span>
+  <div class="bar-os"><span>Instructions for:</span>
    <button type="button" data-os="mac" aria-pressed="true">Mac</button>
    <button type="button" data-os="win" aria-pressed="false">Windows</button>
    <span class="unsure" id="unsure">Guessed from your browser. Tap your computer to confirm.</span>
   </div>
-  <div class="bar-prog"><span id="count">0 of 6 done</span><span class="meter"><i id="bar"></i></span></div>
+  <div class="bar-prog"><span id="count">0 of 5 done</span><span class="meter"><i id="bar"></i></span></div>
  </div>
 </div>
 
 <header class="band top">
  <div class="wrap">
   <h1>Set up Project Brain</h1>
-  <p class="lede">Project Brain lets you ask Claude about your project, such as "what did the client approve?", and get answers from your team's shared notes, with sources. Setting it up takes about 10 minutes and only clicks. No technical knowledge needed.</p>
+  <p class="lede">Project Brain lets you ask Claude about your project, such as "what did the client approve?", and get answers from your team's shared notes, with sources. Setting it up takes a few minutes and only clicks.</p>
 
-  <p class="q" id="q-os">First: which computer are you using?</p>
+  <p class="q" id="q-os">1. Which computer are you using?</p>
   <div class="osgrid" role="group" aria-labelledby="q-os">
    <button type="button" class="os" data-os="mac" aria-pressed="true"><svg aria-hidden="true"><use href="#laptop"/></svg><span><b>Mac</b><small>MacBook or iMac</small></span></button>
    <button type="button" class="os" data-os="win" aria-pressed="false"><svg aria-hidden="true"><use href="#laptop"/></svg><span><b>Windows</b><small>Dell, HP, Lenovo, Surface and others</small></span></button>
   </div>
 
-  <p class="q">Then: how would you like to do it?</p>
+  <p class="q">2. Is Project Brain already in your Claude?</p>
+  <p class="check">Open the Claude app and click <b>Customize</b> (in newer versions: <b>Explore</b>), then <b>Plugins</b>. Look for <b>project-brain</b>.</p>
   <div class="ways">
-   <div class="way best">
-    <p class="tag">Recommended</p>
-    <h3>Let Claude do it for you</h3>
-    <p>Claude downloads everything, sets it up, checks it, and fixes any problem itself. You answer two questions and click <b>Allow</b> when it asks. About 5 minutes.</p>
-    <ol>
-     <li>Open the Claude app and click <b>Code</b> (next to Chat and Cowork).</li>
-     <li>When it asks for a folder, choose <b>Documents</b>.</li>
-     <li>Copy this line, paste it into Claude, and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>:</li>
+   <div class="way best" id="quick">
+    <p class="tag">Yes, I see project-brain</p>
+    <h3>Quick setup: 3 steps</h3>
+    <p>Your company has installed it for you. Nothing to download.</p>
+    <ol class="do">
+     <li><b>Connect your accounts.</b> In Claude click <b>Customize › Connectors</b>. Click <b>Connect</b> on <b>GitHub</b>, sign in and click <b>Authorize</b>. Do the same for <b>Atlassian</b> (Jira and Confluence), <b>Slack</b> and <b>Microsoft 365</b> if your team uses them.</li>
+     <li><b>Check you can see your project on GitHub.</b> Ask your tech lead for read access and for the project's exact name. If your company uses GitHub single sign-on, open <a href="https://github.com/settings/applications">github.com/settings/applications</a>, click <b>Claude</b>, then <b>Grant</b> next to your company.</li>
+     <li><b>Try it.</b> Type your project's name here, then start a new conversation in Claude and paste the line:
+      <input class="find proj-in" id="proj-q" type="text" placeholder="Your project's name, for example: Acme website" autocomplete="off" aria-label="Your project's name">
+      <div class="say"><q>Work on <span class="pname">your project name</span></q><button type="button" class="copy" data-say>Copy</button></div>
+      The first line of the answer should be "Working on:" followed by your project and client.</li>
     </ol>
-    <div class="line"><q id="ask-code">Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md</q><button type="button" class="copy" data-copy="ask-code">Copy</button></div>
-    <ol start="4">
-     <li>Claude explains its plan, then asks before each action. Read each request and click <b>Allow</b>. If anything looks wrong, click <b>Deny</b> and ask it.</li>
-     <li>At the end, Claude tells you the 3 clicks it cannot do for you: adding the plugin, opening the project in Cowork, and connecting accounts. They are steps 3 to 5 below.</li>
-    </ol>
-    <details class="flap"><summary>I don't see a Code tab</summary><div>
-     <p>Your plan or company may not include Claude Code. Use <b>Do it yourself</b>, or paste this into a normal Claude chat and Claude will guide you click by click:</p>
-     <div class="line"><q id="ask-all">Be my Project Brain setup assistant. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md</q><button type="button" class="copy" data-copy="ask-all">Copy</button></div>
-     <p>If Claude says it cannot open links, <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md">download the instructions</a>, drag the file into Claude and say "follow this file".</p>
+    <details class="flap"><summary>It can't find or can't read my project</summary><div>
+     <p>Send your tech lead this page. They need to give your GitHub account access to the project and make sure the Claude app can read it (their steps are at the bottom of this page). If the project name is not recognised, your admin needs to add it to Project Brain's project list.</p>
     </div></details>
    </div>
-   <div class="way">
-    <h3>Do it yourself</h3>
-    <p>Six short steps that name every button to click. Tick each one as you go; this page remembers where you are. About 10 minutes.</p>
-    <ol>
-     <li>Check Claude is ready</li>
-     <li>Download two files</li>
-     <li>Add the plugin to Claude</li>
-     <li>Open the demo project</li>
-     <li>Connect your work accounts</li>
-     <li>Check it works</li>
+   <div class="way" id="full-pick">
+    <p class="tag soft">No, or I'm not sure</p>
+    <h3>Full setup</h3>
+    <p>Add Project Brain yourself, then connect your project. Choose one way:</p>
+    <ol class="do">
+     <li><b>Let Claude do it for you</b> (recommended, about 5 minutes): Claude downloads and sets everything up and fixes problems itself. <a href="#claude-does-it">Start here</a>.</li>
+     <li><b>Do it yourself</b> (about 10 minutes): five steps that name every button to click. <a href="#s1">Start step 1</a>.</li>
     </ol>
-    <a class="go" href="#s1">Start step 1</a>
+    <p class="meta">Before you start, ask your tech lead how your team shares the project: through the <b>GitHub connector</b>, or as a <b>zip file</b> they send you.</p>
    </div>
   </div>
  </div>
 </header>
 
-<main class="band body">
+<section class="band claude" id="claude-does-it">
+ <div class="wrap narrow">
+  <h2>Let Claude do it for you</h2>
+  <p>Claude Code, inside the Claude app, does the work on your computer: it downloads the plugin, sets up your project folder, checks everything, and fixes any problem itself. You answer a few questions and click <b>Allow</b> when it asks.</p>
+  <ol class="do">
+   <li>If your tech lead sent you a project zip file, keep it in your <b>Downloads</b> folder.</li>
+   <li>Open the Claude app and click <b>Code</b> (next to Chat and Cowork).</li>
+   <li>When it asks for a folder, choose <b>Documents</b>.</li>
+   <li>Copy this line, paste it into Claude, and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>:
+    <div class="line"><q id="ask-code">Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md</q><button type="button" class="copy" data-copy="ask-code">Copy</button></div></li>
+   <li>Claude explains its plan, then asks before each action. Read each request and click <b>Allow</b>. If anything looks wrong, click <b>Deny</b> and ask it.</li>
+   <li>At the end, Claude tells you the few clicks it cannot do inside the Claude app (adding the plugin, opening your project, connecting accounts) and waits while you do them.</li>
+  </ol>
+  <details class="flap"><summary>I don't see a Code tab</summary><div>
+   <p>Your plan or company may not include Claude Code. Use the five steps below, or paste this into a normal Claude chat and Claude will guide you click by click:</p>
+   <div class="line"><q id="ask-all">Be my Project Brain setup assistant. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md</q><button type="button" class="copy" data-copy="ask-all">Copy</button></div>
+   <p>If Claude says it cannot open links, <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md">download the instructions</a>, drag the file into Claude and say "follow this file".</p>
+  </div></details>
+ </div>
+</section>
+
+<main class="band body" id="diy">
  <div class="wrap">
   <div id="steps">
+   <h2 class="diy-title">Or do it yourself</h2>
 
    <section class="step" id="s1" data-name="Claude is ready">
     <div class="num">1</div>
@@ -239,101 +265,93 @@ td code{font-size:14px;overflow-wrap:anywhere}
      </ol>
      <details class="flap"><summary>I can't see Cowork</summary><div>
       <p><b>Plan B:</b> quit Claude completely (<span class="mac-only"><kbd>Cmd</kbd> + <kbd>Q</kbd></span><span class="win-only">right-click the Claude icon near the clock, then <b>Quit</b></span>), open it again, and sign out and back in.</p>
-      <p><b>Plan C:</b> your company may not have switched Cowork on yet. Send your Claude admin: "Please switch on Cowork for me so I can use Project Brain."</p>
+      <p><b>Plan C:</b> your company may not have switched Cowork on yet. Send your Claude admin: "Please switch on Cowork for me so I can use Project Brain." If your team uses the GitHub connector, you can carry on without Cowork.</p>
      </div></details>
      <details class="ask" data-step="1"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-1"> Claude is open and I can see Cowork</label>
+     <label class="tick"><input type="checkbox" id="done-1"> Claude is open and up to date</label>
     </div>
    </section>
 
-   <section class="step" id="s2" data-name="Download two files">
+   <section class="step" id="s2" data-name="Add the plugin">
     <div class="num">2</div>
     <div>
-     <h2>Download two files</h2>
-     <p class="meta">1 minute. Click both buttons. The files go into your <b>Downloads</b> folder.</p>
-     <div class="dl">
-      <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip">
-       <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
-       <span class="ft"><b>The plugin</b><span>project-brain-plugin.zip · 165 KB</span><span>Adds Project Brain to Claude</span></span>
-       <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
-       <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
-      </a>
-      <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/Harbourline-website.zip">
-       <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
-       <span class="ft"><b>The demo project</b><span>Harbourline-website.zip · 35 KB</span><span>A sample project to practise on</span></span>
-       <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
-       <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
-      </a>
-     </div>
-     <p class="meta">Clicking a button downloads the file straight away; nothing opens. <span class="mac-only">Your browser may show it in a downloads list at the top right.</span><span class="win-only">Your browser may show it in a downloads bar or list at the top right.</span></p>
-     <p>Leave <b>project-brain-plugin.zip</b> as it is. Do not open or unzip it; Claude needs the zip.</p>
-     <details class="flap mac-only"><summary>On a Mac the plugin became a folder, not a zip</summary><div>
-      <p>Safari unzips some downloads by itself. Download the plugin again using <b>Chrome</b> or <b>Edge</b>.</p>
-      <p>Or in Safari: <b>Safari › Settings › General</b>, untick <b>Open "safe" files after downloading</b>, delete the folder from Downloads, and click the plugin button again.</p>
-     </div></details>
-     <details class="flap"><summary>The download is blocked or does not start</summary><div>
-      <p><b>Plan B:</b> try a different browser (Chrome, Edge, Safari).</p>
-      <p><b>Plan C:</b> ask your tech lead to send you the two files by Teams, Slack or email, and save them in Downloads.</p>
-     </div></details>
-     <details class="ask" data-step="2"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-2"> Both files are in my Downloads folder</label>
-    </div>
-   </section>
-
-   <section class="step" id="s3" data-name="Add the plugin">
-    <div class="num">3</div>
-    <div>
-     <h2>Add the plugin to Claude</h2>
-     <p class="meta">1 minute. Skip this if your admin already installed Project Brain for everyone.</p>
-     <ol class="do">
-      <li>In Claude, click these in order:
-       <div class="path"><b>Cowork</b><s>›</s><b>Customize</b><s>›</s><b>Plugins</b><s>›</s><b>Add</b><s>›</s><b>Upload plugin</b></div>
-       In newer versions <b>Customize</b> is called <b>Explore</b>.</li>
-      <li>A file window opens. Click <b>Downloads</b>, choose <b>project-brain-plugin.zip</b>, then click <b>Open</b>.</li>
-      <li><b>project-brain</b> now appears in your plugin list, switched on.</li>
-      <li>Start a <b>new</b> conversation from now on. Conversations that were already open do not see the plugin.</li>
-     </ol>
-     <details class="flap"><summary>There is no Upload plugin button, or the upload is refused</summary><div>
-      <p>Your company has switched off plugins that people add themselves. That is a company setting, not your mistake.</p>
-      <p><b>Plan B:</b> check whether <b>project-brain</b> is already in the list; your admin may have installed it for everyone.</p>
-      <p><b>Plan C:</b> send your Claude admin: "Please install the Project Brain plugin for me." Carry on with step 4 meanwhile.</p>
-     </div></details>
-     <details class="ask" data-step="3"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-3"> I can see project-brain in my plugins</label>
-    </div>
-   </section>
-
-   <section class="step" id="s4" data-name="Open the project">
-    <div class="num">4</div>
-    <div>
-     <h2>Open the demo project in Claude</h2>
+     <h2>Add the Project Brain plugin</h2>
      <p class="meta">2 minutes</p>
      <ol class="do">
-      <li>Unzip the demo: <span class="mac-only">in <b>Finder › Downloads</b>, double-click <b>Harbourline-website.zip</b>. If you see a <b>Harbourline-website</b> folder already, Safari did it for you.</span><span class="win-only">in <b>File Explorer › Downloads</b>, right-click <b>Harbourline-website.zip</b>, choose <b>Extract All</b>, then click <b>Extract</b>.</span></li>
-      <li>Drag the new <b>Harbourline-website</b> folder into <b>Documents</b> (on the left of the <span class="mac-only">Finder</span><span class="win-only">File Explorer</span> window), so it is not lost when Downloads is cleaned up.</li>
-      <li>In Claude, open <b>Cowork</b> and start a <b>new project</b>. Choose <b>Use an existing folder</b>, then pick:
-       <div class="path"><b>Documents</b><s>›</s><b>Harbourline-website</b></div></li>
-      <li>Name it <b>Harbourline website</b> and click <b>Allow</b> when Claude asks to use the folder.</li>
+      <li>Download the plugin. The file goes into your <b>Downloads</b> folder; nothing opens.
+       <div class="dl">
+        <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip">
+         <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
+         <span class="ft"><b>Project Brain plugin</b><span>project-brain-plugin.zip · 165 KB</span><span>Adds Project Brain to Claude</span></span>
+         <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
+         <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
+        </a>
+       </div>
+       Leave it as a zip. Do not open or unzip it.</li>
+      <li>In Claude, click these in order:
+       <div class="path"><b>Customize</b><s>›</s><b>Plugins</b><s>›</s><b>Add</b><s>›</s><b>Upload plugin</b></div>
+       In newer versions <b>Customize</b> is called <b>Explore</b>.</li>
+      <li>A file window opens. Click <b>Downloads</b>, choose <b>project-brain-plugin.zip</b>, then click <b>Open</b>.</li>
+      <li><b>project-brain</b> now appears in your plugin list. From now on, start <b>new</b> conversations; ones that were already open do not see the plugin.</li>
      </ol>
-     <details class="flap"><summary>Using your real project instead of the demo</summary><div>
-      <p>Your tech lead tells you which of these your project uses:</p>
-      <p><b>A zip file:</b> exactly like the demo. Unzip it, move the folder to Documents, open it in Cowork. When the tech lead says the knowledge changed, ask for a fresh zip.</p>
-      <p><b>GitHub connector:</b> in Claude click <b>Customize › Connectors › GitHub › Connect</b>, sign in and click <b>Authorize</b>. It only finds your project after your tech lead has done their two steps at the bottom of this page.</p>
-      <p><b>GitHub Desktop:</b> install it from <a href="https://desktop.github.com">desktop.github.com</a>, sign in, click <b>File › Clone repository</b>, pick the project, set the local path to Documents, and click <b>Clone</b>. Open that folder in Cowork. Update it weekly with <b>Fetch origin</b>, then <b>Pull origin</b>.</p>
+     <details class="flap mac-only"><summary>On a Mac the download became a folder, not a zip</summary><div>
+      <p>Safari unzips some downloads by itself. Download it again using <b>Chrome</b> or <b>Edge</b>, or in Safari open <b>Settings › General</b>, untick <b>Open "safe" files after downloading</b>, delete the folder from Downloads, and download again.</p>
      </div></details>
-     <details class="flap"><summary>I picked a folder but Claude cannot find the project</summary><div>
-      <p>Pick the <b>Harbourline-website</b> folder itself, not a folder above or inside it. The right folder contains a folder called <b>docs</b>.</p>
+     <details class="flap"><summary>The download is blocked, or there is no Upload plugin button</summary><div>
+      <p><b>Download blocked:</b> try another browser, or ask your tech lead to send you the file by Teams, Slack or email.</p>
+      <p><b>No Upload plugin button, or the upload is refused:</b> your company has switched off plugins that people add themselves. Send your Claude admin: "Please install the Project Brain plugin for me." Once they have, use the quick setup at the top of this page.</p>
      </div></details>
-     <details class="ask" data-step="4"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-4"> The project is open in Cowork</label>
+     <details class="ask" data-step="2"><summary>Ask Claude to help with this step</summary></details>
+     <label class="tick"><input type="checkbox" id="done-2"> I can see project-brain in my plugins</label>
     </div>
    </section>
 
-   <section class="step" id="s5" data-name="Connect accounts">
-    <div class="num">5</div>
+   <section class="step" id="s3" data-name="Connect your project">
+    <div class="num">3</div>
+    <div>
+     <h2>Connect your project</h2>
+     <p class="meta">2 minutes. Your tech lead tells you which of these your team uses.</p>
+     <div class="tabs" role="tablist" aria-label="How your team shares the project">
+      <button type="button" role="tab" id="tab-gh" aria-controls="p-gh">GitHub connector</button>
+      <button type="button" role="tab" id="tab-zip" aria-controls="p-zip">A zip from my tech lead</button>
+      <button type="button" role="tab" id="tab-desk" aria-controls="p-desk">GitHub Desktop</button>
+     </div>
+     <div class="pane" id="p-gh" role="tabpanel" aria-labelledby="tab-gh">
+      <p>Always up to date, nothing to download.</p>
+      <ol class="do">
+       <li>In Claude click <b>Customize › Connectors</b>, then <b>Connect</b> on <b>GitHub</b>. Sign in with the GitHub account your tech lead gave access to, and click <b>Authorize</b>.</li>
+       <li>If your company uses GitHub single sign-on: open <a href="https://github.com/settings/applications">github.com/settings/applications</a>, click <b>Claude</b>, then <b>Grant</b> next to your company.</li>
+       <li>That's it. Claude finds the project by its name when you say "Work on" and the name.</li>
+      </ol>
+     </div>
+     <div class="pane" id="p-zip" role="tabpanel" aria-labelledby="tab-zip" hidden>
+      <ol class="do">
+       <li>Save the zip from your tech lead in <b>Downloads</b>, then unzip it: <span class="mac-only">double-click it.</span><span class="win-only">right-click it, choose <b>Extract All</b>, then click <b>Extract</b>.</span></li>
+       <li>Drag the new folder into <b>Documents</b>, so it is not lost when Downloads is cleaned up.</li>
+       <li>In Claude, open <b>Cowork</b>, start a <b>new project</b>, choose <b>Use an existing folder</b>, and pick that folder in Documents. Pick the folder that contains a folder called <b>docs</b>. Click <b>Allow</b> when asked.</li>
+       <li>Use this Cowork project whenever you work on that project.</li>
+      </ol>
+      <p class="note">A zip is a snapshot. When your tech lead says the knowledge changed, ask for a fresh zip. Never edit these files yourself; to add knowledge, ask Claude to "capture" it.</p>
+     </div>
+     <div class="pane" id="p-desk" role="tabpanel" aria-labelledby="tab-desk" hidden>
+      <p>For people with GitHub access whose connector will not work. GitHub Desktop is GitHub's free app, with buttons instead of commands. It is an app install: about 420 MB, from desktop.github.com; remove it later like any other app.</p>
+      <ol class="do">
+       <li>Download it from <a href="https://desktop.github.com">desktop.github.com</a>, install it, and choose <b>Sign in to GitHub.com</b>.</li>
+       <li>Click <b>File › Clone repository</b>, pick the project, set the local path to <b>Documents</b>, and click <b>Clone</b>.</li>
+       <li>In Cowork, start a new project, choose <b>Use an existing folder</b>, and pick the folder you just cloned.</li>
+      </ol>
+      <p class="note">To update: in GitHub Desktop click <b>Fetch origin</b>, then <b>Pull origin</b>. Do it every Monday.</p>
+     </div>
+     <details class="ask" data-step="3"><summary>Ask Claude to help with this step</summary></details>
+     <label class="tick"><input type="checkbox" id="done-3"> My project is connected</label>
+    </div>
+   </section>
+
+   <section class="step" id="s4" data-name="Connect accounts">
+    <div class="num">4</div>
     <div>
      <h2>Connect your work accounts</h2>
-     <p class="meta">3 minutes. Optional for the demo, needed for real projects so Claude can check live Jira status and post updates when you ask.</p>
+     <p class="meta">3 minutes. So Claude can check live Jira status and post updates when you ask.</p>
      <ol class="do">
       <li>In Claude, click:
        <div class="path"><b>Customize</b><s>›</s><b>Connectors</b></div></li>
@@ -344,28 +362,30 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <details class="flap"><summary>A connector is missing from the list</summary><div>
       <p>Your Claude admin has not switched it on yet. Send them its name. Everything else still works without it.</p>
      </div></details>
-     <details class="ask" data-step="5"><summary>Ask Claude to help with this step</summary></details>
-     <label class="tick"><input type="checkbox" id="done-5"> My accounts are connected, or I'm skipping for now</label>
+     <details class="ask" data-step="4"><summary>Ask Claude to help with this step</summary></details>
+     <label class="tick"><input type="checkbox" id="done-4"> My accounts are connected</label>
     </div>
    </section>
 
-   <section class="step" id="s6" data-name="Check it works">
-    <div class="num">6</div>
+   <section class="step" id="s5" data-name="Check it works">
+    <div class="num">5</div>
     <div>
      <h2>Check it works</h2>
-     <p class="meta">2 minutes. In your Harbourline website Cowork project, start a new conversation and send these one at a time.</p>
-     <div class="say"><q>Work on Harbourline website</q><button type="button" class="copy" data-say>Copy</button></div>
-     <p class="meta">Expect the first line "Working on: Harbourline website (Harbourline)" and a short summary.</p>
-     <div class="say"><q>Why is video autoplay turned off?</q><button type="button" class="copy" data-say>Copy</button></div>
-     <p class="meta">Expect an answer that names decision 0019, which replaced decision 0007.</p>
-     <div class="say"><q>Who is the CEO of Harbourline?</q><button type="button" class="copy" data-say>Copy</button></div>
-     <p class="meta">Expect exactly "Not in the project brain yet." That shows it does not guess.</p>
+     <p class="meta">2 minutes. Start a new conversation (in your project's Cowork project if you used a zip or GitHub Desktop) and send these one at a time.</p>
+     <label class="pn" for="proj">Your project's name, as your tech lead gave it</label>
+     <input class="find proj-in" id="proj" type="text" placeholder="For example: Acme website" autocomplete="off">
+     <div class="say"><q>Work on <span class="pname">your project name</span></q><button type="button" class="copy" data-say>Copy</button></div>
+     <p class="meta">Expect the first line "Working on:" with your project and client, then a short summary.</p>
+     <div class="say"><q>What are the open risks?</q><button type="button" class="copy" data-say>Copy</button></div>
+     <p class="meta">Expect a list with its sources named, such as the project's risk log.</p>
+     <div class="say"><q>What is our plan for the year 2040?</q><button type="button" class="copy" data-say>Copy</button></div>
+     <p class="meta">Expect "Not in the project brain yet." That shows it does not make things up.</p>
      <details class="flap"><summary>It answered something else</summary><div>
-      <p>No "Working on:" line: the plugin is not on. Check step 3, then start a new conversation.</p>
-      <p>"I can't find that project": the Cowork project uses the wrong folder. Check step 4.</p>
+      <p>No "Working on:" line: the plugin is not on. Check step 2, then start a new conversation.</p>
+      <p>"I can't find that project": check the name with your tech lead. With a zip, check the Cowork project uses the folder that contains <b>docs</b>.</p>
      </div></details>
-     <details class="ask" data-step="6"><summary>Ask Claude to check your setup</summary></details>
-     <label class="tick"><input type="checkbox" id="done-6"> All three answers looked right</label>
+     <details class="ask" data-step="5"><summary>Ask Claude to check your setup</summary></details>
+     <label class="tick"><input type="checkbox" id="done-5"> All three answers looked right</label>
     </div>
    </section>
 
@@ -390,13 +410,13 @@ td code{font-size:14px;overflow-wrap:anywhere}
 <section class="band alt" id="daily">
  <div class="wrap narrow">
   <h2>Everyday prompts</h2>
-  <p>Start a new conversation in your project's Cowork project. One project per conversation.</p>
+  <p>Start a new conversation for each project. One project per conversation.</p>
   <div class="daily">
-   <div class="say"><q>Work on Harbourline website</q><button type="button" class="copy" data-say>Copy</button></div>
+   <div class="say"><q>Work on <span class="pname">your project name</span></q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>Catch me up on the last two weeks</q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>What has the client approved this month?</q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>What is blocking the release?</q><button type="button" class="copy" data-say>Copy</button></div>
-   <div class="say"><q>Explain the Hero banner in plain words</q><button type="button" class="copy" data-say>Copy</button></div>
+   <div class="say"><q>Explain the header component in plain words</q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>Onboard me to this project, I'm the new BA</q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>Capture these meeting notes</q><button type="button" class="copy" data-say>Copy</button></div>
    <div class="say"><q>Draft this week's status report</q><button type="button" class="copy" data-say>Copy</button></div>
@@ -408,7 +428,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
 <section class="band" id="mac-win">
  <div class="wrap narrow">
   <h2>Mac and Windows: what is different</h2>
-  <p>Inside Claude everything is the same: the same Cowork, menus, plugin and prompts. Only these differ, and the switch at the top changes them for you.</p>
+  <p>Inside Claude everything is the same: the same menus, plugin and prompts. Only these differ, and the switch at the top changes them for you.</p>
   <div class="tbl"><table>
    <thead><tr><th>What</th><th>Mac</th><th>Windows</th></tr></thead>
    <tbody>
@@ -432,7 +452,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
    <thead><tr><th>Tool</th><th>What it is for</th><th>Size</th><th>How to remove it</th></tr></thead>
    <tbody>
     <tr><td><b>Git</b></td><td>Version control; needed for any GitHub work</td><td><span class="mac-only">about 2.5 GB (Apple developer tools)</span><span class="win-only">about 400 MB</span></td><td><span class="mac-only">Terminal: <code>sudo rm -rf /Library/Developer/CommandLineTools</code>, or <code>brew uninstall git</code></span><span class="win-only">Settings › Apps › Installed apps › Git › Uninstall</span></td></tr>
-    <tr><td><b>GitHub CLI</b> (gh)<b></b></td><td>Pull requests and issues from the terminal</td><td>about 40 MB</td><td><span class="mac-only">Delete <code>~/.local/bin/gh</code>, or <code>brew uninstall gh</code></span><span class="win-only">Installed apps › GitHub CLI, or delete the <code>Programs\gh</code> folder</span></td></tr>
+    <tr><td><b>GitHub CLI</b> (gh)</td><td>Pull requests and issues from the terminal</td><td>about 40 MB</td><td><span class="mac-only">Delete <code>~/.local/bin/gh</code>, or <code>brew uninstall gh</code></span><span class="win-only">Installed apps › GitHub CLI, or delete the <code>Programs\gh</code> folder</span></td></tr>
     <tr><td><b>Node.js LTS</b></td><td>Runs JavaScript tools and the brain checker</td><td><span class="mac-only">about 200 MB</span><span class="win-only">about 110 MB</span></td><td><span class="mac-only">Delete the <code>~/.local/node</code> folder</span><span class="win-only">Installed apps › Node.js, or delete the <code>Programs\nodejs</code> folder</span></td></tr>
     <tr><td><b>Vercel CLI</b></td><td>Deploy websites to Vercel; adds Node.js</td><td>about 180 MB</td><td><code>npm uninstall -g vercel</code></td></tr>
     <tr><td><b>Claude Code</b></td><td>Claude in the terminal; runs Project Brain setup and ingest</td><td>about 300 MB</td><td><span class="mac-only">Delete <code>~/.local/bin/claude</code> and <code>~/.local/share/claude</code></span><span class="win-only">Delete <code>.local\bin\claude.exe</code> and <code>.local\share\claude</code> in your user folder</span></td></tr>
@@ -454,11 +474,6 @@ td code{font-size:14px;overflow-wrap:anywhere}
   <p>Afterwards open a <b>new</b> <span class="mac-only">Terminal</span><span class="win-only">PowerShell</span> window and sign in:</p>
   <div class="cmd"><pre id="cmd-signin">gh auth login
 claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</button></div>
-
-  <h3>Prefer one command for everything?</h3>
-  <p>The same command without the developer tools part also downloads the plugin and the demo into <b>Documents › Project Brain</b>. It asks what to set up; choose 1 for Project Brain only. It first tells you exactly what it will do (download about 1.5 MB, create that folder, install no apps) and waits for you to press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>.</p>
-  <div class="mac-only"><div class="cmd"><pre id="cmd-mac">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)"</pre><button type="button" class="copy" data-copy="cmd-mac">Copy</button></div></div>
-  <div class="win-only"><div class="cmd"><pre id="cmd-win">[Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')</pre><button type="button" class="copy" data-copy="cmd-win">Copy</button></div></div>
  </div>
 </section>
 
@@ -466,42 +481,45 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  <div class="wrap narrow">
   <h2>Something went wrong</h2>
   <label for="find" class="meta">Type a word from the message you see</label>
-  <input class="find" id="find" type="search" placeholder="For example: folder, plugin, GitHub, Cowork" autocomplete="off">
+  <input class="find" id="find" type="search" placeholder="For example: plugin, GitHub, folder, Cowork" autocomplete="off">
   <div class="qa" id="qa">
    <details><summary>Mac: the plugin download became a folder</summary><div><p>Safari unzipped it. Download it again with Chrome or Edge, or turn off <b>Open "safe" files after downloading</b> in Safari's Settings, General, then download again.</p></div></details>
-   <details><summary>The download button does nothing, or the file is blocked</summary><div><p>Try another browser. If your company blocks GitHub downloads, ask your tech lead to send the two files.</p></div></details>
-   <details><summary>No Upload plugin button, or the plugin upload is refused</summary><div><p>Your company has switched off self-added plugins. Ask your Claude admin to install Project Brain for you.</p></div></details>
-   <details><summary>No Cowork in the sidebar</summary><div><p>Update Claude and sign in again. Still missing: ask your Claude admin to switch Cowork on.</p></div></details>
+   <details><summary>The download button does nothing, or the file is blocked</summary><div><p>Try another browser. If your company blocks GitHub downloads, ask your tech lead to send you the plugin file.</p></div></details>
+   <details><summary>No Upload plugin button, or the plugin upload is refused</summary><div><p>Your company has switched off self-added plugins. Ask your Claude admin to install Project Brain for you, then use the quick setup.</p></div></details>
+   <details><summary>No Cowork in the sidebar</summary><div><p>Update Claude and sign in again. Still missing: ask your Claude admin to switch Cowork on. With the GitHub connector you can use Project Brain without Cowork.</p></div></details>
    <details><summary>No "Use an existing folder" option</summary><div><p>Your Claude app is out of date. Update it (step 1) and try again.</p></div></details>
-   <details><summary>Claude says "I can't find that project"</summary><div><p>The Cowork project uses the wrong folder. Pick the project's own folder, the one with a <b>docs</b> folder inside.</p></div></details>
-   <details><summary>Claude answers but without "Working on:" at the top</summary><div><p>The plugin is not on. Check step 3, then start a new conversation.</p></div></details>
-   <details><summary>The GitHub connector connects but finds no project</summary><div><p>The project is private. Your tech lead must give your GitHub account access and also give the Claude app access to that project. Send them this page; their steps are at the bottom. Meanwhile use a zip of the project.</p></div></details>
+   <details><summary>Claude says "I can't find that project"</summary><div><p>Check the exact name with your tech lead. With the connector, your admin may need to add the project to Project Brain's list. With a zip, the Cowork project must use the folder that has a <b>docs</b> folder inside.</p></div></details>
+   <details><summary>Claude answers but without "Working on:" at the top</summary><div><p>The plugin is not on. Check it is in Customize › Plugins, then start a new conversation.</p></div></details>
+   <details><summary>The GitHub connector connects but finds no project</summary><div><p>The project is private. Your tech lead must give your GitHub account access and also give the Claude app access to that project. Send them this page; their steps are at the bottom.</p></div></details>
    <details><summary>Claude says it cannot open the setup link</summary><div><p>Download the <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md">setup instructions file</a>, drag it into the conversation, and say "follow this file".</p></div></details>
-   <details><summary>The answers look out of date</summary><div><p>Your project folder is a snapshot. Ask your tech lead for a fresh zip, or click Fetch and Pull in GitHub Desktop.</p></div></details>
+   <details><summary>The answers look out of date</summary><div><p>With a zip, your folder is a snapshot: ask your tech lead for a fresh one. With GitHub Desktop, click Fetch and Pull. The connector is always current; tell your tech lead the knowledge needs updating.</p></div></details>
    <details><summary>Claude mentions a different client's project</summary><div><p>Say "wrong project", start a new conversation, and tell your delivery manager.</p></div></details>
    <details><summary>Developer tools: "command not found" or "is not recognized"</summary><div><p>Open a new Terminal or PowerShell window. New tools are only found by windows opened after the install.</p></div></details>
    <details><summary>Developer tools: Windows asks "Do you want to allow this app to make changes?"</summary><div><p>That is the Windows admin prompt. Click <b>Yes</b> if you can; if you cannot, click <b>No</b> and the tool installs just for you instead.</p></div></details>
   </div>
-  <p class="empty" id="empty">No match. Use "Let Claude guide you" at the top, or send a screenshot to your tech lead.</p>
+  <p class="empty" id="empty">No match. Use "Ask Claude to help with this step", or send a screenshot to your tech lead.</p>
  </div>
 </section>
 
 <section class="band alt" id="tech-lead">
  <div class="wrap narrow">
-  <h2>For the tech lead</h2>
-  <h3 style="margin-top:12px">The download files update themselves</h3>
-  <p>The plugin and demo buttons link to the <b>setup</b> release of the plugin repo. A GitHub workflow rebuilds them whenever the plugin, the demo or the setup instructions change on main, so the links on this page never change.</p>
+  <h2>For admins and tech leads</h2>
+  <h3 style="margin-top:12px">Make it a 3-step setup for everyone</h3>
+  <p>A Claude admin can install Project Brain for the whole company, so people only need the quick setup: sync the plugin repo as an organisation marketplace, set <b>project-brain</b> to <b>Required</b>, switch on the GitHub, Atlassian and Slack connectors, and add each project to the project list. The full steps are in the plugin repo's README, section 6.</p>
 
-  <h3>Give someone your real project</h3>
-  <p><b>As a zip:</b> on the project's GitHub page click <b>Code › Download ZIP</b>, rename it to the project's name, and send it. They follow step 4 with it.</p>
+  <h3>Give someone your project</h3>
   <p><b>Through the GitHub connector</b>, both of these, for a private repo:</p>
   <ol class="do">
    <li>Give their GitHub account access. Organisation repo: a team with <b>Read</b>. Personal repo: <b>Settings › Collaborators › Add people</b>.</li>
    <li>Give the Claude app access to the repo; only the owner can. Personal repo: <a href="https://github.com/settings/installations">github.com/settings/installations</a> › <b>Claude</b> › <b>Configure</b> › <b>Repository access</b>. Organisation repo: an organisation owner does the same, and approves the Claude app if third-party access is restricted.</li>
   </ol>
+  <p><b>As a zip:</b> on the project's GitHub page click <b>Code › Download ZIP</b>, rename it to the project's name, and send it.</p>
+
+  <h3>The plugin download updates itself</h3>
+  <p>The download button links to the <b>setup</b> release of the plugin repo. A GitHub workflow rebuilds it whenever the plugin or the setup instructions change on main, so the link never changes.</p>
 
   <h3>"I forked the repo and can't make it private"</h3>
-  <p>A fork of a public repo is always public. Nobody using Project Brain needs a fork. For a private company copy, import instead: open <a href="https://github.com/new/import">github.com/new/import</a>, paste the address below, choose <b>Private</b>, and click <b>Begin import</b>. Then update the repo address in the setup scripts, <code>setup/CLAUDE-SETUP.md</code> and this page.</p>
+  <p>A fork of a public repo is always public. Nobody using Project Brain needs a fork. For a private company copy, import instead: open <a href="https://github.com/new/import">github.com/new/import</a>, paste the address below, choose <b>Private</b>, and click <b>Begin import</b>. Then update the repo address in the setup scripts, both files in <code>setup/</code> and this page.</p>
   <div class="cmd"><pre id="cmd-import">https://github.com/mikulgohil/claude-project-brain.git</pre><button type="button" class="copy" data-copy="cmd-import">Copy</button></div>
  </div>
 </section>
@@ -510,9 +528,9 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  <div class="wrap narrow">
   <h2>Words you will see</h2>
   <dl class="words">
-   <div><dt>Cowork</dt><dd>The part of Claude that works with files and folders on your computer.</dd></div>
    <div><dt>Plugin</dt><dd>An add-on that teaches Claude a new job. Project Brain is one plugin.</dd></div>
-   <div><dt>Connector</dt><dd>A sign-in that lets Claude read one of your work tools, such as Jira or Slack, as you.</dd></div>
+   <div><dt>Connector</dt><dd>A sign-in that lets Claude read one of your work tools, such as GitHub, Jira or Slack, as you.</dd></div>
+   <div><dt>Cowork</dt><dd>The part of Claude that works with files and folders on your computer.</dd></div>
    <div><dt>Project brain</dt><dd>The project's shared notes: decisions, rules, risks, approvals and how each part works.</dd></div>
    <div><dt>Zip file</dt><dd>Many files packed into one, so they are easy to download or send.</dd></div>
    <div><dt>Capture</dt><dd>Asking Claude to record new knowledge. Your tech lead approves it before it is added.</dd></div>
@@ -520,15 +538,16 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  </div>
 </section>
 
-<footer class="band foot"><div class="wrap">Menu names follow Claude's help centre in December 2026; if a button is named slightly differently, look for the nearest match. The demo project contains only invented sample data.</div></footer>
+<footer class="band foot"><div class="wrap">Menu names follow Claude's help centre in December 2026; if a button is named slightly differently, look for the nearest match.</div></footer>
 
 <script>
 {
- const KEY = 'pb-setup-v2';
+ const KEY = 'pb-setup-v3';
  const RAW = 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md';
- let state = { os: null, picked: false, done: [] };
+ let state = { os: null, picked: false, done: [], project: '' };
  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
  if (!Array.isArray(state.done)) state.done = [];
+ if (typeof state.project !== 'string') state.project = '';
  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
 
  const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.userAgent || '';
@@ -541,8 +560,8 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
 
  document.querySelectorAll('details.ask').forEach(d => {
   const n = d.dataset.step;
-  const text = n === '6'
-   ? 'Be my Project Brain setup assistant and check my setup (step 6). Read and follow the instructions at ' + RAW
+  const text = n === '5'
+   ? 'Be my Project Brain setup assistant and check my setup (step 5). Read and follow the instructions at ' + RAW
    : 'Be my Project Brain setup assistant and help me with step ' + n + '. Read and follow the instructions at ' + RAW;
   d.insertAdjacentHTML('beforeend', '<div class="line"><q id="ask-' + n + '"></q><button type="button" class="copy" data-copy="ask-' + n + '">Copy</button></div><p class="meta">Paste it into a new Claude conversation. Add a screenshot if something looks wrong.</p>');
   document.getElementById('ask-' + n).textContent = text;
@@ -552,11 +571,22 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
   state.os = os;
   if (picked) state.picked = true;
   document.body.dataset.os = os;
-  document.querySelectorAll('[data-os]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.os === os)); });
+  document.querySelectorAll('button[data-os]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.os === os)));
   document.getElementById('unsure').hidden = state.picked;
   save();
  };
  document.querySelectorAll('button[data-os]').forEach(b => b.addEventListener('click', () => setOS(b.dataset.os, true)));
+
+ const projInputs = [...document.querySelectorAll('.proj-in')];
+ const setProject = v => {
+  state.project = v;
+  document.querySelectorAll('.pname').forEach(el => { el.textContent = v.trim() || 'your project name'; });
+  save();
+ };
+ projInputs.forEach(inp => {
+  inp.value = state.project;
+  inp.addEventListener('input', () => { projInputs.forEach(o => { if (o !== inp) o.value = inp.value; }); setProject(inp.value); });
+ });
 
  const render = () => {
   let n = 0;
@@ -596,8 +626,21 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
   if (!b) return;
   copy(b, b.hasAttribute('data-copy') ? document.getElementById(b.dataset.copy) : b.parentElement.querySelector('q'));
  });
-
  document.querySelectorAll('a.file').forEach(a => a.addEventListener('click', () => { const g = a.querySelector('.got'); if (g) g.hidden = false; }));
+
+ document.querySelectorAll('[role=tablist]').forEach(list => {
+  const tabs = [...list.querySelectorAll('[role=tab]')];
+  const pick = t => tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
+  tabs.forEach((t, i) => {
+   t.addEventListener('click', () => pick(t));
+   t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+   });
+  });
+  pick(tabs[0]);
+ });
 
  const find = document.getElementById('find');
  const items = [...document.querySelectorAll('#qa details')];
@@ -613,6 +656,7 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  });
 
  setOS(state.os, false);
+ setProject(state.project);
  render();
 }
 </script>

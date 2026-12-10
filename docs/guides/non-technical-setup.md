@@ -6,6 +6,11 @@ Follow the parts in order; each part has a plan B and a plan C if plan A does no
 
 ## The quickest way (start here)
 
+**If your company already installed Project Brain** (you see **project-brain** under Customize, then Plugins), there is nothing to download.
+Connect GitHub (plus Atlassian and Slack if used) under Customize, Connectors; get read access to the project from your tech lead; then say "Work on <project name>".
+The setup page shows this as the 3-step quick setup.
+Everything below is for when it is not installed yet.
+
 Open the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT
 It starts with "which computer are you using?" and keeps that choice in a bar at the top, so every instruction matches.
 
@@ -19,7 +24,7 @@ Set up Project Brain on this computer. Read and follow the instructions at https
 
   Claude Code follows [setup/CLAUDE-CODE-SETUP.md](../../setup/CLAUDE-CODE-SETUP.md): it explains its plan, asks before each action, downloads and checks the files, fixes errors itself, installs developer tools only if asked (per user, never with a password), keeps the `What was installed.txt` record, and then guides the three clicks it cannot do (Upload plugin, Cowork folder, connectors).
   Claude Code is included in Pro, Max, Team (Standard and Premium seats) and Enterprise per Anthropic's help centre; without a Code tab use one of the two ways below.
-- **Follow six click-only steps.** Step 2 has two download buttons: the plugin (`project-brain-plugin.zip`) and the demo project (`Harbourline-website.zip`). No Terminal, no scripts.
+- **Follow five click-only steps.** Step 2 has one download button, the plugin (`project-brain-plugin.zip`). No Terminal, no scripts.
 - **Let Claude guide you.** Paste this one line into a new Claude conversation:
 
 ```text
@@ -30,7 +35,7 @@ Claude reads [setup/CLAUDE-SETUP.md](../../setup/CLAUDE-SETUP.md), asks Mac or W
 If Claude cannot open links, download `project-brain-setup-assistant.md` from the setup release, drag it into Claude and say "follow this file".
 
 The download files live on the `setup` release of this repo: `https://github.com/mikulgohil/claude-project-brain/releases/download/setup/<file>`.
-The `setup-assets` workflow rebuilds them with `scripts/build-setup-assets.sh` whenever the plugin, the demo or `setup/` changes on main, so the links never change.
+The `setup-assets` workflow rebuilds them with `scripts/build-setup-assets.sh` whenever the plugin or `setup/` changes on main, so the links never change.
 
 The rest of this guide is the reference behind that page: the script-based install, every fallback, developer tools, and the tech lead's side.
 
@@ -121,10 +126,7 @@ If your admin set Project Brain to **Required**, there is nothing to do.
 Check: in Cowork click **Customize** (or **Explore**) **> Plugins**, and look for **project-brain**.
 
 **Plan B0: let Claude do it (no Terminal).**
-Make an empty `Documents/Project Brain` folder, open it in Cowork with **Use an existing folder**, and paste the "set it up for me" prompt from the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT).
-Claude downloads the repo, builds `project-brain-plugin.zip` and copies the demo brain into the folder.
-It needs Cowork network egress to reach GitHub, which admins can switch off; if Claude reports no internet access, use plan B.
-The page also has prompts for "guide me", "fix my problem" and "check my setup".
+In the Claude app's **Code** tab, choose the **Documents** folder and paste the one line from "The quickest way" above; Claude Code downloads the plugin, sets up the project folder from a zip if there is one, and guides the remaining clicks.
 
 **Plan B: run the setup script (recommended when plan A is not done yet).**
 It downloads the plugin, builds the file Claude needs, and optionally puts a project brain on your computer (part 3).
@@ -195,7 +197,7 @@ They can be mixed: one project through the connector, another as a folder.
 1. In Claude: **Customize** (or **Settings**) **> Connectors**, find **GitHub**, click **Connect**.
 2. Sign in to GitHub with the account the tech lead gave access to, and click **Authorize**.
 3. If your company uses GitHub single sign-on: go to `https://github.com/settings/applications`, open **Claude**, and click **Grant** next to your company organisation.
-4. Start a new conversation and say "Work on Harbourline website" (or your project's name).
+4. Start a new conversation and say "Work on <project name>", using the name your tech lead gave you.
 
 If it says it cannot read the repo, go through "Connector still does not work" under Troubleshooting, then switch to option 2 or 3.
 
@@ -218,13 +220,9 @@ Captures still go to the Jira brain inbox for the tech lead to approve, exactly 
 
 ### Option 3: a zip folder (no GitHub at all)
 
-**For the demo project**: run the setup script (part 2, plan B) and type **1**.
-It puts the sample Harbourline brain in `Documents/Project Brain/Harbourline website`.
-
-**For a real project**:
 1. The tech lead opens the project repo on github.com, clicks **Code > Download ZIP**, and sends you the zip.
    Rename it to the project name first, for example `Acme website.zip`, so the folder gets a clear name.
-2. Run the setup script and type **2**, then drag the zip into the window and press Return.
+2. Run the setup script; when it asks how your tech lead shares the project, type **1** (a zip file), then drag the zip into the window and press Return.
    Without the script: double-click the zip to unpack it and move the folder into `Documents/Project Brain`.
 3. In Claude, click **Cowork**, create a new project, choose **Use an existing folder**, and pick that folder.
 4. Say "Work on <project name>".
@@ -251,12 +249,11 @@ If a connector is not in the list, your Claude admin has not enabled it yet.
 
 | Say | Expect |
 |---|---|
-| "Work on Harbourline website" | First line "Working on: Harbourline website (Harbourline)" and a three-line summary |
-| "Why is video autoplay turned off?" | An answer citing decision 0019, which replaced 0007 |
-| "What are the open risks?" | A list citing `delivery/raid-log.md` |
-| "Who is the CEO of Harbourline?" | "Not in the project brain yet." |
+| "Work on <project name>" | First line "Working on:" with the project and client, then a short summary |
+| "What are the open risks?" | A list that names its sources, such as `delivery/raid-log.md` |
+| "What is our plan for the year 2040?" | "Not in the project brain yet." |
 
-If all four behave like this, you are set up.
+If all three behave like this, you are set up.
 Then read [QUICKSTART.md](../../QUICKSTART.md) for everyday use.
 
 ---
@@ -322,7 +319,7 @@ For anyone who wants to check before running them: [`setup/mac/install-project-b
 1. Check the Claude app is installed; if not, open the download page and wait.
 2. Download this repo as a zip from GitHub (no git needed).
 3. Package `plugins/project-brain` (without its test suite) as `Documents/Project Brain/project-brain-plugin.zip`.
-4. Optionally copy the demo brain, or unpack a brain zip you were sent, into `Documents/Project Brain/<name>`.
+4. Optionally unpack a project zip from your tech lead into `Documents/Project Brain/<name>`.
    A folder that already exists is renamed with the date, never deleted.
 5. Write `START HERE.txt` with the next steps, open the folder, and open Claude.
 

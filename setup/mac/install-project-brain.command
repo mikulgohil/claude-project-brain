@@ -91,7 +91,7 @@ setup_brain() {
   step "What this part does"
   say "  - Downloads Project Brain from GitHub (github.com/$REPO), about 1.5 MB." \
       "  - Creates the folder: $BRAIN_HOME" \
-      "    and puts the plugin file there, plus a project folder if you choose one." \
+      "    and puts the plugin file there, plus your project's folder if you have a zip from your tech lead." \
       "  - Installs no apps, asks for no password, and changes no settings." \
       "  - To remove it later: drag the Project Brain folder in Documents to the Bin."
   ask "Press Return to continue, or type n and press Return to stop:"
@@ -132,19 +132,13 @@ setup_brain() {
          "  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin)." \
          "  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove."
 
-  step "Which project brain do you want on this computer?"
-  printf '  1  The demo project (Harbourline website, sample data, good for trying it out)\n'
-  printf '  2  A brain zip file my tech lead sent me\n'
-  printf '  3  None, I use the GitHub connector\n'
-  ask "Type 1, 2 or 3 and press Return:"
+  step "How does your tech lead share your project?"
+  printf '  1  They sent me a zip file of the project\n'
+  printf '  2  Through the GitHub connector (nothing to download)\n'
+  ask "Type 1 or 2 and press Return:"
   local brain_dir="" zip_path root name
   case "$REPLY" in
     1)
-      brain_dir="$BRAIN_HOME/Harbourline website"
-      move_aside "$brain_dir"
-      cp -R "$SRC/demo/harbourline-website" "$brain_dir" || fail "Could not copy the demo brain."
-      ;;
-    2)
       printf 'Drag the zip file from Finder into this window, then press Return.\n'
       ask ">"
       # Terminal escapes spaces when a file is dropped; also strip quotes and trailing spaces.
@@ -189,7 +183,7 @@ C. Connect your work accounts (once)
    Customize (or Settings) > Connectors > Connect: Atlassian (Jira and Confluence), Slack, Microsoft 365.
 
 D. Say: "Work on <project name>"
-   The demo project is called "Harbourline website".
+   Use the project name your tech lead gave you.
 
 To update later, run the setup again. Your old folder is kept with a date in its name.
 Full guide: https://github.com/$REPO/blob/$BRANCH/docs/guides/non-technical-setup.md

@@ -3,13 +3,9 @@
 You do not need GitHub skills for this.
 You talk to Claude; Claude looks things up and records knowledge for you.
 
-## Try it first
-
-Before your own project is set up, make sure you can see the demo repo (`project-brain-demo`) and say "Work on Harbourline website". Everything in it is sample data.
-
 ## One-time setup (about 2 minutes)
 
-New computer, or the GitHub connector will not connect? Open the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): download two files and click through six steps, or paste one line and let Claude guide you. Reference: [the full setup guide](docs/guides/non-technical-setup.md).
+Project Brain not in your Claude yet, or the GitHub connector will not connect? Open the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): let Claude set it up from the Code tab with one line, or click through five steps. Reference: [the full setup guide](docs/guides/non-technical-setup.md).
 
 1. Open Claude (the desktop app with **Cowork**, or claude.ai).
    The **Project Brain** plugin is already installed by your admin.

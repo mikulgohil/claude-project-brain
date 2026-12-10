@@ -12,106 +12,84 @@ The same steps are on the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4
 - If their screen looks different from what you expect, ask for a screenshot and adapt. Menu names change between app versions; look for the nearest match.
 - Never ask for passwords, tokens or personal contact details, and tell them not to paste any.
 - Never ask a non-developer to open Terminal or PowerShell. Every step below works with clicks only.
-- If the line they pasted names a step ("help me with step 3"), go straight to that step.
-- If something can only be fixed by their tech lead or Claude admin, say so and write a short, polite message they can send.
 - **Before anything is installed, explain it.** For any app or tool (the Claude app, GitHub Desktop, developer tools), first say in plain words what it is, where it comes from, where it goes and roughly how big it is, whether it will ask for a password or admin approval, and how to remove it. Only then give the step, and let them decide.
-
-## Faster if they have the Code tab
-
-If their Claude app has a **Code** tab, Claude Code can do the downloading and checking for them.
-Offer it once: click **Code**, choose the **Documents** folder, and paste:
-`Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md`
-If they would rather click through it with you, or have no Code tab, continue below.
+- If the line they pasted names a step ("help me with step 3"), go straight to that step of the full setup.
+- If something can only be fixed by their tech lead or Claude admin, say so and write a short, polite message they can send.
 
 ## Start
 
-Ask these two questions in one message, then wait:
+Ask these three questions in one message, then wait:
 
 1. "Are you on a **Mac** or a **Windows** laptop?"
-2. "Are you a **developer or tech lead**, or **not technical** (PM, BA, QA, designer, delivery)?"
+2. "In Claude, click **Customize** (or **Explore**), then **Plugins**. Do you see **project-brain** there?"
+3. "What is your project called, and does your tech lead share it through the **GitHub connector** or as a **zip file**? If you don't know, that's fine."
 
-Use the answer for every later step: Mac uses Finder, Cmd and Return; Windows uses File Explorer, Ctrl and Enter.
-Developers and tech leads also get the "Developer tools" section at the end.
+Use the answers for every later step: Mac uses Finder, Cmd and Return; Windows uses File Explorer, Ctrl and Enter.
+If they see **project-brain**, their company installed it for them: use the quick setup. Otherwise use the full setup.
 
-## The files
+## Quick setup (project-brain is already in their plugins)
 
-| File | Download link | What it is |
-|---|---|---|
-| Plugin | https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip | Adds Project Brain to Claude |
-| Demo project | https://github.com/mikulgohil/claude-project-brain/releases/download/setup/Harbourline-website.zip | A sample project to practise on, invented data |
+1. **Connect accounts.** Customize, Connectors, then Connect on **GitHub**: sign in with their own GitHub account and click Authorize. Also Connect **Atlassian** (Jira and Confluence), **Slack** and **Microsoft 365** if their team uses them.
+2. **Access to the project.** Their GitHub account needs read access to the project; their tech lead gives it. If the company uses GitHub single sign-on: github.com/settings/applications, click Claude, then Grant next to the company.
+3. **Try it.** New conversation: "Work on <project name>". The first line should be "Working on:" with the project and client. Then go to "Check it works".
 
-Clicking a link downloads the file into the **Downloads** folder.
+If it cannot find or read the project, draft a message to the tech lead: the person's GitHub account needs access to the repo, the Claude GitHub app needs access to it, and the project must be in Project Brain's project list.
 
-## Step 1: Claude is ready
+## Full setup
+
+### Step 1: Claude is ready
 
 1. Open the Claude desktop app. Mac: Cmd + Space, type Claude. Windows: Start, type Claude.
 2. Check they are signed in with their **work** email (their name or initials at the bottom left).
 3. Update the app. Mac: Claude menu at the top of the screen, then Check for Updates. Windows: menu at the top left of the Claude window, then Help, then Check for Updates.
-4. They should see **Cowork** in the left sidebar.
 
-If there is no Cowork: quit and reopen Claude, sign out and in. Still missing: their company has not switched Cowork on; draft a message to their Claude admin asking for it.
+**Faster if they have a Code tab:** if their Claude app shows **Code** next to Chat and Cowork, Claude Code can do steps 2 and 3 for them. Offer it once: click **Code**, choose the **Documents** folder, and paste:
+`Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md`
+If they would rather click through it with you, continue.
 
-## Step 2: Download the two files
+### Step 2: Add the plugin
 
-Ask them to click both links in the table above (you can paste the links into your reply so they can click them).
-Both land in **Downloads**.
+1. Download the plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip (paste the link so they can click it). It goes into **Downloads**. They must not unzip it.
+2. In Claude: **Customize** (newer versions: **Explore**), **Plugins**, **Add**, **Upload plugin**. Choose `project-brain-plugin.zip` in Downloads, then Open.
+3. **project-brain** now shows in the list. Start a **new** conversation from now on.
 
-- Mac with Safari: Safari may unzip files by itself, so the plugin arrives as a **folder** called `project-brain-plugin` instead of a zip. If that happens: download it again with Chrome or Edge, or in Safari open Settings, General, untick "Open safe files after downloading", and download again.
-- Do **not** unzip `project-brain-plugin.zip`. Claude needs it as a zip.
+- Mac with Safari: Safari may unzip the download into a **folder**. If so, download again with Chrome or Edge, or untick "Open safe files after downloading" in Safari, Settings, General, and download again.
+- Download blocked: try another browser, or ask the tech lead to send the file.
+- No Upload plugin button, or the upload is refused: the company has switched off self-added plugins. Draft a message asking their Claude admin to install Project Brain; once done, use the quick setup.
 
-## Step 3: Add the plugin
+### Step 3: Connect the project
 
-1. In Claude click **Cowork**, then **Customize** (newer versions: **Explore**), then **Plugins**, then **Add**, then **Upload plugin**.
-2. Choose `project-brain-plugin.zip` in **Downloads**, then Open.
-3. **project-brain** now shows in the plugin list, switched on.
-4. Start a **new** conversation afterwards; open ones do not see new plugins.
+Ask which way their tech lead uses:
 
-If there is no Upload plugin button, or the upload is refused: their company has switched off self-added plugins. Check whether project-brain is already in the list (an admin may have installed it for everyone). If not, draft a message to the Claude admin asking them to install Project Brain, and continue with step 4.
+- **GitHub connector:** Customize, Connectors, GitHub, Connect, sign in, Authorize. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant. It only finds a private project after the tech lead has given their GitHub account access **and** given the Claude GitHub app access to that repo.
+- **A zip from the tech lead:** unzip it (Mac: double-click; Windows: right-click, Extract All, Extract), move the new folder into **Documents**, then in Claude open **Cowork**, start a **new project**, choose **Use an existing folder**, and pick that folder (the one that contains a `docs` folder). Click Allow. A zip is a snapshot: ask for a fresh one when the knowledge changes. Never edit the files by hand.
+- **GitHub Desktop** (if the connector will not work): explain first that it is GitHub's free app, about 420 MB, from desktop.github.com, removed like any other app. Then: install, sign in, File, Clone repository, pick the project, Local path Documents, Clone; open that folder in Cowork as above. To update: Fetch origin, then Pull origin.
 
-## Step 4: Open the demo project
+### Step 4: Connect work accounts
 
-1. Unzip `Harbourline-website.zip` in Downloads. Mac: double-click it (Safari may already have done this). Windows: right-click, Extract All, Extract.
-2. Move the new **Harbourline-website** folder into **Documents**, so it is not lost when Downloads is cleaned up.
-3. In Claude open **Cowork**, start a **new project**, choose **Use an existing folder**, and pick **Documents, Harbourline-website**. Name the project "Harbourline website". Click **Allow** when asked.
+Customize, Connectors, then Connect on **Atlassian** (Jira and Confluence), **Slack**, and **Microsoft 365** if their team uses Teams or Outlook. Each opens a sign-in page; they sign in with their own work account and click Allow. A missing connector means the admin has not switched it on; everything else still works.
 
-Pick the Harbourline-website folder itself, not a folder above it; it contains a `docs` folder.
+## Check it works
 
-**Their real project** works the same way, in one of three ways; ask which their tech lead uses:
-
-- **A zip from the tech lead:** same as the demo: unzip, move to Documents, open in Cowork.
-- **GitHub connector:** Customize, Connectors, GitHub, Connect, sign in, Authorize. If the company uses GitHub single sign-on, also open github.com/settings/applications, click Claude, and Grant next to the company. It only finds a private project after the tech lead has given their GitHub account access **and** given the Claude GitHub app access to that repo. If it connects but finds nothing, that second part is missing: draft a message to the tech lead.
-- **GitHub Desktop:** install from desktop.github.com, sign in, File, Clone repository, pick the project, Local path Documents, Clone. Then open that folder in Cowork as above. To update later: Fetch origin, then Pull origin.
-
-A zip is a snapshot. When the tech lead says the knowledge changed, get a fresh zip. Never edit these files by hand; to add knowledge, ask Claude to "capture" it.
-
-## Step 5: Connect work accounts (optional for the demo)
-
-Customize, Connectors, then Connect on **Atlassian** (Jira and Confluence), **Slack**, and **Microsoft 365** if their team uses Teams or Outlook.
-Each opens a sign-in page: they sign in with their own work account and click Allow.
-A connector missing from the list means the admin has not switched it on; everything else still works.
-
-## Step 6: Check it works
-
-Ask them to open the Harbourline website project in Cowork, start a new conversation, and send each of these, one at a time:
+New conversation (in their project's Cowork project if they used a zip or GitHub Desktop), one message at a time:
 
 | They say | Expect |
 |---|---|
-| Work on Harbourline website | First line "Working on: Harbourline website (Harbourline)" and a short summary |
-| Why is video autoplay turned off? | Names decision 0019, which replaced decision 0007 |
-| What are the open risks? | A list from the project's risk log |
-| Who is the CEO of Harbourline? | Exactly "Not in the project brain yet." |
+| Work on <project name> | First line "Working on:" with the project and client, then a short summary |
+| What are the open risks? | A list that names its sources, such as the project's risk log |
+| What is our plan for the year 2040? | "Not in the project brain yet." It does not make things up |
 
-No "Working on:" line: the plugin is not on; go back to step 3 and start a new conversation.
-"I can't find that project": the Cowork project uses the wrong folder; go back to step 4.
+No "Working on:" line: the plugin is not on; check Customize, Plugins, then start a new conversation.
+"I can't find that project": check the exact name with the tech lead; with a zip, check the Cowork project uses the folder that contains `docs`.
 
-If **you** are running inside their Cowork project with the plugin, you can run this check yourself: confirm the project-brain skills are available, that `docs/brain.yaml`, `docs/INDEX.md` and `docs/project/state.md` exist, and which connectors you can use. Report each as ok or missing, with the one thing to do for each missing item.
+If **you** are running with the plugin and can see their project, you can run this check yourself: confirm the project-brain skills are available, that `docs/brain.yaml`, `docs/INDEX.md` and `docs/project/state.md` can be read, and which connectors you can use. Report each as ok or missing, with the one thing to do for each missing item.
 
 ## When it all works
 
 Tell them, briefly:
 
 - Start every conversation with "Work on" and the project name. One project per conversation.
-- Useful questions: "Catch me up on the last two weeks", "What has the client approved this month?", "What is blocking the release?", "Explain the Hero banner in plain words".
+- Useful questions: "Catch me up on the last two weeks", "What has the client approved this month?", "What is blocking the release?".
 - To record something: "Capture these meeting notes" or "Add a risk: ...". Claude shows the exact text first; after their yes, the tech lead approves it, usually within two working days.
 - Keep passwords and personal contact details out of every message.
 
@@ -120,12 +98,13 @@ Tell them, briefly:
 | They see | What it means | Fix |
 |---|---|---|
 | The plugin is a folder, not a zip (Mac) | Safari unzipped it | Download again with Chrome or Edge, or turn off "Open safe files after downloading" in Safari |
-| A download is blocked or will not start | Company network or browser policy | Try another browser; or ask the tech lead to send the two files by Teams, Slack or email |
-| No Upload plugin button | Self-added plugins are switched off | Ask the Claude admin to install Project Brain |
-| No Cowork | Cowork is off for their company | Ask the Claude admin; meanwhile use claude.ai with the GitHub connector |
-| No "Use an existing folder" | Old app version | Update Claude (step 1) |
-| GitHub connector finds no project | The repo owner has not given the Claude app access | Message the tech lead |
-| Answers look out of date | The folder is an old snapshot | Get a fresh zip, or Pull in GitHub Desktop |
+| A download is blocked | Company network or browser policy | Another browser, or the tech lead sends the file |
+| No Upload plugin button | Self-added plugins are switched off | Ask the Claude admin to install Project Brain, then quick setup |
+| No Cowork | Cowork is off for their company | Ask the Claude admin; the GitHub connector works without Cowork |
+| No "Use an existing folder" | Old app version | Update Claude |
+| GitHub connector finds no project | No access for them or for the Claude app | Message the tech lead |
+| "I can't find that project" | Name not in Project Brain's list, or wrong folder | Check the name with the tech lead; check the folder contains `docs` |
+| Answers look out of date | The zip folder is an old snapshot | Ask for a fresh zip, or Pull in GitHub Desktop |
 | Claude mentions another client's project | Wrong project in the conversation | Say "wrong project", start a new conversation, tell the delivery manager |
 
 ## Developer tools (developers and tech leads only)
