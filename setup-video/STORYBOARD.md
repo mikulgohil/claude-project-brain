@@ -1,6 +1,7 @@
 # Project Brain setup video: storyboard and script
 
-Draft for review. One row per scene: what is said, and what is on screen.
+First draft, kept for the record. The narration was then updated to the real Claude app menus (see RESEARCH.md); **`src/script.json` is the current narration** and wins where this table differs.
+One row per scene: what is said, and what is on screen.
 About 690 words of narration: roughly 4 to 4.5 minutes with the final voice.
 Times in skip cards (shown here as mm:ss) are filled in from the real timeline at render time.
 

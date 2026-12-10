@@ -126,3 +126,9 @@
 - Files touched: docs/setup-guide/index.html, setup/CLAUDE-SETUP.md, setup/CLAUDE-CODE-SETUP.md, setup/mac/install-project-brain.command, setup/windows/install-project-brain.ps1, QUICKSTART.md, docs/guides/non-technical-setup.md, setup-video/ (BRIEF, STORYBOARD, RESEARCH), docs/log.md.
 - Decisions: where the GitHub connector lives was not confirmed (search and scroll could not be driven), so the wording says search Plugins > Connectors for GitHub, else look under + in the message box, else ask the admin. README keeps Cowork as the product name; only click paths changed. Screenshots of the real app stay out of git (personal and client names).
 - Follow-ups: confirm the GitHub connector location; build the setup video from real screenshots cropped to the main panel.
+
+## 2026-12-10 (local) - setup video first cut
+- Summary: 4:18 setup video (4:5, Horizontal theme) built with the explainer-video pipeline in setup-video/: 16 scenes covering which part is for you, part 1 quick setup for admin installs, part 2 full setup (Claude Code or by hand), check it works, getting unstuck. Real Claude app screenshots (cropped to the main panel) and live setup-page screenshots, rebuilt lists and dialogs marked Simplified; Piper placeholder voice; skip times computed from the timeline.
+- Files touched: setup-video/ (BRIEF, STORYBOARD, RESEARCH, README, src/, page/, page/img/), docs/log.md.
+- Decisions: real screenshots only where they carry no personal or client data; typed text is overlaid rather than typed into the app (agent-desktop could not type into it); out/ stays untracked.
+- Follow-ups: review the cut; then ElevenLabs voice and music (src/voice.mjs, src/music.mjs) and re-render.

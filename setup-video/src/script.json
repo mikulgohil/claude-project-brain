@@ -1,0 +1,77 @@
+{
+  "voice": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "name": "Daniel",
+    "model": "eleven_multilingual_v2"
+  },
+  "fps": 30,
+  "width": 1080,
+  "height": 1350,
+  "gap": 0.7,
+  "scenes": [
+    {
+      "id": "open",
+      "text": "This video shows you how to set up Project Brain in the Claude app. It takes about five minutes, it works the same on a Mac and on Windows, and you only need to click."
+    },
+    {
+      "id": "what",
+      "text": "Project Brain lets you ask Claude about your project. What did the client approve? What's blocking the release? Claude answers from your team's shared project notes, and shows you where each answer came from."
+    },
+    {
+      "id": "where",
+      "text": "First, find out where you are. Open Claude, and click Plugins in the left sidebar. Look for project brain, usually under From your organization. If it's there, your company has installed it, and you only need part one. If it isn't, skip to part two."
+    },
+    {
+      "id": "p1connect",
+      "text": "Part one. Project Brain is already installed. Step one: connect your accounts. On the Plugins page, open the Connectors tab. Search for GitHub, click Connect, sign in, and click Authorize. Do the same for Jira, Confluence and Slack, if your team uses them."
+    },
+    {
+      "id": "p1access",
+      "text": "Step two: make sure you can see your project. Ask your tech lead for access to it on GitHub, and for its exact name. If your company uses single sign on, there's one more click: Grant, on GitHub's settings page."
+    },
+    {
+      "id": "p1try",
+      "text": "Step three: try it. Start a new conversation, and type: Work on, then your project's name. The answer should start with Working on, and your project and client. That's it. Now skip ahead to Check it works."
+    },
+    {
+      "id": "p2ways",
+      "text": "Part two. Project Brain isn't installed yet. There are two ways to add it, and both start on the setup page. The easiest is to let Claude do it for you. If you can't, you can do it yourself in five steps."
+    },
+    {
+      "id": "ccstart",
+      "text": "To let Claude do it, open the Claude app, and switch to Code at the top left. If you don't have Code, use the other way. Pick your Documents folder under the message box. Then copy the one line from the setup page, paste it in, and press Enter."
+    },
+    {
+      "id": "ccallow",
+      "text": "Claude explains its plan first. Then it asks before each action on your computer. Read each request, and click Allow. If anything looks wrong, click Deny, and ask. Claude downloads the plugin, sets up your project folder, checks everything, and fixes problems itself."
+    },
+    {
+      "id": "cclast",
+      "text": "Claude can't click inside the app for you, so at the end it tells you the last few clicks: add the plugin, open your project, and connect your accounts. They're the same as in the next steps. Then skip ahead to Check it works."
+    },
+    {
+      "id": "diyplugin",
+      "text": "Doing it yourself? On the setup page, go to step two, and click Download. Leave the file as a zip. Then in Claude, click Plugins, then Add, then Upload plugin, and choose the file from your Downloads folder. Project brain now appears in your list."
+    },
+    {
+      "id": "diyproject",
+      "text": "Next, connect your project, the way your tech lead tells you. With the GitHub connector, connect GitHub, as in part one. With a zip file, unzip it, and move the folder to Documents. Then in Claude, under the message box, click Project or folder, then Add folder, and pick it."
+    },
+    {
+      "id": "diyaccounts",
+      "text": "Last step: connect your work accounts, like Jira, Confluence and Slack, on the Plugins page, under Connectors. Claude only sees what your own account can see."
+    },
+    {
+      "id": "check",
+      "text": "Now check it works. Start a new conversation, and ask three things. Work on, and your project's name: you should see Working on. What are the open risks: you should get a list, with its sources. And something nobody wrote down, like our plan for 2040: Claude should say, not in the project brain yet. It doesn't make things up."
+    },
+    {
+      "id": "stuck",
+      "text": "Stuck? Every step on the setup page has a fix, in the pink box under it. Or copy the Ask Claude line for that step, add a screenshot, and Claude walks you through it. Or send the screenshot to your tech lead."
+    },
+    {
+      "id": "close",
+      "text": "From now on, start every conversation with Work on, and your project's name. To add something new, just say: capture this. Everything in this video is on the setup page."
+    }
+  ]
+}
