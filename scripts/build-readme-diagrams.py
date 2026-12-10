@@ -109,3 +109,39 @@ s+=pill(40,796,430,56,"Reads only what the question needs",COB,"#fff",size=18)
 s+=f'<rect x="490" y="796" width="430" height="56" rx="12" fill="{INK}"/>\n'+t(705,830,"People review and approve every change",18,700,"#fff","middle")
 s+='</svg>\n'
 open(OUT+"/everything-in-out.svg","w").write(s)
+
+# ---------- Diagram C: what is in this repo ----------
+MONO='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+def m(x,y,s,size=16,fill=INK,w=700):
+    return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" style="font-family:{MONO}">{s}</text>\n'
+W,H=960,1008
+s=head(W,H,"brain-repo","What is in this repo",
+ "The repo holds the hztl-project-brain plugin (standard, skills, agents, hooks, checker library and evals) and, around it, setup material, a demo brain and tests, build and release scripts, and explainer videos and docs.")
+s+=t(40,52,"WHAT IS IN THIS REPO",14,700,COB,extra='letter-spacing="2"')
+s+=t(40,96,"One plugin, and everything around it.",34,800,INK,extra='letter-spacing="-0.5"')
+s+=f'<rect x="40" y="128" width="880" height="312" rx="16" fill="{COB}"/>\n'
+s+=t(64,164,"THE PLUGIN · WHAT EVERYONE INSTALLS",13,700,PET,extra='letter-spacing="2"')
+s+=m(64,196,"plugins/hztl-project-brain/",22,"#fff")
+tiles=[("standard/","The rulebook (STANDARD.md)","and the project registry"),
+       ("skills/","15 skills: ask, capture,","ingest, onboard and more"),
+       ("agents/","brain-reviewer and","card-drafter"),
+       ("hooks/","secret-guard blocks secrets,","brain-validate checks files"),
+       ("lib/","The brain checker and the","secret and PII scanner"),
+       ("evals/","Skill tests, run before","each release")]
+for i,(p,l1,l2) in enumerate(tiles):
+    x=64+(i%3)*284; y=220+(i//3)*104
+    s+=f'<rect x="{x}" y="{y}" width="264" height="92" rx="12" fill="#ffffff" fill-opacity="0.14"/>\n'
+    s+=m(x+16,y+30,p,17,"#fff")+t(x+16,y+56,l1,14,500,"#fff",extra='fill-opacity="0.88"')+t(x+16,y+76,l2,14,500,"#fff",extra='fill-opacity="0.88"')
+groups=[("TO GET STARTED",[("QUICKSTART.md","One page for non-technical users"),("setup/","Mac and Windows installers, Claude instructions"),("docs/guides/","Step-by-step setup, repos outside GitHub")]),
+        ("TO TRY AND TEST",[("demo/harbourline-website/","A complete sample project brain"),("tests/","Checker, hook and skill-description tests"),("docs/pilot/RUNBOOK.md","One-week pilot plan and result sheet")]),
+        ("TO BUILD AND RELEASE",[(".claude-plugin/marketplace.json","Org marketplace definition"),("scripts/","Sync copies, build the setup zip, draw diagrams"),(".github/workflows/","Tests on every change, evals, setup downloads")]),
+        ("TO EXPLAIN AND DECIDE",[("explainer/ video/ setup-video/","Explainer, training and setup videos"),("docs/","Decisions, reviews, status and change log"),("docs/images/","The diagrams in this README")])]
+for i,(lab,rows) in enumerate(groups):
+    x=40+(i%2)*450; y=468+(i//2)*268
+    s+=f'<rect x="{x}" y="{y}" width="430" height="248" rx="16" fill="#fff" stroke="{LINE}" stroke-width="2"/>\n'
+    s+=t(x+24,y+36,lab,13,700,COB,extra='letter-spacing="2"')
+    for j,(p,d) in enumerate(rows):
+        ry=y+76+j*60
+        s+=m(x+24,ry,p,16,INK)+t(x+24,ry+24,d,14,500,MUT)
+s+='</svg>\n'
+open(OUT+"/repo-map.svg","w").write(s)

@@ -163,3 +163,7 @@
 - Summary: added two diagrams in the style of the earlier explainer art (no recording feature): section 1 "Everyone, every session, the same knowledge" with a Without it card, and section 2 "Everything in. Everything out." above the who-does-what flow.
 - Files touched: README.md, docs/images/why-project-brain.svg, docs/images/everything-in-out.svg, scripts/build-readme-diagrams.py, docs/log.md.
 - Decisions: only claims the plugin supports (nightly ingest, decisions/changes/approvals, sourced answers, status reports, onboarding packs, reviewed changes); edit the script and rerun it instead of hand-editing the SVGs.
+
+## 2026-12-10 (local) - README repo map
+- Summary: section 4 is now a repo-map image (plugin first, then files grouped by purpose) with the full file list folded under it; the list adds setup/, the setup and diagram build scripts, the setup-assets workflow and the video folders, and the skill count is corrected from 14 to 15.
+- Files touched: README.md, docs/images/repo-map.svg, scripts/build-readme-diagrams.py, docs/log.md.

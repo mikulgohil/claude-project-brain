@@ -67,7 +67,7 @@ Four ideas:
 
 | Component | Chat | Cowork | Claude Code | In this plugin |
 |---|---|---|---|---|
-| Skills | yes | yes | yes | 14 skills: the core of the system |
+| Skills | yes | yes | yes | 15 skills: the core of the system |
 | Agents | no | yes | yes | `brain-reviewer` (read-only review), `card-drafter` (parallel card drafting) |
 | Hooks | no | yes (verify in pilot) | yes | `secret-guard`, `brain-validate` |
 | Connectors | yes | yes | yes | Enabled by the admin (GitHub, Atlassian, Slack, Microsoft 365) |
@@ -79,29 +79,41 @@ Design rule: everything essential works with skills alone, so Chat users are saf
 
 ## 4. What is in this repo
 
+![What is in this repo: the hztl-project-brain plugin (standard, skills, agents, hooks, lib, evals), then files to get started, to try and test, to build and release, and to explain and decide](docs/images/repo-map.svg)
+
+<details>
+<summary>Full file list</summary>
+
 ```
 QUICKSTART.md                          one page for non-technical users
 .claude-plugin/marketplace.json        org marketplace definition
 plugins/hztl-project-brain/
-  .claude-plugin/plugin.json
+  .claude-plugin/plugin.json           name and version
   standard/STANDARD.md                 THE rulebook (single source)
   standard/registry.yaml               project registry: names and aliases -> repo (single source)
-  lib/brain-check.mjs  lib/brain-scan.mjs   checker and secret/PII scanner (single source)
-  skills/<14 skills>/SKILL.md          each with generated references/standard.md and registry.yaml
+  lib/brain-check.mjs, brain-scan.mjs  checker and secret/PII scanner (single source)
+  skills/<15 skills>/SKILL.md          each with generated references/standard.md and registry.yaml
   skills/setup/assets/template/        project template installed by setup (gets generated copies of lib/)
   skills/setup/assets/                 CODEOWNERS template, CLAUDE.md section, .claude/rules/brain.md
   agents/                              brain-reviewer, card-drafter
   hooks/                               hooks.json, secret-guard, brain-validate
   evals/                               skill eval suite (claude plugin eval), fixtures generated from the demo
+setup/                                 Mac and Windows installers, Claude setup instructions
 demo/harbourline-website/              a complete sample project brain to try and to test against
 scripts/sync.mjs                       writes the generated copies and eval fixtures; --check for CI
-tests/                                 checker and hook tests (node --test)
+scripts/build-setup-assets.sh          builds the plugin zip and setup files for the setup release
+scripts/build-readme-diagrams.py       draws the diagrams in docs/images/
+tests/                                 checker, hook and skill-description tests (node --test)
 .github/workflows/plugin-ci.yml        sync check + tests on every change
 .github/workflows/plugin-evals.yml     skill evals, run manually before a release
+.github/workflows/setup-assets.yml     rebuilds the setup downloads on every change
+explainer/  video/  setup-video/       explainer, training and setup videos (code; renders not committed)
 docs/pilot/RUNBOOK.md                  one-week pilot plan and result sheet
-docs/guides/                           repos outside GitHub; direct-PR spike
-docs/                                  decisions, reviews, change log
+docs/guides/                           setup guide, repos outside GitHub, direct-PR spike
+docs/                                  decisions, reviews, status, change log, setup page
 ```
+
+</details>
 
 ## 5. Roles
 
