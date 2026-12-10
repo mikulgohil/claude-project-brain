@@ -95,8 +95,8 @@ th{font-size:14px;color:var(--soft);font-weight:600}
 .layer b{font-size:15px}
 .layer span{font-size:14px;color:var(--soft)}
 .layer small{font-size:13px;font-weight:600;white-space:nowrap}
-.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;margin-top:12px}
-.line::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:8px;border-radius:4px;background:var(--green)}
+.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;margin-top:12px}
+.line::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:8px;border-radius:4px;background:var(--green)}
 .stop{position:relative;text-align:center;padding-top:40px}
 .stop::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--green)}
 .stop b{display:block}
@@ -178,7 +178,7 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band" id="cases"><div class="wrap">
 <h2>Twelve everyday moments</h2>
-<p class="sub">Swipe through. Each card is a real request and what happens next. The project is a sample called "Harbourline website".</p>
+<p class="sub">Swipe through. Each card is a real request and what happens next. The project name is an invented example.</p>
 <div class="cases" id="caseList" tabindex="0" aria-label="Use cases"></div>
 <div class="ctl"><button type="button" id="prev" aria-label="Previous use case">&larr;</button><button type="button" id="next" aria-label="Next use case">&rarr;</button></div>
 </div></section>
@@ -236,7 +236,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <section class="band" id="rollout"><div class="wrap">
-<h2>From demo to every project in five stops</h2>
+<h2>From switch-on to every project in four stops</h2>
 <div class="line" id="line"></div>
 <div class="two" style="margin-top:36px">
 <div><h3>Pilot checklist</h3><p class="prog" id="prog"></p><div class="check" id="check"></div></div>
@@ -250,7 +250,7 @@ footer{color:var(--soft);font-size:14px}
 <h3 style="margin-top:24px">Decisions for the sponsor</h3><ul class="plain" style="margin-top:10px"><li>Who owns the nightly scheduled task on each project.</li><li>How repos outside the company GitHub are handled.</li><li>Which client contracts allow business rules in git.</li></ul></div>
 </div></section>
 
-<footer class="band"><div class="wrap">Project Brain v0.3.1. Try the demo project "Harbourline website". Source, README and quick start: <a href="https://github.com/mikulgohil/claude-project-brain">github.com/mikulgohil/claude-project-brain</a> (private). Sample project names on this page are illustrative.</div></footer>
+<footer class="band"><div class="wrap">Hztl project brain v0.3.3. Source, README and quick start: <a href="https://github.com/mikulgohil/claude-project-brain">github.com/mikulgohil/claude-project-brain</a>. Sample project names on this page are illustrative.</div></footer>
 
 <script>
 {
@@ -351,7 +351,7 @@ const layers = [
 ];
 $('layers').innerHTML = layers.map(([n,d,w,s])=>`<div class="layer" style="--s:${s}%"><b>${esc(n)}</b><span>${esc(d)}</span><small>${esc(w)}</small></div>`).join('');
 
-const stops = [['Try the demo','Ask about Harbourline website before your own project'],['Admin switches on','Plugin set to Required, connectors enabled'],['Brain owner runs setup','One command per project, one pull request'],['Pilot week','1 PM, 2 developers, 7 checks below'],['Every project','Add to registry, run setup, done']];
+const stops = [['Switched on','Plugin published to everyone, connectors enabled'],['Brain owner runs setup','One command per project, one pull request'],['Pilot week','1 PM, 2 developers, 7 checks below'],['Every project','Add to registry, run setup, done']];
 $('line').innerHTML = stops.map(([b,s])=>`<div class="stop"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 const checks = ['A PM asks five real questions; every answer is cited','A PM capture appears as a Jira brain inbox item','Ingest opens a pull request; after merge Claude Code knows it','A PM gets an unseen component explained correctly','A status report reaches Confluence with internal items withheld','A test secret pasted into a capture is blocked','Golden questions score at least 8 of 10'];

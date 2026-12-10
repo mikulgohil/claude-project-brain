@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1008" width="960" height="1008" role="img" aria-labelledby="brain-repo-title brain-repo-desc">
 <title id="brain-repo-title">What is in this repo</title>
-<desc id="brain-repo-desc">The repo holds the hztl-project-brain plugin (standard, skills, agents, hooks, checker library and evals) and, around it, setup material, a demo brain and tests, build and release scripts, and explainer videos and docs.</desc>
+<desc id="brain-repo-desc">The repo holds the hztl-project-brain plugin (standard, skills, agents, hooks, checker library and evals) and, around it, setup material, tests and a pilot plan, build and release scripts, and explainer videos and docs.</desc>
 <style>text{font-family:-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Inter, Helvetica, Arial, sans-serif;}</style>
 <rect width="960" height="1008" rx="16" fill="#ffffff"/>
 <text x="40" y="52" font-size="14" font-weight="700" fill="#182fff" text-anchor="start" letter-spacing="2">WHAT IS IN THIS REPO</text>
@@ -41,11 +41,11 @@
 <text x="64" y="664" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">docs/guides/</text>
 <text x="64" y="688" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >Step-by-step setup, repos outside GitHub</text>
 <rect x="490" y="468" width="430" height="248" rx="16" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>
-<text x="514" y="504" font-size="13" font-weight="700" fill="#182fff" text-anchor="start" letter-spacing="2">TO TRY AND TEST</text>
-<text x="514" y="544" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">demo/harbourline-website/</text>
-<text x="514" y="568" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >A complete sample project brain</text>
-<text x="514" y="604" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tests/</text>
-<text x="514" y="628" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >Checker, hook and skill-description tests</text>
+<text x="514" y="504" font-size="13" font-weight="700" fill="#182fff" text-anchor="start" letter-spacing="2">TO TEST AND PILOT</text>
+<text x="514" y="544" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tests/</text>
+<text x="514" y="568" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >Checker, hook and skill-description tests</text>
+<text x="514" y="604" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tests/fixtures/</text>
+<text x="514" y="628" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >Invented sample brain the evals run on</text>
 <text x="514" y="664" font-size="16" font-weight="700" fill="#1e1e1e" style="font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">docs/pilot/RUNBOOK.md</text>
 <text x="514" y="688" font-size="14" font-weight="500" fill="#515152" text-anchor="start" >One-week pilot plan and result sheet</text>
 <rect x="40" y="736" width="430" height="248" rx="16" fill="#fff" stroke="#cfcdc8" stroke-width="2"/>

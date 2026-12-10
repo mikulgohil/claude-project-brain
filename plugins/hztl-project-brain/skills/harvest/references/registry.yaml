@@ -5,15 +5,6 @@
 # No secrets, no personal data.
 
 projects:
-  - name: Harbourline website
-    client: Harbourline
-    aliases: [harbourline, harbourline demo, demo brain]
-    repo: mikulgohil/project-brain-demo   # demo project, all data invented
-    brain_path: docs
-    brain_owner: "@your-org/harbourline-leads"
-    phase: active
-    delivery_manager: "Demo delivery manager"
-
   # - name: Acme Website            # what people call it
   #   client: Acme Corp
   #   aliases: [acme, acme site, acme web]

@@ -9,9 +9,9 @@ If a write-capable GitHub connector works, PMs open pull requests directly and t
 
 1. Admin adds GitHub's official remote MCP server as a custom connector (Organization settings > Connectors > Add custom connector).
    Use the server URL from GitHub's current MCP documentation; this repo does not hard-code it because it has not been verified here.
-2. Scope: give the OAuth app access to one test repo only (the demo brain is ideal).
+2. Scope: give the OAuth app access to one test repo only (a throwaway copy of a project brain is ideal).
 3. A PM connects it in Cowork with their own GitHub account.
-4. In Cowork, the PM says: "Work on Harbourline website. Capture: the client approved the light Footer variant." with `write.mode: github-pr` set in the test repo's `brain.yaml`.
+4. In Cowork, the PM says: "Work on <test project>. Capture: the client approved the light Footer variant." with `write.mode: github-pr` set in the test repo's `brain.yaml`.
 
 ## Pass criteria
 

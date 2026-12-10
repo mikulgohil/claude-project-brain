@@ -63,8 +63,7 @@ Claude's GitHub connector can read a **private** repo only when **both** of thes
 2. The **Claude GitHub App** was given access to that repo **by the repo's owner** (or an organisation admin).
    A collaborator cannot grant this for someone else's repo, however they click.
 
-The demo brain, `mikulgohil/project-brain-demo`, is private and owned by a personal account.
-So for anyone other than the owner, step 2 is missing, and the connector shows no repo or returns nothing.
+So if the repo is private and owned by someone else, step 2 is often missing, and the connector shows no repo or returns nothing.
 Section 3, option 1 lists the exact fix.
 Options 2 and 3 avoid the connector entirely.
 

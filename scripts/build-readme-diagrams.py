@@ -116,7 +116,7 @@ def m(x,y,s,size=16,fill=INK,w=700):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{w}" fill="{fill}" style="font-family:{MONO}">{s}</text>\n'
 W,H=960,1008
 s=head(W,H,"brain-repo","What is in this repo",
- "The repo holds the hztl-project-brain plugin (standard, skills, agents, hooks, checker library and evals) and, around it, setup material, a demo brain and tests, build and release scripts, and explainer videos and docs.")
+ "The repo holds the hztl-project-brain plugin (standard, skills, agents, hooks, checker library and evals) and, around it, setup material, tests and a pilot plan, build and release scripts, and explainer videos and docs.")
 s+=t(40,52,"WHAT IS IN THIS REPO",14,700,COB,extra='letter-spacing="2"')
 s+=t(40,96,"One plugin, and everything around it.",34,800,INK,extra='letter-spacing="-0.5"')
 s+=f'<rect x="40" y="128" width="880" height="312" rx="16" fill="{COB}"/>\n'
@@ -133,7 +133,7 @@ for i,(p,l1,l2) in enumerate(tiles):
     s+=f'<rect x="{x}" y="{y}" width="264" height="92" rx="12" fill="#ffffff" fill-opacity="0.14"/>\n'
     s+=m(x+16,y+30,p,17,"#fff")+t(x+16,y+56,l1,14,500,"#fff",extra='fill-opacity="0.88"')+t(x+16,y+76,l2,14,500,"#fff",extra='fill-opacity="0.88"')
 groups=[("TO GET STARTED",[("QUICKSTART.md","One page for non-technical users"),("setup/","Mac and Windows installers, Claude instructions"),("docs/guides/","Step-by-step setup, repos outside GitHub")]),
-        ("TO TRY AND TEST",[("demo/harbourline-website/","A complete sample project brain"),("tests/","Checker, hook and skill-description tests"),("docs/pilot/RUNBOOK.md","One-week pilot plan and result sheet")]),
+        ("TO TEST AND PILOT",[("tests/","Checker, hook and skill-description tests"),("tests/fixtures/","Invented sample brain the evals run on"),("docs/pilot/RUNBOOK.md","One-week pilot plan and result sheet")]),
         ("TO BUILD AND RELEASE",[(".claude-plugin/marketplace.json","Org marketplace definition"),("scripts/","Sync copies, build the setup zip, draw diagrams"),(".github/workflows/","Tests on every change, evals, setup downloads")]),
         ("TO EXPLAIN AND DECIDE",[("explainer/ video/ setup-video/","Explainer, training and setup videos"),("docs/","Decisions, reviews, status and change log"),("docs/images/","The diagrams in this README")])]
 for i,(lab,rows) in enumerate(groups):

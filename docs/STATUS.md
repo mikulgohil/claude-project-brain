@@ -1,21 +1,20 @@
 # Project Brain: status and what is pending
 
-Last updated: 2026-12-10. Plugin: `hztl-project-brain` 0.3.2.
+Last updated: 2026-12-10. Plugin: `hztl-project-brain` 0.3.3 (0.3.2 is the version published in Claude).
 
-The plugin, template, checker, hooks, agents, evals and demo are built and tested.
+The plugin, template, checker, hooks, agents, evals and setup are built and tested.
 Everything still pending needs a person outside the code: a decision, an admin setting, or a real pilot.
 
 ## Built and verified
 
 | Area | State | Evidence |
 |---|---|---|
-| Org plugin `hztl-project-brain` (15 skills, 2 agents, 2 hooks) | Built, 0.3.2 | `claude plugin validate` passes; renamed from `project-brain` on 2026-12-10 |
+| Org plugin `hztl-project-brain` (15 skills, 2 agents, 2 hooks) | Built, 0.3.3 (no sample project in the registry) | `claude plugin validate` passes; renamed from `project-brain` on 2026-12-10 |
 | Checker, hooks and upload check | Built | 33 automated tests pass in plugin CI, including a check that skill descriptions have no tag-like text (the Claude app refuses such uploads; 0.3.1 failed upload for this reason, 0.3.2 fixes it) |
 | Skill behaviour | Built | 11 skill evals pass (`claude plugin eval`, run 2026-12-09, about $3 at list price) |
 | Project template and setup | Built | A fresh install checks with 0 errors |
-| Demo brain | Built | [mikulgohil/project-brain-demo](https://github.com/mikulgohil/project-brain-demo), 0 errors, 0 warnings |
 | Docs | Built | README, QUICKSTART, pilot runbook, guides, decisions 0001-0003, expert review |
-| Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" (its source has the new plugin name; the published page is not yet republished) |
+| Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" (republished 2026-12-10: new plugin name, no demo) |
 | Setup page | Published (public) | [Set up Project Brain](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): quick setup for admin installs, full setup by Claude Code or by hand; menus checked against the Claude app 18.57950.2 |
 | Published in Claude | Done, 2026-12-10 | 0.3.2 uploaded and published to everyone at Horizontal (member publishing is on); listed as **Hztl project brain** on the Plugins page. New versions: upload and publish again (README section 20) |
 | Plugin download | Automatic | `setup-assets` workflow rebuilds `hztl-project-brain-plugin.zip` on the `setup` release on every relevant push |
@@ -36,7 +35,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 | # | Task | Guide |
 |---|---|---|
-| A1 | Move `claude-project-brain` and `project-brain-demo` to the company GitHub organisation (private or internal) | README section 6 |
+| A1 | Move `claude-project-brain` to the company GitHub organisation (private or internal) | README section 6 |
 | A2 | Enable Cowork and Skills; sync the marketplace; set `hztl-project-brain` to Required for a pilot group | README section 6 |
 | A3 | Enable connectors (GitHub, Atlassian, Slack, Microsoft 365 if used); approve the Claude apps in GitHub | README section 6 |
 | A4 | Run the direct pull request spike | [github-write-spike.md](guides/github-write-spike.md) |
@@ -60,7 +59,6 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 
 | # | Item | Notes |
 |---|---|---|
-| E1 | Sync the demo folder to the demo repo automatically | Today it is a manual copy after demo changes |
 | E2 | Test the Azure DevOps mirror pipeline on a real project | Template written, never run |
 | E3 | Run evals with 3 runs per case before each release | 1 run per case today; more runs show flakiness |
 | E4 | Plugin icon and licence | Only if it is ever submitted to the public plugin directory |

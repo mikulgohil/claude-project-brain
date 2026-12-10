@@ -167,3 +167,8 @@
 ## 2026-12-10 (local) - README repo map
 - Summary: section 4 is now a repo-map image (plugin first, then files grouped by purpose) with the full file list folded under it; the list adds setup/, the setup and diagram build scripts, the setup-assets workflow and the video folders, and the skill count is corrected from 14 to 15.
 - Files touched: README.md, docs/images/repo-map.svg, scripts/build-readme-diagrams.py, docs/log.md.
+
+## 2026-12-10 (local) - demo removed (0.3.3)
+- Summary: removed the demo from everything users see. demo/harbourline-website moved to tests/fixtures/sample-brain as test-only data for the skill evals. The shipped registry no longer lists the invented Harbourline project (every user saw it); the evals add it back with node scripts/sync.mjs --eval, which the eval workflow runs. README, STATUS, guides, repo map and the Project Brain Explained page (republished) no longer mention a demo. Plugin bumped to 0.3.3 because the registry inside it changed.
+- Files touched: tests/fixtures/*, scripts/sync.mjs, .github/workflows/plugin-evals.yml, plugin.json, standard/registry.yaml and generated copies, eval fixture.sh files, README.md, docs/STATUS.md, docs/guides/*, docs/explainer/index.html, scripts/build-readme-diagrams.py, docs/images/repo-map.svg, docs/log.md.
+- Follow-ups: upload and publish 0.3.3 in Claude; decide on the mikulgohil/project-brain-demo GitHub repo; the training video (video/) and leadership explainer video still use Harbourline and mention the demo.

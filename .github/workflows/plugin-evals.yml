@@ -1,6 +1,6 @@
 name: plugin-evals
 
-# Runs the skill eval suite (plugins/hztl-project-brain/evals) against the demo brain.
+# Runs the skill eval suite (plugins/hztl-project-brain/evals) against the invented sample brain in tests/fixtures.
 # Manual only: every case is a real Claude run billed to the credential below.
 # Needs a repository secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token` by the plugin
 # owner) or ANTHROPIC_API_KEY. Run it before releasing a new plugin version.
@@ -35,6 +35,8 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code@2.1.337
       - name: Generated copies are in sync
         run: node scripts/sync.mjs --check
+      - name: Add the test-only sample project to the registry copies
+        run: node scripts/sync.mjs --eval
       - name: Run evals
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

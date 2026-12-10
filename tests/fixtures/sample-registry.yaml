@@ -1,0 +1,10 @@
+# Test-only registry entry for the invented sample project in tests/fixtures/sample-brain.
+# Never shipped: `node scripts/sync.mjs --eval` adds it to the registry copies only for an eval run.
+  - name: Harbourline website
+    client: Harbourline
+    aliases: [harbourline]
+    repo: example/harbourline-website   # invented, test fixture only
+    brain_path: docs
+    brain_owner: "@your-org/harbourline-leads"
+    phase: active
+    delivery_manager: "Sample delivery manager"

@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: `hztl-project-brain` v0.3.2, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
+> Status: `hztl-project-brain` v0.3.3, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). To try it, run the [pilot runbook](docs/pilot/RUNBOOK.md) on one real project.
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md); on a new computer, or if the GitHub connector will not connect, use [the setup guide](docs/guides/non-technical-setup.md).
@@ -79,7 +79,7 @@ Design rule: everything essential works with skills alone, so Chat users are saf
 
 ## 4. What is in this repo
 
-![What is in this repo: the hztl-project-brain plugin (standard, skills, agents, hooks, lib, evals), then files to get started, to try and test, to build and release, and to explain and decide](docs/images/repo-map.svg)
+![What is in this repo: the hztl-project-brain plugin (standard, skills, agents, hooks, lib, evals), then files to get started, to test and pilot, to build and release, and to explain and decide](docs/images/repo-map.svg)
 
 <details>
 <summary>Full file list</summary>
@@ -97,13 +97,13 @@ plugins/hztl-project-brain/
   skills/setup/assets/                 CODEOWNERS template, CLAUDE.md section, .claude/rules/brain.md
   agents/                              brain-reviewer, card-drafter
   hooks/                               hooks.json, secret-guard, brain-validate
-  evals/                               skill eval suite (claude plugin eval), fixtures generated from the demo
+  evals/                               skill eval suite (claude plugin eval), fixtures generated from tests/fixtures/sample-brain
 setup/                                 Mac and Windows installers, Claude setup instructions
-demo/harbourline-website/              a complete sample project brain to try and to test against
 scripts/sync.mjs                       writes the generated copies and eval fixtures; --check for CI
 scripts/build-setup-assets.sh          builds the plugin zip and setup files for the setup release
 scripts/build-readme-diagrams.py       draws the diagrams in docs/images/
 tests/                                 checker, hook and skill-description tests (node --test)
+tests/fixtures/                        invented sample brain and registry entry, used only by the evals
 .github/workflows/plugin-ci.yml        sync check + tests on every change
 .github/workflows/plugin-evals.yml     skill evals, run manually before a release
 .github/workflows/setup-assets.yml     rebuilds the setup downloads on every change
@@ -334,7 +334,7 @@ Organisation-level Claude Code usage is in the Claude analytics dashboard (Team 
 
 ## 20. Maintaining the plugin
 
-1. Edit the single sources: `standard/STANDARD.md`, `standard/registry.yaml`, `lib/*.mjs`, skills, agents, hooks, the demo brain.
+1. Edit the single sources: `standard/STANDARD.md`, `standard/registry.yaml`, `lib/*.mjs`, skills, agents, hooks, the eval sample in `tests/fixtures/`.
 2. Run `node scripts/sync.mjs` to regenerate copies and eval fixtures, then `node --test tests/*.test.mjs`.
 3. Run the skill evals before a release (they use Claude credits):
    ```
