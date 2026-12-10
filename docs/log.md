@@ -87,3 +87,9 @@
 - Files touched: docs/setup-guide/index.html, docs/guides/non-technical-setup.md, docs/log.md.
 - Decisions: Mac and Windows share every Claude screen (help centre lists Cowork on both); only app install, Terminal vs PowerShell, shortcuts and security prompts differ. Prompts copy only the reader's OS wording.
 - Follow-ups: the "let Claude do it" prompt depends on Cowork network egress reaching github.com, untested; push setup/ before sharing.
+
+## 2026-12-10 (local) - developer tools in the installers
+- Summary: Both installers now ask what to set up (Project Brain only, plus developer tools, or tools only) and offer a menu: Git, GitHub CLI, Node.js LTS, Vercel CLI, Claude Code, GitHub Desktop, VS Code. Setup page and guide gained a developer tools section and troubleshooting entries.
+- Files touched: setup/mac/install-project-brain.command, setup/windows/install-project-brain.ps1, docs/setup-guide/index.html, docs/guides/non-technical-setup.md, docs/log.md.
+- Decisions: tools are opt-in (option 1 still installs nothing); Mac uses Homebrew only for admins who say yes, else per-user installs; Node.js always the nodejs.org LTS build; Windows tries winget then per-user fallbacks; Claude Code on Windows adds Git and runs Anthropic's installer in its own process because it calls exit.
+- Verified: Mac per-user installs of gh, Node.js LTS, Vercel CLI and Claude Code in a sandbox home; Windows script parses (PowerShell 7.7) and its gh and Node.js zip fallbacks download and unpack to the expected paths. Not verified: winget routes, Git and app installers on a real Windows machine, Homebrew route.

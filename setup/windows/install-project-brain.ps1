@@ -1,15 +1,23 @@
 # Project Brain installer for Windows.
 # Guide: docs/guides/non-technical-setup.md
 #
-# Needs nothing installed: only Windows PowerShell 5.1, which Windows 10 and 11 include.
-# Does NOT install git, the GitHub CLI, Node, winget packages or anything that needs admin rights.
-# Changes only: Documents\Project Brain (created or updated).
-# A folder that is replaced is renamed with a date, never deleted.
+# First it asks what to set up:
+#   1  Project Brain only (most people): installs nothing, writes only Documents\Project Brain.
+#   2  Project Brain and developer tools
+#   3  Developer tools only
+# Developer tools are a menu; the person picks what they want:
+#   Git, GitHub CLI, Node.js LTS, Vercel CLI, Claude Code, GitHub Desktop, VS Code.
+# Each tool is tried with winget first (built into Windows 10 and 11; Git, GitHub CLI and
+# Node.js may show a Windows admin prompt). If that fails or is declined, it falls back to a
+# per-user install that needs no admin rights, under %LOCALAPPDATA%\Programs, and adds it to
+# this user's PATH. Claude Code on Windows needs Git, so picking it adds Git.
+# A Project Brain folder that is replaced is renamed with a date, never deleted.
 #
 # Run it either way:
 #   1. Double-click "Install Project Brain.bat" in the same folder.
 #   2. Open PowerShell (Start menu, type PowerShell) and paste:
 #      [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')
+#      Developer tools only: set $env:PB_TOOLS='1' first, in the same window.
 #
 # Written without "exit" so that running it with iex never closes the user's window.
 
@@ -27,10 +35,16 @@ function Install-ProjectBrain {
     # Documents may be redirected to OneDrive; GetFolderPath follows the redirect.
     $BrainHome = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Project Brain'
     $PluginZip = Join-Path $BrainHome 'project-brain-plugin.zip'
+    $Programs = Join-Path $env:LOCALAPPDATA 'Programs'
+    $Arm = $env:PROCESSOR_ARCHITECTURE -eq 'ARM64'
     $Work = Join-Path ([IO.Path]::GetTempPath()) ('project-brain-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $Work -Force | Out-Null
+    $script:BrainDone = $false
+    $script:Claude = $null
 
     function Step($Text) { Write-Host ''; Write-Host $Text -ForegroundColor Cyan }
+    function Have($Cmd) { [bool](Get-Command $Cmd -ErrorAction SilentlyContinue) }
+    function Get-File($Url, $Out) { Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile $Out }
 
     function Find-Claude {
         $candidates = @(
@@ -76,53 +90,44 @@ function Install-ProjectBrain {
         return $Dir
     }
 
-    try {
-        Clear-Host
-        Write-Host 'Project Brain setup for Windows' -ForegroundColor White
-        Write-Host 'This takes about a minute. It installs nothing except files in Documents\Project Brain.'
-
-        # 1. Claude Desktop -------------------------------------------------------
-        Step 'Step 1 of 4: checking the Claude desktop app'
-        $claude = Find-Claude
-        if ($claude) {
+    # -------------------------------------------------------------------------
+    # Project Brain
+    # -------------------------------------------------------------------------
+    function Setup-Brain {
+        Step 'Checking the Claude desktop app'
+        $script:Claude = Find-Claude
+        if ($script:Claude) {
             Write-Host 'Claude is installed.'
         } else {
             Write-Host 'Claude is not installed yet. Opening the download page in your browser.'
             Write-Host 'Download Claude for Windows, run the installer, then come back here.'
             Start-Process 'https://claude.ai/download'
             [void](Read-Host 'When Claude is installed, press Enter to continue')
-            $claude = Find-Claude
-            if (-not $claude) { Write-Host 'Claude was not found. Setup will continue; install it before step A of the next steps.' -ForegroundColor Yellow }
+            $script:Claude = Find-Claude
+            if (-not $script:Claude) { Write-Host 'Claude was not found. Setup will continue; install it before step A of the next steps.' -ForegroundColor Yellow }
         }
 
-        # 2. Download the plugin -------------------------------------------------
-        Step 'Step 2 of 4: downloading Project Brain'
+        Step 'Downloading Project Brain'
         New-Item -ItemType Directory -Path $BrainHome -Force | Out-Null
         $repoZip = Join-Path $Work 'repo.zip'
-        try {
-            Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/$Repo/zip/refs/heads/$Branch" -OutFile $repoZip
-        } catch {
-            throw 'Could not download from GitHub. Check your internet connection, or a company network may block GitHub downloads (use option 3 in the guide).'
-        }
+        try { Get-File "https://codeload.github.com/$Repo/zip/refs/heads/$Branch" $repoZip }
+        catch { throw 'Could not download from GitHub. Check your internet connection, or a company network may block GitHub downloads (use the files-from-your-tech-lead way in the guide).' }
         Expand-Archive -LiteralPath $repoZip -DestinationPath (Join-Path $Work 'repo') -Force
         $src = (Get-ChildItem -LiteralPath (Join-Path $Work 'repo') -Directory | Select-Object -First 1).FullName
         $pluginSrc = Join-Path $src 'plugins\project-brain'
         if (-not (Test-Path -LiteralPath (Join-Path $pluginSrc '.claude-plugin\plugin.json'))) { throw 'The download did not contain the plugin.' }
 
-        # 3. Package the plugin --------------------------------------------------
-        Step 'Step 3 of 4: preparing the plugin file'
+        Step 'Preparing the plugin file'
         New-ZipFromFolder $pluginSrc $PluginZip
         $version = (Get-Content -LiteralPath (Join-Path $pluginSrc '.claude-plugin\plugin.json') -Raw | ConvertFrom-Json).version
         Write-Host "Plugin file ready (version $version): $PluginZip"
 
-        # 4. Project brain folder ------------------------------------------------
-        Step 'Step 4 of 4: which project brain do you want on this computer?'
+        Step 'Which project brain do you want on this computer?'
         Write-Host '  1  The demo project (Harbourline website, sample data, good for trying it out)'
         Write-Host '  2  A brain zip file my tech lead sent me'
         Write-Host '  3  None, I use the GitHub connector'
         $choice = (Read-Host 'Type 1, 2 or 3 and press Enter').Trim()
         $brainDir = $null
-
         if ($choice -eq '1') {
             $brainDir = Join-Path $BrainHome 'Harbourline website'
             Move-Aside $brainDir
@@ -140,15 +145,13 @@ function Install-ProjectBrain {
             $junk = Join-Path $brainDir '__MACOSX'
             if (Test-Path -LiteralPath $junk) { Remove-Item -LiteralPath $junk -Recurse -Force }
         } else {
-            Write-Host 'Skipped. You will use the GitHub connector (option 1 in the guide).'
+            Write-Host 'Skipped. You will use the GitHub connector.'
         }
-
         if ($brainDir -and -not (Get-ChildItem -LiteralPath $brainDir -Recurse -Depth 3 -Filter 'brain.yaml' -ErrorAction SilentlyContinue | Select-Object -First 1)) {
             Write-Host 'Warning: this folder has no brain.yaml, so it may not be a project brain. Check with your tech lead.' -ForegroundColor Yellow
         }
 
-        # Next steps file --------------------------------------------------------
-        $next = @"
+        $script:Next = @"
 Project Brain: what to do next
 ==============================
 
@@ -160,7 +163,7 @@ A. Add the plugin to Claude (once, and again after each update)
 
 B. Open the project in Cowork
    1. In Cowork, create a new project and choose "Use an existing folder".
-   2. Pick the project folder inside: $BrainHome
+   2. Pick the project's own folder inside: $BrainHome
    3. Allow Claude to use the folder when asked.
 
 C. Connect your work accounts (once)
@@ -172,12 +175,187 @@ D. Say: "Work on <project name>"
 To update later, run the setup again. Your old folder is kept with a date in its name.
 Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setup.md
 "@
-        Set-Content -LiteralPath (Join-Path $BrainHome 'START HERE.txt') -Value $next -Encoding UTF8
+        Set-Content -LiteralPath (Join-Path $BrainHome 'START HERE.txt') -Value $script:Next -Encoding UTF8
+        $script:BrainDone = $true
+    }
+
+    # -------------------------------------------------------------------------
+    # Developer tools
+    # -------------------------------------------------------------------------
+    function Update-SessionPath {
+        $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+    }
+    function Add-UserPath($Dir) {
+        $p = [Environment]::GetEnvironmentVariable('Path', 'User')
+        if (-not (($p -split ';') -contains $Dir)) {
+            [Environment]::SetEnvironmentVariable('Path', $(if ($p) { "$p;$Dir" } else { $Dir }), 'User')
+        }
+        Update-SessionPath
+    }
+    function Install-Winget($Id, [switch]$UserScope) {
+        if (-not (Have 'winget')) { return $false }
+        $wargs = @('install', '--id', $Id, '-e', '--silent', '--accept-source-agreements', '--accept-package-agreements')
+        if ($UserScope) { $wargs += @('--scope', 'user') }
+        & winget @wargs | Out-Host
+        $ok = ($LASTEXITCODE -eq 0)
+        Update-SessionPath
+        return $ok
+    }
+    function Get-LatestAsset($GitHubRepo, $Pattern) {
+        $rel = Invoke-RestMethod -UseBasicParsing -Uri "https://api.github.com/repos/$GitHubRepo/releases/latest"
+        $asset = $rel.assets | Where-Object { $_.name -match $Pattern } | Select-Object -First 1
+        if (-not $asset) { throw "No download found for $GitHubRepo" }
+        return $asset.browser_download_url
+    }
+    function Expand-ToPrograms($ZipUrl, $Name) {
+        $zipFile = Join-Path $Work "$Name.zip"
+        Get-File $ZipUrl $zipFile
+        $dest = Join-Path $Programs $Name
+        if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
+        New-Item -ItemType Directory -Path $Programs -Force | Out-Null
+        Expand-Archive -LiteralPath $zipFile -DestinationPath $dest -Force
+        return $dest
+    }
+
+    $Tools = @(
+        @{ Key = 'git';     Label = 'Git';             Why = 'version control, needed for any GitHub work';        Cmd = 'git' },
+        @{ Key = 'gh';      Label = 'GitHub CLI (gh)'; Why = 'GitHub from the terminal: pull requests, issues';     Cmd = 'gh' },
+        @{ Key = 'node';    Label = 'Node.js LTS';     Why = 'runs JavaScript tools and the brain checker';         Cmd = 'node' },
+        @{ Key = 'vercel';  Label = 'Vercel CLI';      Why = 'deploy websites to Vercel (adds Node.js)';            Cmd = 'vercel' },
+        @{ Key = 'claude';  Label = 'Claude Code';     Why = 'Claude in the terminal, for developers (adds Git)';   Cmd = 'claude' },
+        @{ Key = 'desktop'; Label = 'GitHub Desktop';  Why = 'GitHub with buttons instead of commands';            Cmd = $null },
+        @{ Key = 'vscode';  Label = 'VS Code';         Why = 'code and text editor';                                Cmd = 'code' }
+    )
+    function Test-Installed($Tool) {
+        if ($Tool.Key -eq 'desktop') { return (Test-Path (Join-Path $env:LOCALAPPDATA 'GitHubDesktop\GitHubDesktop.exe')) }
+        return (Have $Tool.Cmd)
+    }
+    function Get-ToolVersion($Tool) {
+        try {
+            switch ($Tool.Key) {
+                'desktop' { return 'app installed' }
+                'vscode'  { return 'VS Code ' + ((& code --version 2>$null) | Select-Object -First 1) }
+                'node'    { return 'node ' + (& node --version 2>$null) }
+                default   { return ((& $Tool.Cmd --version 2>$null) | Select-Object -First 1) }
+            }
+        } catch { return 'installed' }
+    }
+
+    function Install-Tool($Key) {
+        switch ($Key) {
+            'git' {
+                if (Install-Winget 'Git.Git') { return }
+                Write-Host 'Using the per-user Git instead (no admin needed).'
+                $url = Get-LatestAsset 'git-for-windows/git' $(if ($Arm) { '^PortableGit-.*-arm64\.7z\.exe$' } else { '^PortableGit-.*-64-bit\.7z\.exe$' })
+                $exe = Join-Path $Work 'PortableGit.exe'
+                Get-File $url $exe
+                $dest = Join-Path $Programs 'Git'
+                Start-Process -FilePath $exe -ArgumentList @('-y', "-o`"$dest`"") -Wait
+                Add-UserPath (Join-Path $dest 'cmd')
+                [Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', (Join-Path $dest 'bin\bash.exe'), 'User')
+            }
+            'gh' {
+                if (Install-Winget 'GitHub.cli') { return }
+                Write-Host 'Using the per-user GitHub CLI instead (no admin needed).'
+                $dest = Expand-ToPrograms (Get-LatestAsset 'cli/cli' $(if ($Arm) { '_windows_arm64\.zip$' } else { '_windows_amd64\.zip$' })) 'gh'
+                Add-UserPath (Join-Path $dest 'bin')
+            }
+            'node' {
+                if (Install-Winget 'OpenJS.NodeJS.LTS') { return }
+                Write-Host 'Using the per-user Node.js instead (no admin needed).'
+                $lts = (Invoke-RestMethod -UseBasicParsing -Uri 'https://nodejs.org/dist/index.json') | Where-Object { $_.lts } | Select-Object -First 1
+                $plat = $(if ($Arm) { 'win-arm64' } else { 'win-x64' })
+                $dest = Expand-ToPrograms "https://nodejs.org/dist/$($lts.version)/node-$($lts.version)-$plat.zip" 'nodejs'
+                $inner = (Get-ChildItem -LiteralPath $dest -Directory | Select-Object -First 1).FullName
+                Add-UserPath $inner
+            }
+            'vercel' {
+                & npm.cmd install -g --no-fund --no-update-notifier vercel | Out-Host
+                Update-SessionPath
+            }
+            'claude' {
+                # Its own process: Anthropic's installer calls "exit", which would close this window.
+                Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', "[Net.ServicePointManager]::SecurityProtocol='Tls12'; irm https://claude.ai/install.ps1 | iex" -Wait -NoNewWindow
+                Add-UserPath (Join-Path $env:USERPROFILE '.local\bin')
+            }
+            'desktop' {
+                if (Install-Winget 'GitHub.GitHubDesktop' -UserScope) { return }
+                $exe = Join-Path $Work 'GitHubDesktopSetup.exe'
+                Get-File 'https://central.github.com/deployments/desktop/desktop/latest/win32' $exe
+                Start-Process -FilePath $exe -Wait
+            }
+            'vscode' {
+                if (Install-Winget 'Microsoft.VisualStudioCode' -UserScope) { return }
+                $exe = Join-Path $Work 'VSCodeUserSetup.exe'
+                Get-File $(if ($Arm) { 'https://update.code.visualstudio.com/latest/win32-arm64-user/stable' } else { 'https://update.code.visualstudio.com/latest/win32-x64-user/stable' }) $exe
+                Start-Process -FilePath $exe -ArgumentList '/VERYSILENT', '/NORESTART', '/MERGETASKS=!runcode' -Wait
+                Update-SessionPath
+            }
+        }
+    }
+
+    function Setup-Tools {
+        Step 'Developer tools'
+        Write-Host "Pick what you need. Anything already installed is skipped.`n"
+        for ($i = 0; $i -lt $Tools.Count; $i++) {
+            $t = $Tools[$i]
+            $mark = $(if (Test-Installed $t) { '  (already installed)' } else { '' })
+            Write-Host ('  {0}  {1,-16} {2}{3}' -f ($i + 1), $t.Label, $t.Why, $mark)
+        }
+        Write-Host '  a  All of the above'
+        $answer = Read-Host 'Type the numbers you want, separated by spaces (for example: 1 2 5), or press Enter to skip'
+        $picked = @()
+        if ($answer -match '[aA]') { $picked = $Tools.Key }
+        else {
+            foreach ($n in ($answer -split '[\s,]+')) {
+                if ($n -match '^\d+$' -and [int]$n -ge 1 -and [int]$n -le $Tools.Count) { $picked += $Tools[[int]$n - 1].Key }
+            }
+        }
+        if ($picked -contains 'vercel' -and $picked -notcontains 'node') { $picked += 'node' }   # Vercel CLI runs on Node.js
+        if ($picked -contains 'claude' -and $picked -notcontains 'git') { $picked += 'git' }     # Claude Code on Windows needs Git
+        if (-not $picked) { Write-Host 'No tools picked.'; return }
+
+        $results = @()
+        foreach ($t in $Tools) {
+            if ($picked -notcontains $t.Key) { continue }
+            if (Test-Installed $t) { $results += ,@($t.Label, "already installed: $(Get-ToolVersion $t)"); continue }
+            Step "Installing $($t.Label)"
+            try { Install-Tool $t.Key } catch { Write-Host "  $($_.Exception.Message)" -ForegroundColor Yellow }
+            if (Test-Installed $t) { $results += ,@($t.Label, "installed: $(Get-ToolVersion $t)") }
+            else { $results += ,@($t.Label, "NOT installed, see the guide's developer tools section") }
+        }
+        Step 'Developer tools summary'
+        foreach ($r in $results) { Write-Host ('  {0,-16} {1}' -f $r[0], $r[1]) }
+        Write-Host ''
+        Write-Host 'Open a NEW PowerShell window before using these commands, so it picks up the new tools.'
+        Write-Host 'Next steps for developers: run "gh auth login", and "claude" to sign in to Claude Code.'
+    }
+
+    # -------------------------------------------------------------------------
+    try {
+        Clear-Host
+        Write-Host 'Project Brain setup for Windows' -ForegroundColor White
+        $mode = $(if ($env:PB_TOOLS) { '3' } else { '' })
+        if (-not $mode) {
+            Write-Host ''
+            Write-Host 'What do you want to set up?'
+            Write-Host '  1  Project Brain only (most people choose this; installs nothing)'
+            Write-Host '  2  Project Brain and developer tools (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code and more)'
+            Write-Host '  3  Developer tools only'
+            $mode = (Read-Host 'Type 1, 2 or 3 and press Enter').Trim()
+        }
+        switch ($mode) {
+            '2' { Setup-Brain; Setup-Tools }
+            '3' { Setup-Tools }
+            default { Setup-Brain }
+        }
 
         Step 'Done.'
-        Write-Host $next
-        Invoke-Item -LiteralPath $BrainHome
-        if ($claude -like 'shell:*') { Start-Process explorer.exe $claude } elseif ($claude) { Start-Process $claude }
+        if ($script:BrainDone) {
+            Write-Host $script:Next
+            Invoke-Item -LiteralPath $BrainHome
+            if ($script:Claude -like 'shell:*') { Start-Process explorer.exe $script:Claude } elseif ($script:Claude) { Start-Process $script:Claude }
+        }
     } catch {
         Write-Host ''
         Write-Host "Problem: $($_.Exception.Message)" -ForegroundColor Red

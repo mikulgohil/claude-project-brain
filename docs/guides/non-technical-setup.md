@@ -231,6 +231,39 @@ Then read [QUICKSTART.md](../../QUICKSTART.md) for everyday use.
 
 ---
 
+## Developer tools (optional)
+
+Project Brain needs none of these; they are for developers and tech leads on a new laptop.
+The setup script asks "What do you want to set up?": 1 Project Brain only, 2 Project Brain and developer tools, 3 developer tools only.
+It then shows a menu, skips anything already installed, and prints a summary with versions.
+
+| Tool | For | Mac route | Windows route |
+|---|---|---|---|
+| Git | Any GitHub work | Homebrew, else Apple's command line tools (a dialog, 1 to 2 GB) | winget `Git.Git`, else per-user PortableGit |
+| GitHub CLI (gh) | Pull requests and issues | Homebrew, else per-user zip in `~/.local/bin` | winget `GitHub.cli`, else per-user zip |
+| Node.js LTS | JavaScript tools, the brain checker | Official LTS tarball in `~/.local/node`, always | winget `OpenJS.NodeJS.LTS`, else per-user zip |
+| Vercel CLI | Deploying to Vercel | `npm install -g vercel` (adds Node.js) | same |
+| Claude Code | Claude in the terminal | Anthropic's `install.sh` | Anthropic's `install.ps1`, in its own process because it calls exit (adds Git) |
+| GitHub Desktop | GitHub with buttons | Homebrew cask, else app zip into Applications | winget user scope, else official installer |
+| VS Code | Editor | Homebrew cask, else app zip into Applications | winget user scope, else user installer |
+
+Homebrew is offered only when the account is an admin, and only with a yes; `PB_NO_HOMEBREW=1` turns it off.
+Without admin rights every tool except Git on Mac installs per user, and `~/.zprofile` gets one PATH line.
+On Windows a declined or failed admin prompt falls back to the per-user install, added to the user PATH.
+
+Tools only:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" project-brain --tools
+```
+
+```powershell
+$env:PB_TOOLS='1'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')
+```
+
+Afterwards open a new terminal window and run `gh auth login` and `claude`.
+"Let Claude do it" cannot install tools, because Cowork runs in the cloud, not on the laptop.
+
 ## Troubleshooting
 
 | Problem | Fix |
@@ -259,5 +292,5 @@ For anyone who wants to check before running them: [`setup/mac/install-project-b
    A folder that already exists is renamed with the date, never deleted.
 5. Write `START HERE.txt` with the next steps, open the folder, and open Claude.
 
-They need no admin rights, install no software, and change no system settings.
+With option 1 (Project Brain only) they need no admin rights, install no software, and change no system settings; developer tools are installed only when picked from the menu.
 To move the download to the company GitHub organisation, change `REPO` at the top of both scripts.

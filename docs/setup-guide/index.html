@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up Project Brain</title>
-<meta name="claude:search" content="A step-by-step setup checklist for putting Project Brain into the Claude desktop app on a Mac or Windows laptop, written for people who are not technical. Pick your computer, follow six steps, tick each one off, and copy ready-made prompts so Claude can do the setup, guide you, check your setup or fix a problem. Looks like a quick-start card from a new device box, with a Mac and Windows comparison, a glossary, a troubleshooting finder and a section for the tech lead.">
+<meta name="claude:search" content="A step-by-step setup checklist for putting Project Brain into the Claude desktop app on a Mac or Windows laptop, written for people who are not technical. Pick your computer, follow six steps, tick each one off, and copy ready-made prompts so Claude can do the setup, guide you, check your setup or fix a problem. Looks like a quick-start card from a new device box, with a Mac and Windows comparison, a glossary, a troubleshooting finder an optional developer tools installer (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code, GitHub Desktop, VS Code) and a section for the tech lead.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -161,6 +161,7 @@ th{font-weight:800;border-bottom:2px solid var(--ink)}
     <li>About 15 minutes</li>
     <li>A GitHub account only if your tech lead asks you to use one</li>
    </ul>
+   <p class="meta">Developer or tech lead? The same setup can also install your tools: see <a href="#dev-tools">developer tools</a>.</p>
   </div>
   <div class="card">
    <h3>How it works</h3>
@@ -244,7 +245,8 @@ If you cannot download from GitHub because your workspace has no internet access
        <div class="cmd"><pre id="cmd-win">[Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')</pre><button type="button" class="copy" data-copy="cmd-win">Copy</button></div>
       </div>
       <ol class="do" start="3">
-       <li>It shows four short steps. When it asks <b>"Type 1, 2 or 3"</b>, type <b>1</b> and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span> to get the demo project. Type <b>2</b> instead if your tech lead sent you a project zip file; then drag that file into the window when asked.</li>
+       <li>First it asks <b>"What do you want to set up?"</b>. Type <b>1</b> (Project Brain only) and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>. Choose 2 only if you are a developer and want <a href="#dev-tools">developer tools</a> too.</li>
+       <li>Next it asks which project brain you want. Type <b>1</b> and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span> to get the demo project. Type <b>2</b> instead if your tech lead sent you a project zip file; then drag that file into the window when asked.</li>
        <li>When it says <b>Done</b>, it opens your Project Brain folder and Claude. Press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span> to close the text window.</li>
       </ol>
      </div>
@@ -473,6 +475,53 @@ Explain in plain words what this means, then give me the simplest fix, one step 
  </div>
 </section>
 
+<section class="band" id="dev-tools" style="padding-top:0">
+ <div class="wrap narrow">
+  <h2>Developer tools (optional)</h2>
+  <p>Project Brain does not need any of these. They are for developers and tech leads setting up a new laptop. The setup asks which ones you want and skips anything already installed.</p>
+  <div class="tbl"><table>
+   <thead><tr><th>Tool</th><th>What it is for</th><th>Who needs it</th></tr></thead>
+   <tbody>
+    <tr><td><b>Git</b></td><td>Version control; needed for any GitHub work</td><td>Developers, tech leads</td></tr>
+    <tr><td><b>GitHub CLI</b> (gh)</td><td>Pull requests and issues from the terminal</td><td>Developers, tech leads</td></tr>
+    <tr><td><b>Node.js LTS</b></td><td>Runs JavaScript tools and the brain checker</td><td>Developers</td></tr>
+    <tr><td><b>Vercel CLI</b></td><td>Deploy websites to Vercel; adds Node.js</td><td>Developers on Vercel projects</td></tr>
+    <tr><td><b>Claude Code</b></td><td>Claude in the terminal; runs Project Brain setup and ingest</td><td>Developers, tech leads</td></tr>
+    <tr><td><b>GitHub Desktop</b></td><td>GitHub with buttons; keeps a project folder up to date</td><td>Anyone using step 4, GitHub Desktop</td></tr>
+    <tr><td><b>VS Code</b></td><td>Code and text editor</td><td>Developers</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3 style="margin-top:28px">Install them</h3>
+  <p>Use the one-line setup from step 2 and choose <b>2</b> (Project Brain and developer tools), or use this line for the tools only. Then type the numbers of the tools you want, for example <b>1 2 3 5</b>, or <b>a</b> for all.</p>
+  <div class="mac-only"><div class="cmd"><pre id="cmd-mac-tools">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" project-brain --tools</pre><button type="button" class="copy" data-copy="cmd-mac-tools">Copy</button></div></div>
+  <div class="win-only"><div class="cmd"><pre id="cmd-win-tools">$env:PB_TOOLS='1'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')</pre><button type="button" class="copy" data-copy="cmd-win-tools">Copy</button></div></div>
+
+  <h3 style="margin-top:28px">What happens on your computer</h3>
+  <div class="mac-only">
+   <ol class="do">
+    <li>If your account has admin rights, it offers <b>Homebrew</b>, the standard Mac installer that also keeps tools updated. It asks for your Mac password. Say no, or have no admin rights, and every tool except Git is installed just for you, in your home folder.</li>
+    <li><b>Git</b> comes from Apple's developer tools: a window asks you to click <b>Install</b> (1 to 2 GB, 5 to 20 minutes).</li>
+    <li><b>Node.js</b> is always the official LTS version from nodejs.org, installed just for you.</li>
+    <li><b>Claude Code</b> uses Anthropic's official installer. <b>GitHub Desktop</b> and <b>VS Code</b> go into Applications.</li>
+    <li>It adds one line to your <b>.zprofile</b> file so new Terminal windows find the tools.</li>
+   </ol>
+  </div>
+  <div class="win-only">
+   <ol class="do">
+    <li>Each tool is tried with <b>winget</b>, the installer built into Windows 10 and 11. Git, GitHub CLI and Node.js may show the Windows admin prompt.</li>
+    <li>No admin rights, or you click <b>No</b>: that tool is installed just for you instead, in your own Programs folder, with no admin needed.</li>
+    <li><b>Claude Code</b> on Windows needs Git, so choosing it adds Git automatically. It uses Anthropic's official installer.</li>
+    <li><b>Node.js</b> is the official LTS version. <b>GitHub Desktop</b> and <b>VS Code</b> install just for you.</li>
+   </ol>
+  </div>
+  <p>At the end it shows a summary with the version of each tool. Open a <b>new</b> <span class="mac-only">Terminal</span><span class="win-only">PowerShell</span> window, then sign in:</p>
+  <div class="cmd"><pre id="cmd-signin">gh auth login
+claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</button></div>
+  <p class="note">"Let Claude do it" in step 2 cannot install these: Claude's Cowork workspace runs in the cloud, not on your laptop. Each tool can also be installed from its own website: <a href="https://git-scm.com/downloads">git-scm.com</a>, <a href="https://cli.github.com">cli.github.com</a>, <a href="https://nodejs.org">nodejs.org</a>, <a href="https://vercel.com/docs/cli">vercel.com/docs/cli</a>, <a href="https://docs.claude.com/en/docs/claude-code/setup">Claude Code setup</a>, <a href="https://desktop.github.com">desktop.github.com</a>, <a href="https://code.visualstudio.com">code.visualstudio.com</a>.</p>
+ </div>
+</section>
+
 <section class="band" id="words" style="padding-top:0">
  <div class="wrap narrow">
   <h2>Words you will see</h2>
@@ -504,6 +553,10 @@ Explain in plain words what this means, then give me the simplest fix, one step 
    <details><summary>The GitHub connector connects but finds no project, or can't read the repository</summary><div><p>The project is private. Your GitHub account needs access, and the project's owner must give the Claude app access to that project; only the owner can do the second part. Send your tech lead the link to this page. Meanwhile, use the project folder in step 4.</p></div></details>
    <details><summary>Claude says "I can't find that project"</summary><div><p>Use the exact name your tech lead gave you. With a folder, check the Cowork project uses the project's own folder, and that it contains a <b>docs</b> folder.</p></div></details>
    <details><summary>Claude answers but without "Working on:" at the top</summary><div><p>The plugin is not switched on. Check step 3, then start a new conversation.</p></div></details>
+   <details><summary>"command not found" or "is not recognized" right after installing a developer tool</summary><div><p>Close the Terminal or PowerShell window and open a new one. New tools are only found by windows opened after the install.</p></div></details>
+   <details><summary>Mac: a window asks to install "command line developer tools"</summary><div><p>That is Apple's installer for Git. Click <b>Install</b>, accept the licence, and wait until it says it is done (5 to 20 minutes), then press <kbd>Return</kbd> in the setup window.</p></div></details>
+   <details><summary>Windows: "Do you want to allow this app to make changes to your device?"</summary><div><p>That is the Windows admin prompt, shown when Git, GitHub CLI or Node.js install for all users. Click <b>Yes</b> if you can. If you cannot, click <b>No</b>: the setup then installs that tool just for you, without admin rights.</p></div></details>
+   <details><summary>A developer tool says NOT installed in the summary</summary><div><p>Run the setup again and pick only that tool; most failures are a dropped download. Still failing: use the "Fix my problem" prompt with a screenshot of the summary, or install it from its own website (links in the developer tools section).</p></div></details>
    <details><summary>My Documents folder is in OneDrive</summary><div><p>That is fine. The setup follows it. Choose the same folder in Cowork.</p></div></details>
    <details><summary>The answers look out of date</summary><div><p>Folder from a zip: repeat step 2 for a fresh copy. GitHub Desktop: click <b>Fetch origin</b>, then <b>Pull origin</b>. Connector: it is always current; tell your tech lead the brain needs updating.</p></div></details>
    <details><summary>Claude mentions a different client's project</summary><div><p>Stop, say "wrong project", start a new conversation, and tell your delivery manager. Use one conversation per project.</p></div></details>
