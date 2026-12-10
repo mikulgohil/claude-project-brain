@@ -153,3 +153,8 @@
 - Summary: Mikul uploaded and published 0.3.2 in the Claude app ("Your organization publishes member skills and plugins automatically"; access: available to everyone; frozen per version). The app lists it as "Hztl project brain". The setup page, both Claude instruction files and the video now use that name and tell people to add it if it is listed but not added. README section 20 adds the publish route for updates; STATUS records the publish and closes E5: the GitHub connector is on the Plugins page under Connectors (seen in the app, read-only).
 - Files touched: docs/setup-guide/index.html, setup/CLAUDE-SETUP.md, setup/CLAUDE-CODE-SETUP.md, setup-video/page/scenes.js, README.md, docs/STATUS.md, docs/log.md.
 - Decisions: corrects an earlier statement that member uploads stay personal; in this organisation members can publish to everyone.
+
+## 2026-12-10 (local) - README diagram
+- Summary: replaced the ASCII "How it works" block with a drawn SVG (docs/images/how-it-works.svg) in Horizontal colours; idea 2 now says the plugin is published to the whole organisation; removed a duplicate scripts/sync.mjs line from the file tree and put evals/ under the plugin.
+- Files touched: README.md, docs/images/how-it-works.svg, docs/log.md.
+- Decisions: hand-drawn SVG rather than an AI image, because generated images garble text; system fonts, because GitHub does not load web fonts inside SVG images.

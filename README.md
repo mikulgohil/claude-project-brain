@@ -49,23 +49,11 @@ So knowledge about one project is scattered across people and tools.
 
 ## 2. How it works
 
-```
-                     Project GitHub repo  =  the project brain
-        CLAUDE.md . docs/ (state, decisions, rules, delivery, ...) . component cards
-             ^ read (GitHub connector, read-only)          ^ read + pull requests (local clone)
-             |                                             |
-   PM / BA / QA in Cowork or Chat                 Developer / brain owner in Claude Code
-             |                                             |
-             |  capture -> Jira "brain inbox" item  ---->  ingest -> one pull request
-             |                                             |       (brain owner reviews)
-             +-------- same org plugin: hztl-project-brain (skills, agents, hooks) --------+
-             |
-   Jira . Confluence . Slack . Microsoft 365 connectors (each person's own login)
-```
+![How Project Brain works: the project GitHub repo is the brain; PMs read it from Chat or Cowork and suggest changes through a Jira brain inbox; developers read it in Claude Code and turn the inbox into one reviewed pull request; everyone has the same org plugin and their own connector logins](docs/images/how-it-works.svg)
 
 Four ideas:
 1. **Knowledge lives in the project repo** under one standard layout, plus a card next to each component's code.
-2. **Behaviour lives in one org plugin** (`hztl-project-brain`), set to Required by the admin, so it appears in Chat, Cowork and Claude Code for everyone with no setup.
+2. **Behaviour lives in one org plugin** (`hztl-project-brain`), published to the whole organisation (an admin can also make it Required), so it appears in Chat, Cowork and Claude Code for everyone with no setup.
 3. **Every change is reviewed.** Developers propose changes as pull requests. PMs propose them through a Jira **brain inbox** (the GitHub connector is read-only), and the brain owner turns the inbox into a pull request.
 4. **Claude never loads the whole brain.** It reads a small map, the current state, then only the files the question needs, so it works the same for 10 or 500 components.
 
@@ -98,7 +86,6 @@ plugins/hztl-project-brain/
   skills/setup/assets/                 CODEOWNERS template, CLAUDE.md section, .claude/rules/brain.md
   agents/                              brain-reviewer, card-drafter
   hooks/                               hooks.json, secret-guard, brain-validate
-scripts/sync.mjs                       writes the generated copies; --check for CI
   evals/                               skill eval suite (claude plugin eval), fixtures generated from the demo
 demo/harbourline-website/              a complete sample project brain to try and to test against
 scripts/sync.mjs                       writes the generated copies and eval fixtures; --check for CI
