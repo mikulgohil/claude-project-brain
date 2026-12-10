@@ -9,6 +9,8 @@ Before your own project is set up, make sure you can see the demo repo (`project
 
 ## One-time setup (about 2 minutes)
 
+New computer, nothing installed, or the GitHub connector will not connect? Follow [the full setup guide](docs/guides/non-technical-setup.md): it has a one-line setup script for Mac and Windows and two ways to work without the connector.
+
 1. Open Claude (the desktop app with **Cowork**, or claude.ai).
    The **Project Brain** plugin is already installed by your admin.
 2. Open **Connectors** and click **Connect** on:

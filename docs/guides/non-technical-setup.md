@@ -1,0 +1,263 @@
+# Setting up Project Brain on a computer with nothing installed
+
+For PMs, BAs, QA, designers and delivery managers on a Mac or Windows computer.
+You do not need Homebrew, git, the GitHub CLI, Node or a terminal habit.
+Follow the parts in order; each part has a plan B and a plan C if plan A does not work.
+
+Who does what:
+
+| Part | Who | Time |
+|---|---|---|
+| 0. Why it failed before | Tech lead reads this | 3 min |
+| 1. Install Claude | You | 5 min |
+| 2. Get the plugin | You (or nothing, if your admin installed it) | 2 min |
+| 3. Give Claude the project knowledge | You, with one step from the tech lead | 5 min |
+| 4. Connect Jira, Confluence, Slack | You | 3 min |
+| 5. Check it works | You | 3 min |
+
+Menu names come from Anthropic's help centre (December 2026).
+The Claude app changes often, so a button may be called something slightly different; the guide gives the alternative name where one is known.
+
+---
+
+## 0. Why the GitHub connector "did not take" (for the tech lead)
+
+Claude's GitHub connector can read a **private** repo only when **both** of these are true:
+
+1. The person's own GitHub account can see the repo (they are a collaborator or an organisation member).
+2. The **Claude GitHub App** was given access to that repo **by the repo's owner** (or an organisation admin).
+   A collaborator cannot grant this for someone else's repo, however they click.
+
+The demo brain, `mikulgohil/project-brain-demo`, is private and owned by a personal account.
+So for anyone other than the owner, step 2 is missing, and the connector shows no repo or returns nothing.
+Section 3, option 1 lists the exact fix.
+Options 2 and 3 avoid the connector entirely.
+
+### "When I fork the repo I can't make it private"
+
+That is a GitHub rule, not a setting you missed: **a fork of a public repo is always public and its visibility cannot be changed.**
+`claude-project-brain` is public, so every fork of it is public.
+
+You almost certainly do not need a fork:
+
+| Why you forked | What to do instead |
+|---|---|
+| To install the plugin | Do not fork. Use part 2 (admin install, or upload the plugin zip). |
+| To see a project's knowledge | Do not fork. Use part 3. |
+| The admin needs a private company copy to sync as the org marketplace (organisation marketplaces refuse public repos) | **Import** instead of fork, see below. |
+
+**Plan A: GitHub Import (browser only, gives a private copy).**
+1. Go to `https://github.com/new/import`.
+2. "Your old repository's clone URL": `https://github.com/mikulgohil/claude-project-brain.git`
+3. Owner: your company organisation. Name: `claude-project-brain`.
+4. Choose **Private**, click **Begin import**, wait for the email.
+
+The copy is independent: it is not linked to the original and can stay private for ever.
+
+**Plan B: "Use this template" (browser only).**
+The repo owner first ticks **Settings > General > Template repository**.
+Then anyone clicks **Use this template > Create a new repository**, chooses the owner and **Private**.
+
+**Plan C: create an empty private repo and upload.**
+Create a new private repo, then on the original click **Code > Download ZIP**, unzip it, and drag the files into **Add file > Upload files** on the new repo.
+Slow for many files, but needs nothing but a browser.
+
+A public fork you already made can be deleted under its **Settings > Danger zone > Delete this repository** once the private copy exists.
+Check you are on the fork, not the original, before deleting.
+
+---
+
+## 1. Install Claude Desktop
+
+**Plan A: the download page.**
+1. Open `https://claude.ai/download` in your browser.
+2. Mac: open the downloaded file and drag **Claude** into **Applications**.
+   Windows: run the downloaded installer.
+3. Open Claude and sign in with your **work** email.
+4. Check you can see **Cowork** in the app.
+   If you cannot, your plan or your admin has not turned Cowork on: ask your Claude admin.
+
+**Plan B: the setup script installs nothing, but it checks for Claude** and opens the download page for you if it is missing (part 2, plan B).
+
+**Plan C: use Claude in the browser** at `https://claude.ai` for asking questions.
+Local folders (part 3, options 2 and 3) need the desktop app; the GitHub connector (option 1) works in the browser too.
+
+---
+
+## 2. Get the Project Brain plugin
+
+**Plan A: your admin installed it for everyone.**
+If your admin set Project Brain to **Required**, there is nothing to do.
+Check: in Cowork click **Customize** (or **Explore**) **> Plugins**, and look for **project-brain**.
+
+**Plan B0: let Claude do it (no Terminal).**
+Make an empty `Documents/Project Brain` folder, open it in Cowork with **Use an existing folder**, and paste the "set it up for me" prompt from the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT).
+Claude downloads the repo, builds `project-brain-plugin.zip` and copies the demo brain into the folder.
+It needs Cowork network egress to reach GitHub, which admins can switch off; if Claude reports no internet access, use plan B.
+The page also has prompts for "guide me", "fix my problem" and "check my setup".
+
+**Plan B: run the setup script (recommended when plan A is not done yet).**
+It downloads the plugin, builds the file Claude needs, and optionally puts a project brain on your computer (part 3).
+It installs nothing else and only writes to `Documents/Project Brain`.
+
+Mac:
+1. Press **Cmd + Space**, type **Terminal**, press Return.
+2. Paste this line and press Return:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)"
+```
+
+3. Answer the one question (1, 2 or 3; see part 3).
+
+Windows:
+1. Click **Start**, type **PowerShell**, click **Windows PowerShell**.
+2. Paste this line and press Enter:
+
+```powershell
+[Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')
+```
+
+3. Answer the one question.
+
+If pasting a command is not possible, your tech lead can send you the `setup` folder instead:
+Mac users double-click `setup/mac/install-project-brain.command`; Windows users double-click `setup/windows/Install Project Brain.bat`.
+The first time, the computer warns you about a downloaded file; see "Troubleshooting" for the two clicks that allow it.
+
+Then upload the plugin:
+1. In Claude, click **Cowork**.
+2. In the left sidebar click **Customize** (newer versions: **Explore**), then **Plugins**.
+3. Click **Add**, then **Upload plugin**.
+4. Choose `Documents/Project Brain/project-brain-plugin.zip`.
+
+**Plan C: the tech lead sends you the plugin zip.**
+The tech lead runs the script once and sends `project-brain-plugin.zip` by Teams, Slack or email.
+You upload it as in plan B.
+
+To update the plugin later, run the script again and upload the new zip.
+
+---
+
+## 3. Give Claude the project knowledge
+
+Pick one option per project.
+They can be mixed: one project through the connector, another as a folder.
+
+| | Option 1: GitHub connector | Option 2: GitHub Desktop folder | Option 3: zip folder |
+|---|---|---|---|
+| You need a GitHub account | Yes | Yes | No |
+| Tech lead must | Grant access (2 steps below) | Give you repo access | Send a zip |
+| Stays up to date | Automatically | One click ("Pull") | Ask for a new zip |
+| Works in the browser | Yes | No, desktop app | No, desktop app |
+| Best for | Normal use, once your admin set it up | When the connector will not connect | Trying it out, or no GitHub at all |
+
+### Option 1: GitHub connector
+
+**Tech lead (repo owner) first, both steps:**
+1. Give the person access to the repo.
+   Organisation repo: add them to a team with **Read**.
+   Personal repo: **Settings > Collaborators > Add people** (personal repos have no read-only role; collaborators can also push).
+2. Give the Claude app access to the repo.
+   Personal repo: `https://github.com/settings/installations` > **Claude** > **Configure** > **Repository access** > add the repo > **Save**.
+   Organisation repo: an organisation owner does the same under **Organisation settings > GitHub Apps**, and approves the Claude app if third-party access is restricted.
+
+**Then you:**
+1. In Claude: **Customize** (or **Settings**) **> Connectors**, find **GitHub**, click **Connect**.
+2. Sign in to GitHub with the account the tech lead gave access to, and click **Authorize**.
+3. If your company uses GitHub single sign-on: go to `https://github.com/settings/applications`, open **Claude**, and click **Grant** next to your company organisation.
+4. Start a new conversation and say "Work on Harbourline website" (or your project's name).
+
+If it says it cannot read the repo, go through "Connector still does not work" under Troubleshooting, then switch to option 2 or 3.
+
+### Option 2: GitHub Desktop and a local folder (no command line)
+
+GitHub Desktop is GitHub's own free app with buttons instead of commands; it brings its own git, so nothing else gets installed.
+
+1. Download it from `https://desktop.github.com` and install it.
+2. Open it and choose **Sign in to GitHub.com**; sign in in the browser.
+3. **File > Clone repository**, pick the project repo from the list.
+4. **Local path**: choose `Documents/Project Brain` (create the folder if needed), click **Clone**.
+5. In Claude, click **Cowork**, create a new project, choose **Use an existing folder**, pick the cloned folder, and allow access when asked.
+6. Say "Work on <project name>".
+
+To update: open GitHub Desktop, click **Fetch origin**, then **Pull origin** if it appears.
+Do it at the start of each week, or before anything important.
+
+Do not change files in this folder yourself.
+Captures still go to the Jira brain inbox for the tech lead to approve, exactly as with the connector.
+
+### Option 3: a zip folder (no GitHub at all)
+
+**For the demo project**: run the setup script (part 2, plan B) and type **1**.
+It puts the sample Harbourline brain in `Documents/Project Brain/Harbourline website`.
+
+**For a real project**:
+1. The tech lead opens the project repo on github.com, clicks **Code > Download ZIP**, and sends you the zip.
+   Rename it to the project name first, for example `Acme website.zip`, so the folder gets a clear name.
+2. Run the setup script and type **2**, then drag the zip into the window and press Return.
+   Without the script: double-click the zip to unpack it and move the folder into `Documents/Project Brain`.
+3. In Claude, click **Cowork**, create a new project, choose **Use an existing folder**, and pick that folder.
+4. Say "Work on <project name>".
+
+This is a snapshot: it does not update itself.
+Ask for a new zip when the project moves on; running the script again keeps your old copy with a date in its name.
+
+---
+
+## 4. Connect Jira, Confluence and Slack
+
+These are optional for reading the brain, but needed for live status, captures and publishing.
+
+1. In Claude: **Customize** (or **Settings**) **> Connectors**.
+2. Click **Connect** on **Atlassian** (Jira and Confluence), **Slack**, and **Microsoft 365** if your team uses Teams or Outlook.
+3. Sign in with your own work account each time.
+
+You only ever see what your own account can see.
+If a connector is not in the list, your Claude admin has not enabled it yet.
+
+---
+
+## 5. Check it works
+
+| Say | Expect |
+|---|---|
+| "Work on Harbourline website" | First line "Working on: Harbourline website (Harbourline)" and a three-line summary |
+| "Why is video autoplay turned off?" | An answer citing decision 0019, which replaced 0007 |
+| "What are the open risks?" | A list citing `delivery/raid-log.md` |
+| "Who is the CEO of Harbourline?" | "Not in the project brain yet." |
+
+If all four behave like this, you are set up.
+Then read [QUICKSTART.md](../../QUICKSTART.md) for everyday use.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Mac: "cannot be opened because Apple cannot check it" when double-clicking the `.command` file | Click **Done**, open **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to the file, then confirm. Or use the Terminal paste line in part 2 instead, which avoids this warning. |
+| Mac: "permission denied" when double-clicking | The file lost its permission in email. Use the Terminal paste line in part 2. |
+| Windows: "Windows protected your PC" | Click **More info**, then **Run anyway**. |
+| Windows: "running scripts is disabled on this system" | Use the `.bat` file or the paste line in part 2: both allow the script for this one run only. |
+| "Could not download from GitHub" | Check the internet connection. Some company networks or VPNs block GitHub downloads: try off the VPN, or ask the tech lead for the plugin zip and the brain zip (part 2 plan C, part 3 option 3). |
+| No **Upload plugin** button, or the upload is refused | Your organisation turned off personal plugins. Ask your Claude admin to install Project Brain for you (part 2, plan A). |
+| No **Cowork** in the app | Cowork is not enabled for your plan or organisation. Ask your Claude admin. Use claude.ai with option 1 meanwhile. |
+| No **Use an existing folder** in Cowork | Update the Claude app (Claude menu > Check for updates), then try again. |
+| Claude says "I can't find that project" | Use the exact project name from the tech lead, or the folder may be missing `docs/brain.yaml`: ask for a fresh zip. |
+| Connector still does not work | Check in this order: you signed in to the GitHub account that has access; the tech lead did both owner steps in option 1; you clicked **Grant** for single sign-on; disconnect and reconnect GitHub in Connectors. Still failing: use option 2 or 3 today and send the tech lead a screenshot. |
+| Documents is in OneDrive (Windows) | That is fine; the script follows it. Pick the same folder in Cowork. |
+| The answer looks old (options 2 and 3) | Option 2: **Fetch origin**, then **Pull origin** in GitHub Desktop. Option 3: ask for a new zip and run the script again. |
+
+## What the setup scripts do, exactly
+
+For anyone who wants to check before running them: [`setup/mac/install-project-brain.command`](../../setup/mac/install-project-brain.command) and [`setup/windows/install-project-brain.ps1`](../../setup/windows/install-project-brain.ps1).
+
+1. Check the Claude app is installed; if not, open the download page and wait.
+2. Download this repo as a zip from GitHub (no git needed).
+3. Package `plugins/project-brain` (without its test suite) as `Documents/Project Brain/project-brain-plugin.zip`.
+4. Optionally copy the demo brain, or unpack a brain zip you were sent, into `Documents/Project Brain/<name>`.
+   A folder that already exists is renamed with the date, never deleted.
+5. Write `START HERE.txt` with the next steps, open the folder, and open Claude.
+
+They need no admin rights, install no software, and change no system settings.
+To move the download to the company GitHub organisation, change `REPO` at the top of both scripts.

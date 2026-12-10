@@ -8,7 +8,7 @@ Everyone reads the same knowledge, stored in the project's own GitHub repo and o
 > Status: v0.3.1, ready for a pilot. What is done and pending: [docs/STATUS.md](docs/STATUS.md). Try it first on the [demo brain](demo/harbourline-website/), run the [pilot runbook](docs/pilot/RUNBOOK.md).
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
-> Non-technical users: start with [QUICKSTART.md](QUICKSTART.md).
+> Non-technical users: start with [QUICKSTART.md](QUICKSTART.md); on a new computer, or if the GitHub connector will not connect, use [the setup guide](docs/guides/non-technical-setup.md).
 
 ---
 

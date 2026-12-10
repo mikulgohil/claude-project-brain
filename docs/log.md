@@ -69,3 +69,21 @@
 - Files touched: explainer/ (BRIEF, STORYBOARD, README, page/, src/ including new voice-piper.mjs and music.mjs), video/ (last v3 attempt, kept for history), docs/STATUS.md, docs/log.md.
 - Decisions: original script, nothing from the reference "Claude story"; picture agreed on a free Piper placeholder before spending ElevenLabs credits; DX Lab look and Horizontal colours per the skill; fixed a mix.mjs filter bug (music longer than video) here and in the skill template.
 - Follow-ups: retire video/ (STATUS V5); share the rendered MP4 (V6).
+
+## 2026-12-10 (local) - setup for non-technical users
+- Summary: A colleague could not get the GitHub connector working on a clean machine, and could not make a fork private. Added a step-by-step guide with three ways to give Claude the project knowledge (GitHub connector, GitHub Desktop folder, zip folder) and no-install setup scripts for Mac and Windows that package the plugin zip for upload and place a brain folder for Cowork.
+- Files touched: docs/guides/non-technical-setup.md, setup/mac/install-project-brain.command, setup/windows/install-project-brain.ps1, setup/windows/Install Project Brain.bat, .gitattributes, QUICKSTART.md, README.md, docs/log.md.
+- Decisions: root cause is that project-brain-demo is private on a personal account, and only the repo owner can grant the Claude GitHub App access; forks of a public repo are always public, so a private company copy is made with GitHub Import, not a fork; scripts install nothing and never delete (an existing folder is renamed with a date); the plugin zip excludes evals/.
+- Follow-ups: run the Windows script on a real Windows machine (only parse-free review so far, no PowerShell here); the paste-a-line commands work only after setup/ is pushed to main; confirm Upload plugin and Use an existing folder menu names in the pilot.
+
+## 2026-12-10 (local) - setup checklist page
+- Summary: Interactive setup checklist for non-technical users on a new laptop (Mac/Windows picker, six steps with copy buttons, plan B and C per step, troubleshooting finder, tech lead section). Published privately as the claude.ai artifact "Set up Project Brain".
+- Files touched: docs/setup-guide/index.html, docs/log.md.
+- Decisions: a page rather than a doc, because people tick steps and copy commands; progress lives in the viewer's browser only.
+- Follow-ups: push setup/ to main before sharing (step 2 downloads it); share the artifact from its claude.ai page.
+
+## 2026-12-10 (local) - setup page v2
+- Summary: Setup page expanded after feedback that it explained too little: plain-words intro, "let Claude do it" setup prompt (no Terminal), guide-me, fix-my-problem and check-my-setup prompts, ten everyday prompts, Mac and Windows differences table, glossary, more troubleshooting.
+- Files touched: docs/setup-guide/index.html, docs/guides/non-technical-setup.md, docs/log.md.
+- Decisions: Mac and Windows share every Claude screen (help centre lists Cowork on both); only app install, Terminal vs PowerShell, shortcuts and security prompts differ. Prompts copy only the reader's OS wording.
+- Follow-ups: the "let Claude do it" prompt depends on Cowork network egress reaching github.com, untested; push setup/ before sharing.
