@@ -11,6 +11,14 @@ It starts with "which computer are you using?" and keeps that choice in a bar at
 
 Then either:
 
+- **Let Claude do it (recommended).** In the Claude app click **Code** (Claude Code inside the desktop app, no Terminal), choose the **Documents** folder, and paste:
+
+```text
+Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md
+```
+
+  Claude Code follows [setup/CLAUDE-CODE-SETUP.md](../../setup/CLAUDE-CODE-SETUP.md): it explains its plan, asks before each action, downloads and checks the files, fixes errors itself, installs developer tools only if asked (per user, never with a password), keeps the `What was installed.txt` record, and then guides the three clicks it cannot do (Upload plugin, Cowork folder, connectors).
+  Claude Code is included in Pro, Max, Team (Standard and Premium seats) and Enterprise per Anthropic's help centre; without a Code tab use one of the two ways below.
 - **Follow six click-only steps.** Step 2 has two download buttons: the plugin (`project-brain-plugin.zip`) and the demo project (`Harbourline-website.zip`). No Terminal, no scripts.
 - **Let Claude guide you.** Paste this one line into a new Claude conversation:
 

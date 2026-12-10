@@ -105,3 +105,9 @@
 - Files touched: setup/mac/install-project-brain.command, setup/windows/install-project-brain.ps1, docs/setup-guide/index.html, setup/CLAUDE-SETUP.md, docs/guides/non-technical-setup.md, docs/log.md.
 - Decisions: sizes are measured on disk after installing on this Mac (Claude Code 300 MB, Node.js 200 MB, Vercel CLI 180 MB, gh 40 MB, GitHub Desktop 420 MB, Apple developer tools 2.5 GB) and shown as approximate; Windows sizes for Git and VS Code are estimates.
 - Verified: Mac cancel installs nothing; yes installs gh, Node.js and Vercel CLI with matching record entries; Windows script parses and, in a sandboxed run, plans, confirms, falls back to a per-user gh download and records the PATH change.
+
+## 2026-12-10 (local) - Claude Code does the setup; clearer downloads
+- Summary: New recommended path: in the Claude app's Code tab (Claude Code, no Terminal), choose Documents and paste one line; Claude Code follows setup/CLAUDE-CODE-SETUP.md to explain, download, check, fix errors, optionally install developer tools per user, record everything, then guide the three clicks it cannot do. Download buttons redesigned as files with icon, size and a Download button, plus a confirmation after clicking.
+- Files touched: setup/CLAUDE-CODE-SETUP.md, setup/CLAUDE-SETUP.md, docs/setup-guide/index.html, docs/guides/non-technical-setup.md, docs/log.md.
+- Decisions: Code tab over Terminal (same Claude Code, no terminal; help centre says Mac and Windows); Claude Code never uses sudo or admin because it cannot type passwords, so tools install per user and Apple's Git installer is left to the person; plugin upload, Cowork folder and connectors stay manual because Claude Code cannot click inside the Claude app.
+- Follow-ups: run the Code-tab path once on a real fresh Mac and Windows laptop; confirm the Code tab label and folder picker match the instructions.

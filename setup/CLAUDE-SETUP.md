@@ -16,6 +16,13 @@ The same steps are on the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4
 - If something can only be fixed by their tech lead or Claude admin, say so and write a short, polite message they can send.
 - **Before anything is installed, explain it.** For any app or tool (the Claude app, GitHub Desktop, developer tools), first say in plain words what it is, where it comes from, where it goes and roughly how big it is, whether it will ask for a password or admin approval, and how to remove it. Only then give the step, and let them decide.
 
+## Faster if they have the Code tab
+
+If their Claude app has a **Code** tab, Claude Code can do the downloading and checking for them.
+Offer it once: click **Code**, choose the **Documents** folder, and paste:
+`Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md`
+If they would rather click through it with you, or have no Code tab, continue below.
+
 ## Start
 
 Ask these two questions in one message, then wait:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up Project Brain</title>
-<meta name="claude:search" content="A setup guide for adding Project Brain to the Claude desktop app on a Mac or Windows laptop, made for people who are not technical. Choose your computer, then either follow six click-only steps with download buttons and tick boxes, or paste one line so Claude walks you through it. Looks like a quick-start card from a new device box, with a sticky computer switch, a Mac and Windows comparison, optional developer tools, a troubleshooting finder and a tech lead section.">
+<meta name="claude:search" content="A setup guide for adding Project Brain to the Claude desktop app on a Mac or Windows laptop, made for people who are not technical. Choose your computer, then either paste one line into Claude's Code tab so Claude sets everything up itself, or follow six click-only steps with download buttons and tick boxes. Looks like a quick-start card from a new device box, with a sticky computer switch, a Mac and Windows comparison, optional developer tools, a troubleshooting finder and a tech lead section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -53,9 +53,12 @@ button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{o
 .os small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
 .os[aria-pressed=true]{border-color:var(--ink);box-shadow:0 8px 0 color-mix(in srgb,var(--ink) 22%,transparent)}
 .os[aria-pressed=true] b::after{content:" \2713";color:var(--em-deep)}
-.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px;align-items:start}
 .way{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
 .way h3{font-size:22px}
+.way.best{box-shadow:0 0 0 4px var(--ink)}
+.tag{display:inline-block;align-self:flex-start;margin:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px}
+.way details.flap{margin-top:10px}
 .way ol{margin:4px 0 8px;padding-left:1.3em}
 .way li{margin:2px 0}
 .way .go{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
@@ -83,10 +86,15 @@ ol.do li{margin:10px 0;padding-left:4px}
 .path s{text-decoration:none;color:var(--soft)}
 kbd{font:600 15px/1 inherit;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:3px 8px;background:var(--bg);white-space:nowrap}
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
-.dl a{display:grid;gap:2px;background:var(--em);color:var(--em-ink);text-decoration:none;border-radius:14px;padding:16px 18px;min-height:44px}
-.dl a b{font-size:18px}
-.dl a span{font-size:14px}
-.dl a:hover{filter:brightness(1.05)}
+.file{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"i t" "p p" "g g";gap:12px 14px;align-items:center;background:var(--bg);color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:16px;padding:16px 18px}
+.file .fi{grid-area:i;width:40px;height:48px;color:var(--ink)}
+.file .ft{grid-area:t;display:grid;gap:1px}
+.file .ft b{font-size:18px}
+.file .ft span{font-size:14px;color:var(--soft)}
+.file .pill{grid-area:p;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--em);color:var(--em-ink);font-weight:800;font-size:17px;border-radius:10px;min-height:48px}
+.file .pill svg{width:20px;height:20px}
+.file .got{grid-area:g;font-size:14px;font-weight:600;color:var(--em-deep)}
+.file:hover .pill{filter:brightness(1.07)}
 .cmd{margin:12px 0;background:var(--code);color:var(--code-ink);border-radius:12px;padding:16px 16px 14px}
 .cmd pre{margin:0;overflow-x:auto;font:14px/1.5 ui-monospace,"SF Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd .copy{margin-top:12px}
@@ -177,9 +185,29 @@ td code{font-size:14px;overflow-wrap:anywhere}
 
   <p class="q">Then: how would you like to do it?</p>
   <div class="ways">
+   <div class="way best">
+    <p class="tag">Recommended</p>
+    <h3>Let Claude do it for you</h3>
+    <p>Claude downloads everything, sets it up, checks it, and fixes any problem itself. You answer two questions and click <b>Allow</b> when it asks. About 5 minutes.</p>
+    <ol>
+     <li>Open the Claude app and click <b>Code</b> (next to Chat and Cowork).</li>
+     <li>When it asks for a folder, choose <b>Documents</b>.</li>
+     <li>Copy this line, paste it into Claude, and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>:</li>
+    </ol>
+    <div class="line"><q id="ask-code">Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md</q><button type="button" class="copy" data-copy="ask-code">Copy</button></div>
+    <ol start="4">
+     <li>Claude explains its plan, then asks before each action. Read each request and click <b>Allow</b>. If anything looks wrong, click <b>Deny</b> and ask it.</li>
+     <li>At the end, Claude tells you the 3 clicks it cannot do for you: adding the plugin, opening the project in Cowork, and connecting accounts. They are steps 3 to 5 below.</li>
+    </ol>
+    <details class="flap"><summary>I don't see a Code tab</summary><div>
+     <p>Your plan or company may not include Claude Code. Use <b>Do it yourself</b>, or paste this into a normal Claude chat and Claude will guide you click by click:</p>
+     <div class="line"><q id="ask-all">Be my Project Brain setup assistant. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md</q><button type="button" class="copy" data-copy="ask-all">Copy</button></div>
+     <p>If Claude says it cannot open links, <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md">download the instructions</a>, drag the file into Claude and say "follow this file".</p>
+    </div></details>
+   </div>
    <div class="way">
-    <h3>Follow the steps here</h3>
-    <p>Six short steps that name every button to click. Tick each one as you go; this page remembers where you are.</p>
+    <h3>Do it yourself</h3>
+    <p>Six short steps that name every button to click. Tick each one as you go; this page remembers where you are. About 10 minutes.</p>
     <ol>
      <li>Check Claude is ready</li>
      <li>Download two files</li>
@@ -189,12 +217,6 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <li>Check it works</li>
     </ol>
     <a class="go" href="#s1">Start step 1</a>
-   </div>
-   <div class="way">
-    <h3>Let Claude guide you</h3>
-    <p>Open Claude, start a new conversation, paste this line and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>. Claude asks two questions, then walks you through it one step at a time.</p>
-    <div class="line"><q id="ask-all">Be my Project Brain setup assistant. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md</q><button type="button" class="copy" data-copy="ask-all">Copy</button></div>
-    <p class="meta" style="color:var(--soft)">If Claude says it cannot open links, <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md" style="color:var(--em-deep)">download the instructions</a>, drag the file into Claude and say "follow this file".</p>
    </div>
   </div>
  </div>
@@ -230,9 +252,20 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <h2>Download two files</h2>
      <p class="meta">1 minute. Click both buttons. The files go into your <b>Downloads</b> folder.</p>
      <div class="dl">
-      <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip"><b>1. The plugin</b><span>project-brain-plugin.zip: adds Project Brain to Claude</span></a>
-      <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/Harbourline-website.zip"><b>2. The demo project</b><span>Harbourline-website.zip: sample project to practise on</span></a>
+      <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip">
+       <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
+       <span class="ft"><b>The plugin</b><span>project-brain-plugin.zip · 165 KB</span><span>Adds Project Brain to Claude</span></span>
+       <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
+       <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
+      </a>
+      <a class="file" href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/Harbourline-website.zip">
+       <svg class="fi" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="var(--bg)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ZIP</text></svg>
+       <span class="ft"><b>The demo project</b><span>Harbourline-website.zip · 35 KB</span><span>A sample project to practise on</span></span>
+       <span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</span>
+       <span class="got" hidden>Downloading. Look in your <b>Downloads</b> folder.</span>
+      </a>
      </div>
+     <p class="meta">Clicking a button downloads the file straight away; nothing opens. <span class="mac-only">Your browser may show it in a downloads list at the top right.</span><span class="win-only">Your browser may show it in a downloads bar or list at the top right.</span></p>
      <p>Leave <b>project-brain-plugin.zip</b> as it is. Do not open or unzip it; Claude needs the zip.</p>
      <details class="flap mac-only"><summary>On a Mac the plugin became a folder, not a zip</summary><div>
       <p>Safari unzips some downloads by itself. Download the plugin again using <b>Chrome</b> or <b>Edge</b>.</p>
@@ -563,6 +596,8 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
   if (!b) return;
   copy(b, b.hasAttribute('data-copy') ? document.getElementById(b.dataset.copy) : b.parentElement.querySelector('q'));
  });
+
+ document.querySelectorAll('a.file').forEach(a => a.addEventListener('click', () => { const g = a.querySelector('.got'); if (g) g.hidden = false; }));
 
  const find = document.getElementById('find');
  const items = [...document.querySelectorAll('#qa details')];
