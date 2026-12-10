@@ -35,6 +35,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 | # | Task | Guide |
 |---|---|---|
+| A0 | Delete the old GitHub repo `mikulgohil/project-brain-demo` (no longer used; private, invented data) | github.com/mikulgohil/project-brain-demo/settings > Danger Zone > Delete this repository |
 | A1 | Move `claude-project-brain` to the company GitHub organisation (private or internal) | README section 6 |
 | A2 | Enable Cowork and Skills; sync the marketplace; set `hztl-project-brain` to Required for a pilot group | README section 6 |
 | A3 | Enable connectors (GitHub, Atlassian, Slack, Microsoft 365 if used); approve the Claude apps in GitHub | README section 6 |

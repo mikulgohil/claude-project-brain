@@ -172,3 +172,6 @@
 - Summary: removed the demo from everything users see. demo/harbourline-website moved to tests/fixtures/sample-brain as test-only data for the skill evals. The shipped registry no longer lists the invented Harbourline project (every user saw it); the evals add it back with node scripts/sync.mjs --eval, which the eval workflow runs. README, STATUS, guides, repo map and the Project Brain Explained page (republished) no longer mention a demo. Plugin bumped to 0.3.3 because the registry inside it changed.
 - Files touched: tests/fixtures/*, scripts/sync.mjs, .github/workflows/plugin-evals.yml, plugin.json, standard/registry.yaml and generated copies, eval fixture.sh files, README.md, docs/STATUS.md, docs/guides/*, docs/explainer/index.html, scripts/build-readme-diagrams.py, docs/images/repo-map.svg, docs/log.md.
 - Follow-ups: upload and publish 0.3.3 in Claude; decide on the mikulgohil/project-brain-demo GitHub repo; the training video (video/) and leadership explainer video still use Harbourline and mention the demo.
+
+## 2026-12-10 (local) - demo repo deletion pending
+- Summary: deleting mikulgohil/project-brain-demo from the CLI failed (token lacks the delete_repo scope; the browser refresh was abandoned). Listed as A0 in STATUS for Mikul to delete in GitHub settings. Videos keep the demo for now: not in use.
