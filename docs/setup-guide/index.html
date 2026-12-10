@@ -194,14 +194,14 @@ td code{font-size:14px;overflow-wrap:anywhere}
   </div>
 
   <p class="q">2. Is Project Brain already in your Claude?</p>
-  <p class="check">Open the Claude app and click <b>Customize</b> (in newer versions: <b>Explore</b>), then <b>Plugins</b>. Look for <b>project-brain</b>.</p>
+  <p class="check">Open the Claude app and click <b>Plugins</b> in the left sidebar. Look for <b>project-brain</b>, usually under <b>From your organization</b>.</p>
   <div class="ways">
    <div class="way best" id="quick">
     <p class="tag">Yes, I see project-brain</p>
     <h3>Quick setup: 3 steps</h3>
     <p>Your company has installed it for you. Nothing to download.</p>
     <ol class="do">
-     <li><b>Connect your accounts.</b> In Claude click <b>Customize › Connectors</b>. Click <b>Connect</b> on <b>GitHub</b>, sign in and click <b>Authorize</b>. Do the same for <b>Atlassian</b> (Jira and Confluence), <b>Slack</b> and <b>Microsoft 365</b> if your team uses them.</li>
+     <li><b>Connect your accounts.</b> In Claude click <b>Plugins</b> in the left sidebar, then the <b>Connectors</b> tab. Search for <b>GitHub</b>, click <b>Connect</b>, sign in and click <b>Authorize</b>. If GitHub is not listed, click <b>+</b> in the message box and look for GitHub there, or ask your Claude admin. Do the same for <b>Atlassian</b> (Jira and Confluence), <b>Slack</b> and <b>Microsoft 365</b> if your team uses them.</li>
      <li><b>Check you can see your project on GitHub.</b> Ask your tech lead for read access and for the project's exact name. If your company uses GitHub single sign-on, open <a href="https://github.com/settings/applications">github.com/settings/applications</a>, click <b>Claude</b>, then <b>Grant</b> next to your company.</li>
      <li><b>Try it.</b> Type your project's name here, then start a new conversation in Claude and paste the line:
       <input class="find proj-in" id="proj-q" type="text" placeholder="Your project's name, for example: Acme website" autocomplete="off" aria-label="Your project's name">
@@ -232,8 +232,8 @@ td code{font-size:14px;overflow-wrap:anywhere}
   <p>Claude Code, inside the Claude app, does the work on your computer: it downloads the plugin, sets up your project folder, checks everything, and fixes any problem itself. You answer a few questions and click <b>Allow</b> when it asks.</p>
   <ol class="do">
    <li>If your tech lead sent you a project zip file, keep it in your <b>Downloads</b> folder.</li>
-   <li>Open the Claude app and click <b>Code</b> (next to Chat and Cowork).</li>
-   <li>When it asks for a folder, choose <b>Documents</b>.</li>
+   <li>Open the Claude app and click <b>Code</b> in the switch at the top left (the <b>&lt;/&gt;</b> icon, next to the speech bubble).</li>
+   <li>In the folder picker under the message box, choose your <b>Documents</b> folder.</li>
    <li>Copy this line, paste it into Claude, and press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>:
     <div class="line"><q id="ask-code">Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md</q><button type="button" class="copy" data-copy="ask-code">Copy</button></div></li>
    <li>Claude explains its plan, then asks before each action. Read each request and click <b>Allow</b>. If anything looks wrong, click <b>Deny</b> and ask it.</li>
@@ -261,11 +261,11 @@ td code{font-size:14px;overflow-wrap:anywhere}
       <li>Open the Claude app. <span class="mac-only">Press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <b>Claude</b> and press <kbd>Return</kbd>.</span><span class="win-only">Click <b>Start</b>, type <b>Claude</b> and press <kbd>Enter</kbd>.</span></li>
       <li>Check you are signed in with your <b>work</b> email: your name or initials are at the bottom left.</li>
       <li>Update the app, so it matches this page: <span class="mac-only">click <b>Claude</b> in the menu bar at the very top of the screen, then <b>Check for Updates</b>.</span><span class="win-only">click the menu at the top left of the Claude window, then <b>Help</b>, then <b>Check for Updates</b>.</span></li>
-      <li>Look in the left sidebar for <b>Cowork</b>, the part of Claude that works with files on your computer.</li>
+      <li>At the top left there is a switch with two modes: <b>Claude</b> (speech bubble) and <b>Code</b> (<b>&lt;/&gt;</b>). Click <b>Claude</b>, and check the left sidebar shows <b>Plugins</b>.</li>
      </ol>
-     <details class="flap"><summary>I can't see Cowork</summary><div>
+     <details class="flap"><summary>I can't see Plugins in the sidebar</summary><div>
       <p><b>Plan B:</b> quit Claude completely (<span class="mac-only"><kbd>Cmd</kbd> + <kbd>Q</kbd></span><span class="win-only">right-click the Claude icon near the clock, then <b>Quit</b></span>), open it again, and sign out and back in.</p>
-      <p><b>Plan C:</b> your company may not have switched Cowork on yet. Send your Claude admin: "Please switch on Cowork for me so I can use Project Brain." If your team uses the GitHub connector, you can carry on without Cowork.</p>
+      <p><b>Plan C:</b> your company may not have switched plugins on yet. Send your Claude admin: "Please switch on plugins for me so I can use Project Brain."</p>
      </div></details>
      <details class="ask" data-step="1"><summary>Ask Claude to help with this step</summary></details>
      <label class="tick"><input type="checkbox" id="done-1"> Claude is open and up to date</label>
@@ -289,8 +289,8 @@ td code{font-size:14px;overflow-wrap:anywhere}
        </div>
        Leave it as a zip. Do not open or unzip it.</li>
       <li>In Claude, click these in order:
-       <div class="path"><b>Customize</b><s>›</s><b>Plugins</b><s>›</s><b>Add</b><s>›</s><b>Upload plugin</b></div>
-       In newer versions <b>Customize</b> is called <b>Explore</b>.</li>
+       <div class="path"><b>Plugins</b><s>›</s><b>Add</b><s>›</s><b>Upload plugin</b></div>
+       <b>Plugins</b> is in the left sidebar; <b>Add</b> is the dark button at the top right of that page.</li>
       <li>A file window opens. Click <b>Downloads</b>, choose <b>project-brain-plugin.zip</b>, then click <b>Open</b>.</li>
       <li><b>project-brain</b> now appears in your plugin list. From now on, start <b>new</b> conversations; ones that were already open do not see the plugin.</li>
      </ol>
@@ -319,7 +319,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <div class="pane" id="p-gh" role="tabpanel" aria-labelledby="tab-gh">
       <p>Always up to date, nothing to download.</p>
       <ol class="do">
-       <li>In Claude click <b>Customize › Connectors</b>, then <b>Connect</b> on <b>GitHub</b>. Sign in with the GitHub account your tech lead gave access to, and click <b>Authorize</b>.</li>
+       <li>In Claude click <b>Plugins</b> in the left sidebar, then the <b>Connectors</b> tab. Search for <b>GitHub</b> and click <b>Connect</b>. Sign in with the GitHub account your tech lead gave access to, and click <b>Authorize</b>. If GitHub is not listed, click <b>+</b> in the message box and look for GitHub there, or ask your Claude admin.</li>
        <li>If your company uses GitHub single sign-on: open <a href="https://github.com/settings/applications">github.com/settings/applications</a>, click <b>Claude</b>, then <b>Grant</b> next to your company.</li>
        <li>That's it. Claude finds the project by its name when you say "Work on" and the name.</li>
       </ol>
@@ -328,8 +328,8 @@ td code{font-size:14px;overflow-wrap:anywhere}
       <ol class="do">
        <li>Save the zip from your tech lead in <b>Downloads</b>, then unzip it: <span class="mac-only">double-click it.</span><span class="win-only">right-click it, choose <b>Extract All</b>, then click <b>Extract</b>.</span></li>
        <li>Drag the new folder into <b>Documents</b>, so it is not lost when Downloads is cleaned up.</li>
-       <li>In Claude, open <b>Cowork</b>, start a <b>new project</b>, choose <b>Use an existing folder</b>, and pick that folder in Documents. Pick the folder that contains a folder called <b>docs</b>. Click <b>Allow</b> when asked.</li>
-       <li>Use this Cowork project whenever you work on that project.</li>
+       <li>In Claude, click <b>New</b>. Under the message box click <b>Project or folder</b>, then <b>Add folder</b>, and pick that folder in Documents: the one that contains a folder called <b>docs</b>. Click <b>Allow</b> when asked.</li>
+       <li>Pick the same folder under <b>Project or folder</b> whenever you work on that project.</li>
       </ol>
       <p class="note">A zip is a snapshot. When your tech lead says the knowledge changed, ask for a fresh zip. Never edit these files yourself; to add knowledge, ask Claude to "capture" it.</p>
      </div>
@@ -338,7 +338,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
       <ol class="do">
        <li>Download it from <a href="https://desktop.github.com">desktop.github.com</a>, install it, and choose <b>Sign in to GitHub.com</b>.</li>
        <li>Click <b>File › Clone repository</b>, pick the project, set the local path to <b>Documents</b>, and click <b>Clone</b>.</li>
-       <li>In Cowork, start a new project, choose <b>Use an existing folder</b>, and pick the folder you just cloned.</li>
+       <li>In Claude, under the message box click <b>Project or folder › Add folder</b>, and pick the folder you just cloned.</li>
       </ol>
       <p class="note">To update: in GitHub Desktop click <b>Fetch origin</b>, then <b>Pull origin</b>. Do it every Monday.</p>
      </div>
@@ -354,7 +354,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <p class="meta">3 minutes. So Claude can check live Jira status and post updates when you ask.</p>
      <ol class="do">
       <li>In Claude, click:
-       <div class="path"><b>Customize</b><s>›</s><b>Connectors</b></div></li>
+       <div class="path"><b>Plugins</b><s>›</s><b>Connectors</b></div></li>
       <li>Click <b>Connect</b> on <b>Atlassian</b> (Jira and Confluence), <b>Slack</b>, and <b>Microsoft 365</b> if your team uses Teams or Outlook.</li>
       <li>Each opens a sign-in page: sign in with your own work account and click <b>Allow</b>.</li>
      </ol>
@@ -371,7 +371,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
     <div class="num">5</div>
     <div>
      <h2>Check it works</h2>
-     <p class="meta">2 minutes. Start a new conversation (in your project's Cowork project if you used a zip or GitHub Desktop) and send these one at a time.</p>
+     <p class="meta">2 minutes. Start a new conversation (with your project's folder picked under <b>Project or folder</b>, if you used a zip or GitHub Desktop) and send these one at a time.</p>
      <label class="pn" for="proj">Your project's name, as your tech lead gave it</label>
      <input class="find proj-in" id="proj" type="text" placeholder="For example: Acme website" autocomplete="off">
      <div class="say"><q>Work on <span class="pname">your project name</span></q><button type="button" class="copy" data-say>Copy</button></div>
@@ -382,7 +382,7 @@ td code{font-size:14px;overflow-wrap:anywhere}
      <p class="meta">Expect "Not in the project brain yet." That shows it does not make things up.</p>
      <details class="flap"><summary>It answered something else</summary><div>
       <p>No "Working on:" line: the plugin is not on. Check step 2, then start a new conversation.</p>
-      <p>"I can't find that project": check the name with your tech lead. With a zip, check the Cowork project uses the folder that contains <b>docs</b>.</p>
+      <p>"I can't find that project": check the name with your tech lead. With a zip, check you picked the folder that contains <b>docs</b> under <b>Project or folder</b>.</p>
      </div></details>
      <details class="ask" data-step="5"><summary>Ask Claude to check your setup</summary></details>
      <label class="tick"><input type="checkbox" id="done-5"> All three answers looked right</label>
@@ -481,15 +481,15 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  <div class="wrap narrow">
   <h2>Something went wrong</h2>
   <label for="find" class="meta">Type a word from the message you see</label>
-  <input class="find" id="find" type="search" placeholder="For example: plugin, GitHub, folder, Cowork" autocomplete="off">
+  <input class="find" id="find" type="search" placeholder="For example: plugin, GitHub, folder, connector" autocomplete="off">
   <div class="qa" id="qa">
    <details><summary>Mac: the plugin download became a folder</summary><div><p>Safari unzipped it. Download it again with Chrome or Edge, or turn off <b>Open "safe" files after downloading</b> in Safari's Settings, General, then download again.</p></div></details>
    <details><summary>The download button does nothing, or the file is blocked</summary><div><p>Try another browser. If your company blocks GitHub downloads, ask your tech lead to send you the plugin file.</p></div></details>
    <details><summary>No Upload plugin button, or the plugin upload is refused</summary><div><p>Your company has switched off self-added plugins. Ask your Claude admin to install Project Brain for you, then use the quick setup.</p></div></details>
-   <details><summary>No Cowork in the sidebar</summary><div><p>Update Claude and sign in again. Still missing: ask your Claude admin to switch Cowork on. With the GitHub connector you can use Project Brain without Cowork.</p></div></details>
-   <details><summary>No "Use an existing folder" option</summary><div><p>Your Claude app is out of date. Update it (step 1) and try again.</p></div></details>
-   <details><summary>Claude says "I can't find that project"</summary><div><p>Check the exact name with your tech lead. With the connector, your admin may need to add the project to Project Brain's list. With a zip, the Cowork project must use the folder that has a <b>docs</b> folder inside.</p></div></details>
-   <details><summary>Claude answers but without "Working on:" at the top</summary><div><p>The plugin is not on. Check it is in Customize › Plugins, then start a new conversation.</p></div></details>
+   <details><summary>No Plugins in the sidebar</summary><div><p>Check the switch at the top left is on <b>Claude</b>, not Code. Then update Claude and sign in again. Still missing: ask your Claude admin to switch plugins on.</p></div></details>
+   <details><summary>No "Add folder" under Project or folder</summary><div><p>Update Claude (step 1) and try again. Still missing: your company may have switched off folder access; ask your Claude admin. With the GitHub connector you do not need a folder.</p></div></details>
+   <details><summary>Claude says "I can't find that project"</summary><div><p>Check the exact name with your tech lead. With the connector, your admin may need to add the project to Project Brain's list. With a zip, the folder picked under <b>Project or folder</b> must be the one that has a <b>docs</b> folder inside.</p></div></details>
+   <details><summary>Claude answers but without "Working on:" at the top</summary><div><p>The plugin is not on. Check it is listed on the <b>Plugins</b> page, then start a new conversation.</p></div></details>
    <details><summary>The GitHub connector connects but finds no project</summary><div><p>The project is private. Your tech lead must give your GitHub account access and also give the Claude app access to that project. Send them this page; their steps are at the bottom.</p></div></details>
    <details><summary>Claude says it cannot open the setup link</summary><div><p>Download the <a href="https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-setup-assistant.md">setup instructions file</a>, drag it into the conversation, and say "follow this file".</p></div></details>
    <details><summary>The answers look out of date</summary><div><p>With a zip, your folder is a snapshot: ask your tech lead for a fresh one. With GitHub Desktop, click Fetch and Pull. The connector is always current; tell your tech lead the knowledge needs updating.</p></div></details>
@@ -530,7 +530,7 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
   <dl class="words">
    <div><dt>Plugin</dt><dd>An add-on that teaches Claude a new job. Project Brain is one plugin.</dd></div>
    <div><dt>Connector</dt><dd>A sign-in that lets Claude read one of your work tools, such as GitHub, Jira or Slack, as you.</dd></div>
-   <div><dt>Cowork</dt><dd>The part of Claude that works with files and folders on your computer.</dd></div>
+   <div><dt>Project or folder</dt><dd>The picker under the message box where you choose a project, or a folder on your computer, for Claude to use.</dd></div>
    <div><dt>Project brain</dt><dd>The project's shared notes: decisions, rules, risks, approvals and how each part works.</dd></div>
    <div><dt>Zip file</dt><dd>Many files packed into one, so they are easy to download or send.</dd></div>
    <div><dt>Capture</dt><dd>Asking Claude to record new knowledge. Your tech lead approves it before it is added.</dd></div>
@@ -538,7 +538,7 @@ claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</butt
  </div>
 </section>
 
-<footer class="band foot"><div class="wrap">Menu names follow Claude's help centre in December 2026; if a button is named slightly differently, look for the nearest match.</div></footer>
+<footer class="band foot"><div class="wrap">Menus checked in the Claude desktop app, version 18.57950.2, in December 2026. If your app looks a little different, look for the nearest match.</div></footer>
 
 <script>
 {

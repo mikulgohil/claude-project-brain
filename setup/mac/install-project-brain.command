@@ -129,8 +129,8 @@ setup_brain() {
   printf 'Plugin file ready (version %s): %s\n' "$version" "$PLUGIN_ZIP"
   record_header "Project Brain files"
   record "- Plugin file (version $version): $PLUGIN_ZIP" \
-         "  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin)." \
-         "  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove."
+         "  What it is: the Project Brain add-on, ready to upload in Claude (Plugins, Add, Upload plugin)." \
+         "  To remove: delete the file. To remove the plugin from Claude: Plugins, project-brain, then its ... menu."
 
   step "How does your tech lead share your project?"
   printf '  1  They sent me a zip file of the project\n'
@@ -158,7 +158,7 @@ setup_brain() {
   esac
 
   [ -n "$brain_dir" ] && record "- Project folder: $brain_dir" \
-    "  What it is: a copy of the project's shared notes, for Claude to read in Cowork." \
+    "  What it is: a copy of the project's shared notes, for Claude to read (pick it under Project or folder)." \
     "  To remove: drag the folder to the Bin."
   if [ -n "$brain_dir" ] && [ -z "$(find "$brain_dir" -maxdepth 4 -name brain.yaml -print -quit)" ]; then
     printf '\033[33mWarning:\033[0m this folder has no brain.yaml, so it may not be a project brain. Check with your tech lead.\n'
@@ -169,18 +169,18 @@ Project Brain: what to do next
 ==============================
 
 A. Add the plugin to Claude (once, and again after each update)
-   1. Open Claude and click Cowork.
-   2. In the left sidebar click Customize (newer versions: Explore), then Plugins.
-   3. Click Add, then Upload plugin.
+   1. Open Claude. At the top left, switch to Claude (speech bubble), not Code.
+   2. Click Plugins in the left sidebar.
+   3. Click Add (dark button, top right), then Upload plugin.
    4. Choose this file: $PLUGIN_ZIP
 
-B. Open the project in Cowork
-   1. In Cowork, create a new project and choose "Use an existing folder".
+B. Open your project (only if your tech lead sent you a zip)
+   1. In Claude, click New. Under the message box click "Project or folder", then "Add folder".
    2. Pick the project's own folder inside: $BRAIN_HOME
    3. Allow Claude to use the folder when asked.
 
 C. Connect your work accounts (once)
-   Customize (or Settings) > Connectors > Connect: Atlassian (Jira and Confluence), Slack, Microsoft 365.
+   Plugins > Connectors tab > Connect: GitHub, Atlassian (Jira and Confluence), Slack, Microsoft 365.
 
 D. Say: "Work on <project name>"
    Use the project name your tech lead gave you.

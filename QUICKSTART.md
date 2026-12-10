@@ -7,9 +7,9 @@ You talk to Claude; Claude looks things up and records knowledge for you.
 
 Project Brain not in your Claude yet, or the GitHub connector will not connect? Open the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): let Claude set it up from the Code tab with one line, or click through five steps. Reference: [the full setup guide](docs/guides/non-technical-setup.md).
 
-1. Open Claude (the desktop app with **Cowork**, or claude.ai).
-   The **Project Brain** plugin is already installed by your admin.
-2. Open **Connectors** and click **Connect** on:
+1. Open the Claude desktop app (or claude.ai), with the switch at the top left on **Claude**.
+   The **Project Brain** plugin is already installed by your admin: it shows on the **Plugins** page, under **From your organization**.
+2. Click **Plugins** in the left sidebar, open the **Connectors** tab, and click **Connect** on:
    - **GitHub** (to read project knowledge)
    - **Atlassian** (Jira and Confluence)
    - **Slack** and/or **Microsoft 365** (if your team uses them)
@@ -17,7 +17,7 @@ Project Brain not in your Claude yet, or the GitHub connector will not connect? 
 3. Make sure you can see the project's GitHub repo.
    If not, ask the project's tech lead for read access.
 
-Tip: Cowork gets extra safety checks that Chat does not, so prefer Cowork.
+Tip: the desktop app runs the plugin's extra safety checks; prefer it over the browser.
 
 ## Talk to it
 

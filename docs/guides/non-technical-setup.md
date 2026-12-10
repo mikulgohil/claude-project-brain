@@ -6,8 +6,8 @@ Follow the parts in order; each part has a plan B and a plan C if plan A does no
 
 ## The quickest way (start here)
 
-**If your company already installed Project Brain** (you see **project-brain** under Customize, then Plugins), there is nothing to download.
-Connect GitHub (plus Atlassian and Slack if used) under Customize, Connectors; get read access to the project from your tech lead; then say "Work on <project name>".
+**If your company already installed Project Brain** (you see **project-brain** on the **Plugins** page, in the left sidebar), there is nothing to download.
+Connect GitHub (plus Atlassian and Slack if used) under Plugins, Connectors tab; get read access to the project from your tech lead; then say "Work on <project name>".
 The setup page shows this as the 3-step quick setup.
 Everything below is for when it is not installed yet.
 
@@ -22,7 +22,7 @@ Then either:
 Set up Project Brain on this computer. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-CODE-SETUP.md
 ```
 
-  Claude Code follows [setup/CLAUDE-CODE-SETUP.md](../../setup/CLAUDE-CODE-SETUP.md): it explains its plan, asks before each action, downloads and checks the files, fixes errors itself, installs developer tools only if asked (per user, never with a password), keeps the `What was installed.txt` record, and then guides the three clicks it cannot do (Upload plugin, Cowork folder, connectors).
+  Claude Code follows [setup/CLAUDE-CODE-SETUP.md](../../setup/CLAUDE-CODE-SETUP.md): it explains its plan, asks before each action, downloads and checks the files, fixes errors itself, installs developer tools only if asked (per user, never with a password), keeps the `What was installed.txt` record, and then guides the three clicks it cannot do (Upload plugin, Project or folder, connectors).
   Claude Code is included in Pro, Max, Team (Standard and Premium seats) and Enterprise per Anthropic's help centre; without a Code tab use one of the two ways below.
 - **Follow five click-only steps.** Step 2 has one download button, the plugin (`project-brain-plugin.zip`). No Terminal, no scripts.
 - **Let Claude guide you.** Paste this one line into a new Claude conversation:
@@ -50,8 +50,8 @@ Who does what:
 | 4. Connect Jira, Confluence, Slack | You | 3 min |
 | 5. Check it works | You | 3 min |
 
-Menu names come from Anthropic's help centre (December 2026).
-The Claude app changes often, so a button may be called something slightly different; the guide gives the alternative name where one is known.
+Menus were checked in the Claude desktop app, version 18.57950.2, on 2026-12-10 (see `setup-video/RESEARCH.md`).
+The Claude app changes often, so a button may be named slightly differently; look for the nearest match.
 
 ---
 
@@ -109,8 +109,8 @@ Check you are on the fork, not the original, before deleting.
 2. Mac: open the downloaded file and drag **Claude** into **Applications**.
    Windows: run the downloaded installer.
 3. Open Claude and sign in with your **work** email.
-4. Check you can see **Cowork** in the app.
-   If you cannot, your plan or your admin has not turned Cowork on: ask your Claude admin.
+4. Check the switch at the top left shows **Claude** and **Code**, and the left sidebar (in Claude mode) shows **Plugins**.
+   If Plugins is missing, your admin has not switched plugins on: ask your Claude admin.
 
 **Plan B: the setup script installs nothing, but it checks for Claude** and opens the download page for you if it is missing (part 2, plan B).
 
@@ -123,7 +123,7 @@ Local folders (part 3, options 2 and 3) need the desktop app; the GitHub connect
 
 **Plan A: your admin installed it for everyone.**
 If your admin set Project Brain to **Required**, there is nothing to do.
-Check: in Cowork click **Customize** (or **Explore**) **> Plugins**, and look for **project-brain**.
+Check: click **Plugins** in the left sidebar and look for **project-brain**, usually under **From your organization**.
 
 **Plan B0: let Claude do it (no Terminal).**
 In the Claude app's **Code** tab, choose the **Documents** folder and paste the one line from "The quickest way" above; Claude Code downloads the plugin, sets up the project folder from a zip if there is one, and guides the remaining clicks.
@@ -157,9 +157,9 @@ Mac users double-click `setup/mac/install-project-brain.command`; Windows users 
 The first time, the computer warns you about a downloaded file; see "Troubleshooting" for the two clicks that allow it.
 
 Then upload the plugin:
-1. In Claude, click **Cowork**.
-2. In the left sidebar click **Customize** (newer versions: **Explore**), then **Plugins**.
-3. Click **Add**, then **Upload plugin**.
+1. In Claude, set the switch at the top left to **Claude**.
+2. Click **Plugins** in the left sidebar.
+3. Click **Add** (dark button, top right), then **Upload plugin**.
 4. Choose `Documents/Project Brain/project-brain-plugin.zip`.
 
 **Plan C: the tech lead sends you the plugin zip.**
@@ -194,7 +194,7 @@ They can be mixed: one project through the connector, another as a folder.
    Organisation repo: an organisation owner does the same under **Organisation settings > GitHub Apps**, and approves the Claude app if third-party access is restricted.
 
 **Then you:**
-1. In Claude: **Customize** (or **Settings**) **> Connectors**, find **GitHub**, click **Connect**.
+1. In Claude: **Plugins** (left sidebar) **> Connectors** tab, search for **GitHub**, click **Connect**. If it is not listed, look under **+** in the message box (where GitHub lives here was not confirmed on 2026-12-10).
 2. Sign in to GitHub with the account the tech lead gave access to, and click **Authorize**.
 3. If your company uses GitHub single sign-on: go to `https://github.com/settings/applications`, open **Claude**, and click **Grant** next to your company organisation.
 4. Start a new conversation and say "Work on <project name>", using the name your tech lead gave you.
@@ -209,7 +209,7 @@ GitHub Desktop is GitHub's own free app with buttons instead of commands; it bri
 2. Open it and choose **Sign in to GitHub.com**; sign in in the browser.
 3. **File > Clone repository**, pick the project repo from the list.
 4. **Local path**: choose `Documents/Project Brain` (create the folder if needed), click **Clone**.
-5. In Claude, click **Cowork**, create a new project, choose **Use an existing folder**, pick the cloned folder, and allow access when asked.
+5. In Claude, click **New**; under the message box click **Project or folder > Add folder**, pick the cloned folder, and allow access when asked.
 6. Say "Work on <project name>".
 
 To update: open GitHub Desktop, click **Fetch origin**, then **Pull origin** if it appears.
@@ -224,7 +224,7 @@ Captures still go to the Jira brain inbox for the tech lead to approve, exactly 
    Rename it to the project name first, for example `Acme website.zip`, so the folder gets a clear name.
 2. Run the setup script; when it asks how your tech lead shares the project, type **1** (a zip file), then drag the zip into the window and press Return.
    Without the script: double-click the zip to unpack it and move the folder into `Documents/Project Brain`.
-3. In Claude, click **Cowork**, create a new project, choose **Use an existing folder**, and pick that folder.
+3. In Claude, click **New**; under the message box click **Project or folder > Add folder**, and pick that folder.
 4. Say "Work on <project name>".
 
 This is a snapshot: it does not update itself.
@@ -236,7 +236,7 @@ Ask for a new zip when the project moves on; running the script again keeps your
 
 These are optional for reading the brain, but needed for live status, captures and publishing.
 
-1. In Claude: **Customize** (or **Settings**) **> Connectors**.
+1. In Claude: **Plugins** (left sidebar) **> Connectors** tab.
 2. Click **Connect** on **Atlassian** (Jira and Confluence), **Slack**, and **Microsoft 365** if your team uses Teams or Outlook.
 3. Sign in with your own work account each time.
 
@@ -293,7 +293,7 @@ $env:PB_TOOLS='1'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm
 ```
 
 Afterwards open a new terminal window and run `gh auth login` and `claude`.
-"Let Claude do it" cannot install tools, because Cowork runs in the cloud, not on the laptop.
+"Let Claude do it" cannot install tools, because Claude's workspace runs in the cloud, not on the laptop.
 
 ## Troubleshooting
 
@@ -305,11 +305,11 @@ Afterwards open a new terminal window and run `gh auth login` and `claude`.
 | Windows: "running scripts is disabled on this system" | Use the `.bat` file or the paste line in part 2: both allow the script for this one run only. |
 | "Could not download from GitHub" | Check the internet connection. Some company networks or VPNs block GitHub downloads: try off the VPN, or ask the tech lead for the plugin zip and the brain zip (part 2 plan C, part 3 option 3). |
 | No **Upload plugin** button, or the upload is refused | Your organisation turned off personal plugins. Ask your Claude admin to install Project Brain for you (part 2, plan A). |
-| No **Cowork** in the app | Cowork is not enabled for your plan or organisation. Ask your Claude admin. Use claude.ai with option 1 meanwhile. |
-| No **Use an existing folder** in Cowork | Update the Claude app (Claude menu > Check for updates), then try again. |
+| No **Plugins** in the sidebar | The top-left switch is on Code, or plugins are not enabled for your plan or organisation. Ask your Claude admin. Use claude.ai with option 1 meanwhile. |
+| No **Add folder** under **Project or folder** | Update the Claude app (Claude menu > Check for updates), then try again. |
 | Claude says "I can't find that project" | Use the exact project name from the tech lead, or the folder may be missing `docs/brain.yaml`: ask for a fresh zip. |
 | Connector still does not work | Check in this order: you signed in to the GitHub account that has access; the tech lead did both owner steps in option 1; you clicked **Grant** for single sign-on; disconnect and reconnect GitHub in Connectors. Still failing: use option 2 or 3 today and send the tech lead a screenshot. |
-| Documents is in OneDrive (Windows) | That is fine; the script follows it. Pick the same folder in Cowork. |
+| Documents is in OneDrive (Windows) | That is fine; the script follows it. Pick the same folder under Project or folder. |
 | The answer looks old (options 2 and 3) | Option 2: **Fetch origin**, then **Pull origin** in GitHub Desktop. Option 3: ask for a new zip and run the script again. |
 
 ## What the setup scripts do, exactly

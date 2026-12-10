@@ -141,8 +141,8 @@ function Install-ProjectBrain {
         Write-Host "Plugin file ready (version $version): $PluginZip"
         Write-RecordHeader 'Project Brain files'
         Write-Record @("- Plugin file (version $version): $PluginZip",
-            '  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin).',
-            '  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove.')
+            '  What it is: the Project Brain add-on, ready to upload in Claude (Plugins, Add, Upload plugin).',
+            '  To remove: delete the file. To remove the plugin from Claude: Plugins, project-brain, then its ... menu.')
 
         Step 'How does your tech lead share your project?'
         Write-Host '  1  They sent me a zip file of the project'
@@ -165,7 +165,7 @@ function Install-ProjectBrain {
             Write-Host 'Skipped. You will use the GitHub connector.'
         }
         if ($brainDir) {
-            Write-Record @("- Project folder: $brainDir", "  What it is: a copy of the project's shared notes, for Claude to read in Cowork.", '  To remove: delete the folder.')
+            Write-Record @("- Project folder: $brainDir", "  What it is: a copy of the project's shared notes, for Claude to read (pick it under Project or folder).", '  To remove: delete the folder.')
         }
         if ($brainDir -and -not (Get-ChildItem -LiteralPath $brainDir -Recurse -Depth 3 -Filter 'brain.yaml' -ErrorAction SilentlyContinue | Select-Object -First 1)) {
             Write-Host 'Warning: this folder has no brain.yaml, so it may not be a project brain. Check with your tech lead.' -ForegroundColor Yellow
@@ -176,18 +176,18 @@ Project Brain: what to do next
 ==============================
 
 A. Add the plugin to Claude (once, and again after each update)
-   1. Open Claude and click Cowork.
-   2. In the left sidebar click Customize (newer versions: Explore), then Plugins.
-   3. Click Add, then Upload plugin.
+   1. Open Claude. At the top left, switch to Claude (speech bubble), not Code.
+   2. Click Plugins in the left sidebar.
+   3. Click Add (dark button, top right), then Upload plugin.
    4. Choose this file: $PluginZip
 
-B. Open the project in Cowork
-   1. In Cowork, create a new project and choose "Use an existing folder".
+B. Open your project (only if your tech lead sent you a zip)
+   1. In Claude, click New. Under the message box click "Project or folder", then "Add folder".
    2. Pick the project's own folder inside: $BrainHome
    3. Allow Claude to use the folder when asked.
 
 C. Connect your work accounts (once)
-   Customize (or Settings) > Connectors > Connect: Atlassian (Jira and Confluence), Slack, Microsoft 365.
+   Plugins > Connectors tab > Connect: GitHub, Atlassian (Jira and Confluence), Slack, Microsoft 365.
 
 D. Say: "Work on <project name>"
    Use the project name your tech lead gave you.

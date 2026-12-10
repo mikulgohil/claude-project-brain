@@ -20,7 +20,7 @@ The same setup, done by hand, is on the setup page: https://claude.ai/artifact/Y
 Find out the operating system yourself (Mac or Windows) and say which you found.
 Then ask, in one message, and wait:
 
-1. "In the Claude app, click **Customize** (or **Explore**), then **Plugins**. Do you see **project-brain** there?" (If yes, their company installed it: skip the plugin download.)
+1. "In the Claude app, switch to **Claude** at the top left and click **Plugins** in the left sidebar. Do you see **project-brain** there?" (If yes, their company installed it: skip the plugin download.)
 2. "What is your project called, and how does your tech lead share it: through the **GitHub connector** (nothing to download), or as a **zip file** they sent you? If it is a zip, put it in your Downloads folder and tell me its name."
 3. "Are you a **developer or tech lead** who also wants developer tools installed (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code in the terminal, GitHub Desktop, VS Code)? Most people answer no."
 
@@ -59,16 +59,16 @@ Write the record, then open the folder for them (Mac: `open "<folder>"`; Windows
 
 You cannot click inside the Claude app. Guide these one at a time, waiting for "done" each time, and skip what does not apply.
 
-1. **Add the plugin** (only if it was not already there). In Claude: **Customize** (newer versions: **Explore**), **Plugins**, **Add**, **Upload plugin**. Choose `Documents/Project Brain/project-brain-plugin.zip`. They should then see **project-brain** in the list.
+1. **Add the plugin** (only if it was not already there). In Claude (Claude mode, top-left switch): **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `Documents/Project Brain/project-brain-plugin.zip`. They should then see **project-brain** in the list.
    If there is no Upload plugin button or it is refused, their company has switched off self-added plugins: write them a short message for their Claude admin, and continue.
 2. **Connect the project.**
-   - GitHub connector: **Customize**, **Connectors**, **GitHub**, **Connect**, sign in, **Authorize**. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant next to the company.
-   - Zip: click **Cowork**, start a **new project**, choose **Use an existing folder**, pick the project folder you created (the one containing `docs`), name it after the project, click **Allow**.
-3. **Connect work accounts.** **Customize**, **Connectors**, then **Connect** on Atlassian, Slack and Microsoft 365 if used; they sign in with their own work accounts.
+   - GitHub connector: **Plugins**, the **Connectors** tab, search **GitHub**, **Connect**, sign in, **Authorize**. If GitHub is not listed there, it may be under **+** in the message box; if neither, the admin has not switched it on. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant next to the company.
+   - Zip: click **New**, then under the message box **Project or folder**, **Add folder**, and pick the project folder you created (the one containing `docs`). Click **Allow**.
+3. **Connect work accounts.** **Plugins**, the **Connectors** tab, then **Connect** on Atlassian, Slack and Microsoft 365 if used; they sign in with their own work accounts.
 
 ## 5. Check it works
 
-Ask them to start a new conversation (in the project's Cowork project if they used a zip) and send:
+Ask them to start a new conversation (with the project's folder picked under Project or folder, if they used a zip) and send:
 
 | They say | Expect |
 |---|---|
