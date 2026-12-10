@@ -6,19 +6,19 @@
 <title>Project Brain Explained</title>
 <meta name="claude:search" content="An illustrated, interactive explainer of the Project Brain: one shared knowledge base per project that PMs, developers and delivery managers use from any Claude app. A metro-map diagram shows how knowledge flows, with a role switcher, chat-style use cases, a where-does-it-go picker, guardrail layers and a pilot checklist. Like a transit map crossed with a product guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
 <style>
 /* VOICE work explainer for colleagues: clear, calm, exact
    IDEA a metro map: knowledge rides four coloured lines between stations, the repo brain is the interchange
    PICTURE the network map in the first screen; every later section reuses line colours as meaning
-   COLOUR white ground, black ink; ask blue, capture red, developer green, connectors amber
-   TYPE Figtree 800 titles + Figtree text
+   COLOUR Horizontal, as in the README diagrams: white ground, ink #1e1e1e; ask cobalt, capture petal, developer ink, connectors grey; cobalt interchange
+   TYPE Inter 800 titles + Inter text
    LAYOUT title and one-line answer across the top, map full width beneath, legend as line chips; phone scrolls the map sideways */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--soft:light-dark(#5a6270,#a3acba);--rule:light-dark(#e3e6eb,#262c36);--panel:light-dark(#f5f6f8,#161b23);--blue:#0a5cff;--red:#e6261f;--green:#00a05a;--amber:#ffb400;--hub:light-dark(#111418,#eef1f5);--hubink:light-dark(#ffffff,#0e1116)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d24);--ink:light-dark(#1e1e1e,#eef0ff);--soft:light-dark(#515152,#a9aec8);--rule:light-dark(#cfcdc8,#2a2f5c);--panel:light-dark(#f5f5f5,#15183a);--blue:light-dark(#182fff,#6f7dff);--red:#ff9ae9;--green:light-dark(#1e1e1e,#eef0ff);--green-ink:light-dark(#ffffff,#0b0d24);--amber:light-dark(#6b6b6e,#9a9aa0);--night-ink:light-dark(#ffffff,#0b0d24);--hub:light-dark(#182fff,#2233e0);--hubink:#ffffff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
 h1{font-size:clamp(32px,5vw,52px)}
 h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
@@ -38,7 +38,7 @@ nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
 .scroll{overflow-x:auto}
 .map{min-width:840px;width:100%;height:auto;display:block;margin-top:28px}
-.map text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.map text{font-family:Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
 .map .q{fill:var(--soft);font-size:13px}
 .map .h{stroke:none;fill:var(--hubink)}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;margin-top:20px}
@@ -49,7 +49,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .facts b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .facts span{color:var(--soft);font-size:14px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.tabs button,.pick button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button,.pick button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true],.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs button:focus-visible,.pick button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}
@@ -61,7 +61,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .steps span{color:var(--soft);font-size:15px}
 .chat{display:grid;gap:10px}
 .msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:15px}
-.me{justify-self:end;background:var(--c,var(--blue));color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.me{justify-self:end;background:var(--c,var(--blue));color:var(--c-ink,#fff);border-bottom-right-radius:4px;font-weight:600}
 .ai{background:var(--panel);border-bottom-left-radius:4px}
 .ai small{display:block;color:var(--soft);font-size:13px;margin-bottom:4px}
 .cases{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,86vw);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
@@ -75,7 +75,7 @@ html{scroll-padding-top:64px;scroll-behavior:smooth}
 .route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
 .pick{display:flex;flex-wrap:wrap;gap:8px}
 .dest{background:var(--panel);border-radius:16px;padding:22px;border-left:8px solid var(--red)}
-.dest .path{font:800 clamp(20px,2.6vw,28px)/1.2 Figtree,system-ui,sans-serif;overflow-wrap:anywhere;margin:6px 0 10px}
+.dest .path{font:800 clamp(20px,2.6vw,28px)/1.2 Inter,system-ui,sans-serif;overflow-wrap:anywhere;margin:6px 0 10px}
 .dest .no{color:var(--soft);font-size:15px;margin-top:10px}
 .temps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:16px;overflow:hidden;margin-top:8px}
 .temps div{padding:20px;color:#fff}
@@ -96,14 +96,14 @@ th{font-size:14px;color:var(--soft);font-weight:600}
 .layer span{font-size:14px;color:var(--soft)}
 .layer small{font-size:13px;font-weight:600;white-space:nowrap}
 .line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;margin-top:12px}
-.line::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:8px;border-radius:4px;background:var(--green)}
+.line::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:8px;border-radius:4px;background:var(--blue)}
 .stop{position:relative;text-align:center;padding-top:40px}
-.stop::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--green)}
+.stop::before{content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--blue)}
 .stop b{display:block}
 .stop span{font-size:14px;color:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .check label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
-.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
 .check input:checked+span{color:var(--soft);text-decoration:line-through}
 .prog{font-weight:800;font-size:15px;margin-bottom:6px}
 details{border-bottom:1px solid var(--rule);padding:14px 0}
@@ -165,7 +165,7 @@ footer{color:var(--soft);font-size:14px}
 <div><b>15</b><span>skills in one org plugin</span></div>
 <div><b>0</b><span>setup steps for PMs beyond connecting</span></div>
 <div><b>No API</b><span>runs on existing Claude seats</span></div>
-<div><b>11 + 32</b><span>skill evals and code tests, all passing</span></div>
+<div><b>11 + 33</b><span>skill evals and code tests, all passing</span></div>
 </div>
 </div></header>
 
@@ -196,14 +196,14 @@ footer{color:var(--soft);font-size:14px}
 <h2>A 12-month project never mixes old and new truth</h2>
 <p class="sub">Knowledge has a temperature. Claude reads hot first, warm when needed, and cold only for history questions. Nothing is deleted or moved, so links keep working.</p>
 <div class="temps">
-<div style="background:var(--red)"><b>Hot</b><p><code style="background:#0003;color:#fff">state.md</code> where we are, top risks, open questions, decisions of the last 30 days. Read first, always.</p></div>
-<div style="background:#c98a00"><b>Warm</b><p>Active decisions, component cards, business rules, approvals, change requests. Read when the question needs them.</p></div>
-<div style="background:var(--blue)"><b>Cold</b><p>Superseded, archived and done docs, monthly meeting digests. Read only when you ask about history.</p></div>
+<div style="background:var(--hub)"><b>Hot</b><p><code style="background:#0003;color:#fff">state.md</code> where we are, top risks, open questions, decisions of the last 30 days. Read first, always.</p></div>
+<div style="background:var(--red);color:#1e1e1e"><b>Warm</b><p>Active decisions, component cards, business rules, approvals, change requests. Read when the question needs them.</p></div>
+<div style="background:#515152"><b>Cold</b><p>Superseded, archived and done docs, monthly meeting digests. Read only when you ask about history.</p></div>
 </div>
 <div class="story" aria-label="Example of a decision being superseded">
-<div class="doc">March: Decision 0007, hero video autoplays <em style="background:var(--blue);color:#fff">superseded</em></div>
+<div class="doc">March: Decision 0007, hero video autoplays <em style="background:var(--amber);color:var(--night-ink)">superseded</em></div>
 <span class="arrow">replaced by</span>
-<div class="doc">September: Decision 0019, autoplay off for accessibility <em style="background:var(--green);color:#fff">active</em></div>
+<div class="doc">September: Decision 0019, autoplay off for accessibility <em style="background:var(--green);color:var(--green-ink)">active</em></div>
 </div>
 <p class="sub" style="margin-top:16px">Ask "should the hero video autoplay?" in month 12 and the answer cites 0019, and says it replaced 0007. Every sprint, the consolidate skill refreshes <code>state.md</code>, promotes decisions out of meeting notes and digests old meetings.</p>
 </div></section>
@@ -256,7 +256,8 @@ footer{color:var(--soft);font-size:14px}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const C = {blue:'var(--blue)', red:'var(--red)', green:'var(--green)', amber:'#c98a00'};
+const C = {blue:'var(--blue)', red:'var(--red)', green:'var(--green)', amber:'var(--amber)'}
+const CI = {'var(--red)':'#1e1e1e','var(--green)':'var(--green-ink)','var(--blue)':'var(--night-ink)','var(--amber)':'var(--night-ink)'};;
 
 const roles = [
  {id:'pm', name:'PM or BA', c:C.red, once:['Connect GitHub, Atlassian and Slack in Claude', 'Ask the tech lead for read access to the repo'],
@@ -281,7 +282,7 @@ const roles = [
 function showRole(id){
  const r = roles.find(x => x.id === id) || roles[0];
  for (const b of $('roleTabs').children) b.setAttribute('aria-selected', b.dataset.id === r.id);
- const panel = $('rolePanel'); panel.style.setProperty('--c', r.c);
+ const panel = $('rolePanel'); panel.style.setProperty('--c', r.c); panel.style.setProperty('--c-ink', CI[r.c] || '#fff');
  panel.innerHTML = `<div><h3>Once</h3><ol class="steps" style="margin:12px 0 24px">${r.once.map(s=>`<li><b>${esc(s)}</b></li>`).join('')}</ol><h3>Every day</h3><ol class="steps" style="margin-top:12px">${r.daily.map(s=>`<li><b>${esc(s)}</b></li>`).join('')}</ol></div>
  <div class="chat" aria-label="Example conversation">${r.chat.map((m,i)=> i%2 ? `<div class="msg ai"><small>Claude</small>${esc(m)}</div>` : `<div class="msg me">${esc(m)}</div>`).join('')}</div>`;
  try { localStorage.setItem('pb-role', r.id); } catch(e){}
@@ -305,7 +306,7 @@ const cases = [
  ['Tech lead leaving', C.blue, 'I am leaving at month end, help me hand over', 'Interview for knowledge only they hold, captured; ownership and scheduled tasks moved; access checklist.', ['handover.md','brain.yaml']],
  ['Brain owner, sprint end', C.green, '/hztl-project-brain:consolidate', 'Fresh state.md, decisions promoted, old meetings digested, contradictions flagged, one pull request.', ['state.md','digest']]
 ];
-$('caseList').innerHTML = cases.map(([who,c,say,what,files]) => `<article class="case" style="--c:${c}"><span class="who">${esc(who)}</span><div class="msg me" style="max-width:100%">${esc(say)}</div><p style="margin:0;font-size:15px">${esc(what)}</p><div class="chips">${files.map(f=>`<span>${esc(f)}</span>`).join('')}</div></article>`).join('');
+$('caseList').innerHTML = cases.map(([who,c,say,what,files]) => `<article class="case" style="--c:${c};--c-ink:${CI[c] || '#fff'}"><span class="who">${esc(who)}</span><div class="msg me" style="max-width:100%">${esc(say)}</div><p style="margin:0;font-size:15px">${esc(what)}</p><div class="chips">${files.map(f=>`<span>${esc(f)}</span>`).join('')}</div></article>`).join('');
 const slide = d => { const l = $('caseList'); l.scrollBy({left: d * (l.firstElementChild.offsetWidth + 16), behavior:'smooth'}); };
 $('prev').addEventListener('click', () => slide(-1));
 $('next').addEventListener('click', () => slide(1));

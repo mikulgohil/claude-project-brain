@@ -179,3 +179,7 @@
 ## 2026-12-10 (local) - setup page in the Horizontal theme
 - Summary: the setup page now uses the README diagram theme: cobalt #182fff field, ink #1e1e1e, petal accents, #cfcdc8 lines, Inter; the sticky bar keeps its own dark colours so it reads in dark mode. Layout and behaviour unchanged. Republished.
 - Files touched: docs/setup-guide/index.html, docs/log.md.
+
+## 2026-12-10 (local) - explainer page in the Horizontal theme
+- Summary: Project Brain Explained now uses the README diagram theme and Inter. Metro lines: ask cobalt, capture petal, developer ink, connectors grey; interchange and rollout cobalt; Hot/Warm/Cold are cobalt/petal/grey. Text on line colours switches to dark at night where the colour lightens. Stat corrected to 11 + 33 tests. Republished (private).
+- Files touched: docs/explainer/index.html, docs/log.md.
