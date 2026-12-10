@@ -283,7 +283,7 @@ Object.assign(ic, {
   const list = add(el, `<div class="abs cardw" style="${px(430, 390, 586, 330)}padding:22px 24px">
     <div class="lbl" style="font-family:Georgia,serif;font-weight:600;font-size:30px;margin-bottom:6px">Plugins</div>
     <div class="small" style="margin-bottom:8px">From your organization</div>
-    ${row("plug", "hztl-project-brain", "Plugin · From your organization")}
+    ${row("plug", "Hztl project brain", "Plugin · From your organization")}
     ${row("doc", "brand-guidelines", "Skill · From your organization")}</div>`);
   inn(list, T(id, "click plugins") + 0.4, { y: 20 });
   simpl(el, 430, 728, T(id, "click plugins") + 0.6);
@@ -483,7 +483,7 @@ Object.assign(ic, {
   moveTo(cur, ux + 90, uy + 20, T(id, "upload plugin") - 0.5);
   click(cur, T(id, "upload plugin"));
   ring(el, ux, uy, mw * 0.9, m.h * 0.125, T(id, "upload plugin"), 10);
-  const added = add(el, `<div class="abs cardw" style="${px(64, 1010, 650, 100)}padding:6px 22px">${row("plug", "hztl-project-brain", "Your plugins", `<div class="ok" style="width:36px;height:36px">${icon("check", 20, "#fff")}</div>`)}</div>`);
+  const added = add(el, `<div class="abs cardw" style="${px(64, 1010, 650, 100)}padding:6px 22px">${row("plug", "Hztl project brain", "Your plugins", `<div class="ok" style="width:36px;height:36px">${icon("check", 20, "#fff")}</div>`)}</div>`);
   pop(added, T(id, "appears in your list"));
   out(cur, T(id, "appears in your list"));
 }

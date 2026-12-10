@@ -148,3 +148,8 @@
 ## 2026-12-10 (local) - docs: updates, data incidents, status
 - Summary: README status line (hztl-project-brain 0.3.2, setup page link), section 18 adds what to do if a secret or personal data reaches git, section 20 adds the version-bump rule, the upload check that tag-like text breaks, and how an update reaches each kind of user. STATUS.md lists the setup page, download automation, setup helpers, setup video, rename and 0.3.2, plus new pending items (A6, E5, E6, V7).
 - Files touched: README.md, docs/STATUS.md, docs/log.md.
+
+## 2026-12-10 (local) - published to Horizontal; display name
+- Summary: Mikul uploaded and published 0.3.2 in the Claude app ("Your organization publishes member skills and plugins automatically"; access: available to everyone; frozen per version). The app lists it as "Hztl project brain". The setup page, both Claude instruction files and the video now use that name and tell people to add it if it is listed but not added. README section 20 adds the publish route for updates; STATUS records the publish and closes E5: the GitHub connector is on the Plugins page under Connectors (seen in the app, read-only).
+- Files touched: docs/setup-guide/index.html, setup/CLAUDE-SETUP.md, setup/CLAUDE-CODE-SETUP.md, setup-video/page/scenes.js, README.md, docs/STATUS.md, docs/log.md.
+- Decisions: corrects an earlier statement that member uploads stay personal; in this organisation members can publish to everyone.

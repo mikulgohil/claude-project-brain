@@ -17,6 +17,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | Docs | Built | README, QUICKSTART, pilot runbook, guides, decisions 0001-0003, expert review |
 | Visual explainer | Published (private) | claude.ai artifact "Project Brain Explained" (its source has the new plugin name; the published page is not yet republished) |
 | Setup page | Published (public) | [Set up Project Brain](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT): quick setup for admin installs, full setup by Claude Code or by hand; menus checked against the Claude app 18.57950.2 |
+| Published in Claude | Done, 2026-12-10 | 0.3.2 uploaded and published to everyone at Horizontal (member publishing is on); listed as **Hztl project brain** on the Plugins page. New versions: upload and publish again (README section 20) |
 | Plugin download | Automatic | `setup-assets` workflow rebuilds `hztl-project-brain-plugin.zip` on the `setup` release on every relevant push |
 | Setup helpers | Built | `setup/CLAUDE-SETUP.md` (chat guide), `setup/CLAUDE-CODE-SETUP.md` (Claude Code does it; verified headless), Mac and Windows installers with an explain-first developer tools menu |
 | Setup video | First cut | `setup-video/`, 4:20, 4:5, real app screenshots, Piper placeholder voice |
@@ -63,7 +64,7 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 | E2 | Test the Azure DevOps mirror pipeline on a real project | Template written, never run |
 | E3 | Run evals with 3 runs per case before each release | 1 run per case today; more runs show flakiness |
 | E4 | Plugin icon and licence | Only if it is ever submitted to the public plugin directory |
-| E5 | Confirm where the GitHub connector appears in the Claude app | Setup page and video say: search Plugins > Connectors, else look under + in the message box; not confirmed on 2026-12-10 |
+| E5 | ~~Confirm where the GitHub connector appears~~ | Done 2026-12-10: GitHub is a connector on the Plugins page (Connectors), as the setup page and video say |
 | E6 | Run the Windows installer and the Code-tab setup on real laptops | Mac installer and headless Claude Code verified; Windows and the interactive Code tab are not |
 
 ## Pending: training video

@@ -21,13 +21,13 @@ The same steps are on the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4
 Ask these three questions in one message, then wait:
 
 1. "Are you on a **Mac** or a **Windows** laptop?"
-2. "In Claude, click **Plugins** in the left sidebar. Do you see **hztl-project-brain** there, for example under **From your organization**?"
+2. "In Claude, click **Plugins** in the left sidebar. Do you see **Hztl project brain** there, for example under **From your organization**?" (If it is listed but not added yet, they click it and add it.)
 3. "What is your project called, and does your tech lead share it through the **GitHub connector** or as a **zip file**? If you don't know, that's fine."
 
 Use the answers for every later step: Mac uses Finder, Cmd and Return; Windows uses File Explorer, Ctrl and Enter.
-If they see **hztl-project-brain**, their company installed it for them: use the quick setup. Otherwise use the full setup.
+If they see **Hztl project brain**, their company offers it for them: use the quick setup. Otherwise use the full setup.
 
-## Quick setup (hztl-project-brain is already in their plugins)
+## Quick setup (Hztl project brain is already in their plugins)
 
 1. **Connect accounts.** Plugins (left sidebar), the **Connectors** tab, search for **GitHub**, then Connect: sign in with their own GitHub account and click Authorize. Also Connect **Atlassian** (Jira and Confluence), **Slack** and **Microsoft 365** if their team uses them.
 2. **Access to the project.** Their GitHub account needs read access to the project; their tech lead gives it. If the company uses GitHub single sign-on: github.com/settings/applications, click Claude, then Grant next to the company.
@@ -51,7 +51,7 @@ If they would rather click through it with you, continue.
 
 1. Download the plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/hztl-project-brain-plugin.zip (paste the link so they can click it). It goes into **Downloads**. They must not unzip it.
 2. In Claude: **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `hztl-project-brain-plugin.zip` in Downloads, then Open.
-3. **hztl-project-brain** now shows in the list. Start a **new** conversation from now on.
+3. **Hztl project brain** now shows in the list. Start a **new** conversation from now on.
 
 - Mac with Safari: Safari may unzip the download into a **folder**. If so, download again with Chrome or Edge, or untick "Open safe files after downloading" in Safari, Settings, General, and download again.
 - Download blocked: try another browser, or ask the tech lead to send the file.

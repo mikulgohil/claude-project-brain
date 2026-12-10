@@ -348,6 +348,7 @@ Record each change in [docs/log.md](docs/log.md); decisions in [docs/decisions/]
 
 | How they have the plugin | How they get the new version |
 |---|---|
+| Published in the Claude app by a member (how it is shared today: Horizontal publishes member plugins automatically; 0.3.2 was published to everyone on 2026-12-10 and shows as **Hztl project brain**) | The publisher uploads the new zip and publishes again with release notes. A published version is frozen, so every release needs a new upload and publish. Admins can change who has access after publishing |
 | Installed by the admin from the org marketplace (the target setup) | Automatically, once the version bump is merged and the marketplace re-syncs (per Anthropic's docs; confirm in the pilot) |
 | Uploaded the zip themselves | Download `hztl-project-brain-plugin.zip` again (the `setup-assets` workflow rebuilds it on every relevant push to main) and upload it; remove the old one first if the app does not replace it |
 | Claude Code from the marketplace | Refresh the `claude-project-brain` marketplace in `/plugin`, then update the plugin |

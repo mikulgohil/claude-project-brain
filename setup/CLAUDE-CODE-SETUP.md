@@ -20,18 +20,18 @@ The same setup, done by hand, is on the setup page: https://claude.ai/artifact/Y
 Find out the operating system yourself (Mac or Windows) and say which you found.
 Then ask, in one message, and wait:
 
-1. "In the Claude app, switch to **Claude** at the top left and click **Plugins** in the left sidebar. Do you see **hztl-project-brain** there?" (If yes, their company installed it: skip the plugin download.)
+1. "In the Claude app, switch to **Claude** at the top left and click **Plugins** in the left sidebar. Do you see **Hztl project brain** there?" (If it is listed but not added yet, they click it and add it.) (If yes, their company installed it: skip the plugin download.)
 2. "What is your project called, and how does your tech lead share it: through the **GitHub connector** (nothing to download), or as a **zip file** they sent you? If it is a zip, put it in your Downloads folder and tell me its name."
 3. "Are you a **developer or tech lead** who also wants developer tools installed (Git, GitHub CLI, Node.js, Vercel CLI, Claude Code in the terminal, GitHub Desktop, VS Code)? Most people answer no."
 
-If they already have hztl-project-brain, use the GitHub connector and want no tools, there is nothing to install: skip to section 4 and guide the clicks.
+If they already have Hztl project brain, use the GitHub connector and want no tools, there is nothing to install: skip to section 4 and guide the clicks.
 
 ## 2. Show the plan and get a yes
 
 Build the plan from their answers. The possible parts:
 
 - Create the folder `Documents/Project Brain` (it holds everything; delete it to undo).
-- If hztl-project-brain is **not** in their plugins: download the plugin, `hztl-project-brain-plugin.zip`, about 165 KB, into that folder.
+- If Hztl project brain is **not** in their plugins: download the plugin, `hztl-project-brain-plugin.zip`, about 165 KB, into that folder.
 - If they have a **zip** from their tech lead: unzip it to `Documents/Project Brain/<name of the zip>`.
 - Nothing is installed and no settings change.
 
@@ -59,7 +59,7 @@ Write the record, then open the folder for them (Mac: `open "<folder>"`; Windows
 
 You cannot click inside the Claude app. Guide these one at a time, waiting for "done" each time, and skip what does not apply.
 
-1. **Add the plugin** (only if it was not already there). In Claude (Claude mode, top-left switch): **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `Documents/Project Brain/hztl-project-brain-plugin.zip`. They should then see **hztl-project-brain** in the list.
+1. **Add the plugin** (only if it was not already there). In Claude (Claude mode, top-left switch): **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `Documents/Project Brain/hztl-project-brain-plugin.zip`. They should then see **Hztl project brain** in the list.
    If there is no Upload plugin button or it is refused, their company has switched off self-added plugins: write them a short message for their Claude admin, and continue.
 2. **Connect the project.**
    - GitHub connector: **Plugins**, the **Connectors** tab, search **GitHub**, **Connect**, sign in, **Authorize**. If GitHub is not listed there, it may be under **+** in the message box; if neither, the admin has not switched it on. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant next to the company.
