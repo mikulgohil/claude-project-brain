@@ -49,7 +49,7 @@ If they would rather click through it with you, continue.
 
 ### Step 2: Add the plugin
 
-1. Download the plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip (paste the link so they can click it). It goes into **Downloads**. They must not unzip it.
+1. Download the plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/hztl-project-brain-plugin.zip (paste the link so they can click it). It goes into **Downloads**. They must not unzip it.
 2. In Claude: **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `hztl-project-brain-plugin.zip` in Downloads, then Open.
 3. **hztl-project-brain** now shows in the list. Start a **new** conversation from now on.
 

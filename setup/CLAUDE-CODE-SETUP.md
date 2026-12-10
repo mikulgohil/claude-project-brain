@@ -39,7 +39,7 @@ Add the developer tools plan only if they asked (section 6). Ask: "Shall I go ah
 
 ## 3. Download and check
 
-Plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/project-brain-plugin.zip
+Plugin: https://github.com/mikulgohil/claude-project-brain/releases/download/setup/hztl-project-brain-plugin.zip
 
 - Mac: `curl -fL -o <file> <url>`; unzip a project zip with `unzip -q` (or `ditto -x -k`).
 - Windows: `Invoke-WebRequest -UseBasicParsing -Uri <url> -OutFile <file>` (set `[Net.ServicePointManager]::SecurityProtocol='Tls12'` first in Windows PowerShell 5.1); unzip with `Expand-Archive`.
@@ -59,7 +59,7 @@ Write the record, then open the folder for them (Mac: `open "<folder>"`; Windows
 
 You cannot click inside the Claude app. Guide these one at a time, waiting for "done" each time, and skip what does not apply.
 
-1. **Add the plugin** (only if it was not already there). In Claude (Claude mode, top-left switch): **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `Documents/Project Brain/project-brain-plugin.zip`. They should then see **hztl-project-brain** in the list.
+1. **Add the plugin** (only if it was not already there). In Claude (Claude mode, top-left switch): **Plugins** (left sidebar), **Add** (dark button, top right), **Upload plugin**. Choose `Documents/Project Brain/hztl-project-brain-plugin.zip`. They should then see **hztl-project-brain** in the list.
    If there is no Upload plugin button or it is refused, their company has switched off self-added plugins: write them a short message for their Claude admin, and continue.
 2. **Connect the project.**
    - GitHub connector: **Plugins**, the **Connectors** tab, search **GitHub**, **Connect**, sign in, **Authorize**. If GitHub is not listed there, it may be under **+** in the message box; if neither, the admin has not switched it on. With GitHub single sign-on, also github.com/settings/applications, Claude, Grant next to the company.

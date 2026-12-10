@@ -30,7 +30,7 @@ REPO="mikulgohil/claude-project-brain"
 BRANCH="main"
 
 BRAIN_HOME="$HOME/Documents/Project Brain"
-PLUGIN_ZIP="$BRAIN_HOME/project-brain-plugin.zip"
+PLUGIN_ZIP="$BRAIN_HOME/hztl-project-brain-plugin.zip"
 RECORD="$BRAIN_HOME/What was installed.txt"   # plain-language log of every change, with how to undo it
 LOCAL_BIN="$HOME/.local/bin"
 NODE_HOME="$HOME/.local/node"

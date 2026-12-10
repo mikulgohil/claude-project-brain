@@ -160,7 +160,7 @@ Then upload the plugin:
 1. In Claude, set the switch at the top left to **Claude**.
 2. Click **Plugins** in the left sidebar.
 3. Click **Add** (dark button, top right), then **Upload plugin**.
-4. Choose `Documents/Project Brain/project-brain-plugin.zip`.
+4. Choose `Documents/Project Brain/hztl-project-brain-plugin.zip`.
 
 **Plan C: the tech lead sends you the plugin zip.**
 The tech lead runs the script once and sends `hztl-project-brain-plugin.zip` by Teams, Slack or email.
@@ -318,7 +318,7 @@ For anyone who wants to check before running them: [`setup/mac/install-project-b
 
 1. Check the Claude app is installed; if not, open the download page and wait.
 2. Download this repo as a zip from GitHub (no git needed).
-3. Package `plugins/hztl-project-brain` (without its test suite) as `Documents/Project Brain/project-brain-plugin.zip`.
+3. Package `plugins/hztl-project-brain` (without its test suite) as `Documents/Project Brain/hztl-project-brain-plugin.zip`.
 4. Optionally unpack a project zip from your tech lead into `Documents/Project Brain/<name>`.
    A folder that already exists is renamed with the date, never deleted.
 5. Write `START HERE.txt` with the next steps, open the folder, and open Claude.
