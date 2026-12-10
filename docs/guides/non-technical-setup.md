@@ -269,6 +269,10 @@ It then shows a menu, skips anything already installed, and prints a summary wit
 | GitHub Desktop | GitHub with buttons | Homebrew cask, else app zip into Applications | winget user scope, else official installer |
 | VS Code | Editor | Homebrew cask, else app zip into Applications | winget user scope, else user installer |
 
+Nothing is installed without a yes: after the menu, the script prints a plan per tool (what it is, source, location and size, any password or admin prompt, how to remove it) and waits for `y`.
+Before a password or admin prompt it says why the prompt is coming and what to click.
+Everything installed or changed (including PATH edits) is appended to `Documents/Project Brain/What was installed.txt` with undo steps; a failed install is recorded with its cleanup step.
+The Project Brain part also explains itself (download size, folder, installs no apps) and waits for Return.
 Homebrew is offered only when the account is an admin, and only with a yes; `PB_NO_HOMEBREW=1` turns it off.
 Without admin rights every tool except Git on Mac installs per user, and `~/.zprofile` gets one PATH line.
 On Windows a declined or failed admin prompt falls back to the per-user install, added to the user PATH.

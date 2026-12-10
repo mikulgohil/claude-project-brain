@@ -31,6 +31,7 @@ BRANCH="main"
 
 BRAIN_HOME="$HOME/Documents/Project Brain"
 PLUGIN_ZIP="$BRAIN_HOME/project-brain-plugin.zip"
+RECORD="$BRAIN_HOME/What was installed.txt"   # plain-language log of every change, with how to undo it
 LOCAL_BIN="$HOME/.local/bin"
 NODE_HOME="$HOME/.local/node"
 ARCH="$(uname -m)"   # arm64 or x86_64
@@ -56,6 +57,9 @@ fail() {
 }
 
 step() { printf '\n\033[1m%s\033[0m\n' "$1"; }
+say() { printf '%s\n' "$@"; }
+record() { mkdir -p "$BRAIN_HOME" && printf '%s\n' "$@" >> "$RECORD"; }
+record_header() { record "" "=== $(date '+%Y-%m-%d %H:%M') : $1 ==="; }
 have() { command -v "$1" >/dev/null 2>&1; }
 claude_app() { [ -d "/Applications/Claude.app" ] || [ -d "$HOME/Applications/Claude.app" ]; }
 
@@ -84,6 +88,15 @@ brain_root_in() {
 # Project Brain
 # ---------------------------------------------------------------------------
 setup_brain() {
+  step "What this part does"
+  say "  - Downloads Project Brain from GitHub (github.com/$REPO), about 1.5 MB." \
+      "  - Creates the folder: $BRAIN_HOME" \
+      "    and puts the plugin file there, plus a project folder if you choose one." \
+      "  - Installs no apps, asks for no password, and changes no settings." \
+      "  - To remove it later: drag the Project Brain folder in Documents to the Bin."
+  ask "Press Return to continue, or type n and press Return to stop:"
+  case "$REPLY" in n|N|no|No) say "Stopped. Nothing was changed."; return 1 ;; esac
+
   step "Checking the Claude desktop app"
   if claude_app; then
     printf 'Claude is installed.\n'
@@ -114,6 +127,10 @@ setup_brain() {
     || fail "Could not create the plugin zip."
   version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SRC/plugins/project-brain/.claude-plugin/plugin.json")
   printf 'Plugin file ready (version %s): %s\n' "$version" "$PLUGIN_ZIP"
+  record_header "Project Brain files"
+  record "- Plugin file (version $version): $PLUGIN_ZIP" \
+         "  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin)." \
+         "  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove."
 
   step "Which project brain do you want on this computer?"
   printf '  1  The demo project (Harbourline website, sample data, good for trying it out)\n'
@@ -146,6 +163,9 @@ setup_brain() {
       ;;
   esac
 
+  [ -n "$brain_dir" ] && record "- Project folder: $brain_dir" \
+    "  What it is: a copy of the project's shared notes, for Claude to read in Cowork." \
+    "  To remove: drag the folder to the Bin."
   if [ -n "$brain_dir" ] && [ -z "$(find "$brain_dir" -maxdepth 4 -name brain.yaml -print -quit)" ]; then
     printf '\033[33mWarning:\033[0m this folder has no brain.yaml, so it may not be a project brain. Check with your tech lead.\n'
   fi
@@ -198,6 +218,48 @@ tool_why() {
     vscode) echo "code and text editor" ;;
   esac
 }
+# Plain-language facts shown BEFORE anything is installed, and written to the record afterwards.
+# Sizes are measured on disk after installing; they vary a little by version.
+tool_from() {
+  case "$1" in
+    git) [ "$BREW_STATE" = yes ] && echo "Homebrew (brew.sh)" || echo "Apple (its free command line developer tools)" ;;
+    gh) [ "$BREW_STATE" = yes ] && echo "Homebrew (brew.sh)" || echo "GitHub's official release (github.com/cli/cli)" ;;
+    node) echo "nodejs.org, the official Long Term Support build" ;;
+    vercel) echo "npm, the official Node.js package registry (package: vercel)" ;;
+    claude) echo "Anthropic's official installer (claude.ai/install.sh)" ;;
+    desktop) [ "$BREW_STATE" = yes ] && echo "Homebrew (brew.sh)" || echo "GitHub (desktop.github.com)" ;;
+    vscode) [ "$BREW_STATE" = yes ] && echo "Homebrew (brew.sh)" || echo "Microsoft (code.visualstudio.com)" ;;
+  esac
+}
+tool_where() {
+  case "$1" in
+    git) [ "$BREW_STATE" = yes ] && echo "$(brew --prefix 2>/dev/null || echo /opt/homebrew), about 60 MB" || echo "/Library/Developer/CommandLineTools, about 2.5 GB, 5 to 20 minutes" ;;
+    gh) [ "$BREW_STATE" = yes ] && echo "Homebrew's folder, about 40 MB" || echo "$LOCAL_BIN/gh, about 40 MB" ;;
+    node) echo "$NODE_HOME, about 200 MB" ;;
+    vercel) echo "inside the Node.js folder, about 180 MB" ;;
+    claude) echo "$HOME/.local/bin/claude and $HOME/.local/share/claude, about 300 MB" ;;
+    desktop) echo "Applications, about 420 MB" ;;
+    vscode) echo "Applications, about 1 GB" ;;
+  esac
+}
+tool_asks() {
+  case "$1" in
+    git) [ "$BREW_STATE" = yes ] && echo "nothing" || echo "Apple shows a window: click Install, then Agree" ;;
+    *) echo "nothing" ;;
+  esac
+}
+tool_remove() {
+  case "$1" in
+    git) [ "$BREW_STATE" = yes ] && echo "brew uninstall git" || echo "in Terminal: sudo rm -rf /Library/Developer/CommandLineTools (asks for your password)" ;;
+    gh) [ "$BREW_STATE" = yes ] && echo "brew uninstall gh" || echo "delete the file $LOCAL_BIN/gh" ;;
+    node) echo "delete the folder $NODE_HOME" ;;
+    vercel) echo "in Terminal: npm uninstall -g vercel" ;;
+    claude) echo "delete $HOME/.local/bin/claude and the folder $HOME/.local/share/claude" ;;
+    desktop) [ "$BREW_STATE" = yes ] && echo "brew uninstall --cask github" || echo "drag GitHub Desktop from Applications to the Bin" ;;
+    vscode) [ "$BREW_STATE" = yes ] && echo "brew uninstall --cask visual-studio-code" || echo "drag Visual Studio Code from Applications to the Bin" ;;
+  esac
+}
+
 git_ready() { have brew && brew list git >/dev/null 2>&1 && return 0; xcode-select -p >/dev/null 2>&1 && /usr/bin/git --version >/dev/null 2>&1; }
 installed() {
   case "$1" in
@@ -220,6 +282,8 @@ add_local_path() {
   local rc="$HOME/.zprofile"
   if ! grep -qs 'added by Project Brain setup' "$rc"; then
     printf '\n%s\n' 'export PATH="$HOME/.local/bin:$HOME/.local/node/bin:$PATH" # added by Project Brain setup' >> "$rc"
+    record "- Added one line to $rc so new Terminal windows find tools in ~/.local." \
+           "  To undo: open that file and delete the line ending in 'added by Project Brain setup'."
   fi
   case ":$PATH:" in *":$LOCAL_BIN:"*) ;; *) export PATH="$LOCAL_BIN:$NODE_HOME/bin:$PATH" ;; esac
 }
@@ -239,15 +303,24 @@ use_brew() {
     printf 'This account has no admin rights, so Homebrew cannot be installed. Using per-user installs instead.\n'
     return 1
   fi
-  printf 'Homebrew is the standard Mac installer for developer tools and keeps them up to date.\n'
-  printf 'Installing it asks for your Mac password and may download Apple developer tools (1 to 2 GB, 5 to 20 minutes).\n'
-  ask "Install Homebrew? Type y for yes, or press Return to use per-user installs instead:"
-  case "$REPLY" in y|Y|yes|Yes) ;; *) return 1 ;; esac
+  step "About Homebrew (you choose)"
+  say "Homebrew is a free, widely used installer for developer tools on Mac (brew.sh)." \
+      "It makes later updates easy (brew upgrade). Without it, the tools still install, just for you." \
+      "  - Goes into: /opt/homebrew (Apple chips) or /usr/local (Intel), about 500 MB." \
+      "  - It may first install Apple's command line developer tools (about 2.5 GB, 5 to 20 minutes)." \
+      "  - It asks for your Mac login password once, because it creates that folder for all users." \
+      "    When you type the password NOTHING appears on screen. That is normal: type it and press Return." \
+      "  - To remove it later: see 'Uninstall Homebrew' on brew.sh."
+  ask "Install Homebrew? Type y and press Return for yes, or just press Return to skip it:"
+  case "$REPLY" in y|Y|yes|Yes) ;; *) say "Skipping Homebrew. Tools will be installed just for you."; return 1 ;; esac
+  say "" "Starting Homebrew's own installer. It will explain what it does and ask for your password."
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" </dev/tty || { printf 'Homebrew did not install. Using per-user installs instead.\n'; return 1; }
   for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
     if [ -x "$b" ]; then
       eval "$("$b" shellenv)"
       grep -qs 'brew shellenv' "$HOME/.zprofile" || printf '\neval "$(%s shellenv)"\n' "$b" >> "$HOME/.zprofile"
+      record_header "Homebrew" "- Homebrew: installed into $(dirname "$(dirname "$b")") by its official installer." \
+        "  Also added a line to ~/.zprofile so Terminal finds it." "  To remove: see 'Uninstall Homebrew' on brew.sh."
       BREW_STATE=yes; return 0
     fi
   done
@@ -266,7 +339,8 @@ install_app_zip() { # url "App Name.app"
 
 install_git() {
   if use_brew; then brew install git && return 0; fi
-  printf 'Apple will show a window asking to install the "command line developer tools". Click Install and wait until it finishes.\n'
+  say "Apple will now show a window asking to install the \"command line developer tools\"." \
+      "This is Apple's own package that contains Git. Click Install, then Agree, and wait until it says it is done (5 to 20 minutes)."
   xcode-select --install >/dev/null 2>&1
   ask "When Apple's installer says it is done, press Return."
   git_ready
@@ -338,6 +412,32 @@ setup_tools() {
   case " $picked " in *" vercel "*) case " $picked " in *" node "*) ;; *) picked="node $picked" ;; esac ;; esac
   [ -n "$(printf '%s' "$picked" | tr -d ' ')" ] || { printf 'No tools picked.\n'; return; }
 
+  # Decide on Homebrew before showing the plan, so the plan says exactly what will happen.
+  local need_brew=""
+  for k in git gh desktop vscode; do
+    case " $picked " in *" $k "*) installed "$k" || need_brew=1 ;; esac
+  done
+  [ -n "$need_brew" ] && [ -z "$BREW_STATE" ] && use_brew
+
+  step "Here is exactly what will happen"
+  local any=""
+  for k in $TOOL_KEYS; do
+    case " $picked " in *" $k "*) ;; *) continue ;; esac
+    if installed "$k"; then say "  $(tool_label "$k"): already installed, nothing to do."; continue; fi
+    any=1
+    say "  $(tool_label "$k"): $(tool_why "$k")" \
+        "      From:     $(tool_from "$k")" \
+        "      Goes to:  $(tool_where "$k")" \
+        "      Asks you: $(tool_asks "$k")" \
+        "      Remove:   $(tool_remove "$k")"
+  done
+  [ -n "$any" ] || { say "Nothing to install."; return; }
+  say "" "Nothing has been installed yet. Sizes are approximate." \
+      "A record of everything installed, with how to remove it, will be saved in:" "  $RECORD"
+  ask "Install these now? Type y and press Return, or just press Return to cancel:"
+  case "$REPLY" in y|Y|yes|Yes) ;; *) say "Cancelled. Nothing was installed."; return ;; esac
+  record_header "Developer tools"
+
   local results=""
   for k in $TOOL_KEYS; do
     case " $picked " in *" $k "*) ;; *) continue ;; esac
@@ -345,15 +445,21 @@ setup_tools() {
       results="$results$(tool_label "$k")|already installed: $(version_of "$k")\n"; continue
     fi
     step "Installing $(tool_label "$k")"
+    say "  From:    $(tool_from "$k")" "  Goes to: $(tool_where "$k")"
     if "install_$k" && installed "$k"; then
       results="$results$(tool_label "$k")|installed: $(version_of "$k")\n"
+      record "- $(tool_label "$k") ($(version_of "$k")): $(tool_why "$k")." \
+             "  From: $(tool_from "$k"). Location: $(tool_where "$k")." \
+             "  To remove: $(tool_remove "$k")."
     else
       results="$results$(tool_label "$k")|NOT installed, see the guide's developer tools section\n"
+      record "- $(tool_label "$k"): the install did not finish." "  If anything was left behind, remove it with: $(tool_remove "$k")"
     fi
   done
 
   step "Developer tools summary"
   printf "$results" | while IFS='|' read -r name status; do [ -n "$name" ] && printf '  %-16s %s\n' "$name" "$status"; done
+  printf '\nA record of what was installed and how to remove each item is in:\n  %s\n' "$RECORD"
   printf '\nOpen a NEW Terminal window before using these commands, so it picks up the new tools.\n'
   printf 'Next steps for developers: run "gh auth login", and "claude" to sign in to Claude Code.\n'
 }

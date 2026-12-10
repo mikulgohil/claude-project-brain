@@ -128,6 +128,9 @@ body[data-os=mac] li.mac-only,body[data-os=win] li.win-only{display:list-item}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{font-weight:800;border-bottom:2px solid var(--ink)}
+td code{font-size:14px;overflow-wrap:anywhere}
+#dev-tools td:nth-child(3){white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:17px}}
 .words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;margin:16px 0 0}
 .words div{padding:10px 0;border-bottom:1px solid var(--line)}
 .words dt{font-weight:800}
@@ -391,34 +394,36 @@ th{font-weight:800;border-bottom:2px solid var(--ink)}
  <div class="wrap narrow">
   <h2>Developer tools (optional)</h2>
   <p>Not needed for Project Brain. For developers and tech leads setting up a new laptop: one line opens a menu, you type the numbers of the tools you want, and anything already installed is skipped.</p>
-  <div class="tbl"><table>
-   <thead><tr><th>Tool</th><th>What it is for</th></tr></thead>
+  <p><b>Nothing is installed without your yes.</b> After you pick, the setup shows a plan for each tool: what it is, where it comes from, where it goes, how big it is, whether it will ask for a password or admin approval, and how to remove it. It only starts when you type <b>y</b>. Before any password or admin prompt it tells you why it is coming and what to click. At the end it saves <b>What was installed.txt</b> in <b>Documents › Project Brain</b>, listing everything it installed or changed and how to undo each item.</p>
+  <div class="tbl"><table class="stack">
+   <thead><tr><th>Tool</th><th>What it is for</th><th>Size</th><th>How to remove it</th></tr></thead>
    <tbody>
-    <tr><td><b>Git</b></td><td>Version control; needed for any GitHub work</td></tr>
-    <tr><td><b>GitHub CLI</b> (gh)</td><td>Pull requests and issues from the terminal</td></tr>
-    <tr><td><b>Node.js LTS</b></td><td>Runs JavaScript tools and the brain checker</td></tr>
-    <tr><td><b>Vercel CLI</b></td><td>Deploy websites to Vercel; adds Node.js</td></tr>
-    <tr><td><b>Claude Code</b></td><td>Claude in the terminal; runs Project Brain setup and ingest</td></tr>
-    <tr><td><b>GitHub Desktop</b></td><td>GitHub with buttons; keeps a project folder up to date</td></tr>
-    <tr><td><b>VS Code</b></td><td>Code and text editor</td></tr>
+    <tr><td><b>Git</b></td><td>Version control; needed for any GitHub work</td><td><span class="mac-only">about 2.5 GB (Apple developer tools)</span><span class="win-only">about 400 MB</span></td><td><span class="mac-only">Terminal: <code>sudo rm -rf /Library/Developer/CommandLineTools</code>, or <code>brew uninstall git</code></span><span class="win-only">Settings › Apps › Installed apps › Git › Uninstall</span></td></tr>
+    <tr><td><b>GitHub CLI</b> (gh)<b></b></td><td>Pull requests and issues from the terminal</td><td>about 40 MB</td><td><span class="mac-only">Delete <code>~/.local/bin/gh</code>, or <code>brew uninstall gh</code></span><span class="win-only">Installed apps › GitHub CLI, or delete the <code>Programs\gh</code> folder</span></td></tr>
+    <tr><td><b>Node.js LTS</b></td><td>Runs JavaScript tools and the brain checker</td><td><span class="mac-only">about 200 MB</span><span class="win-only">about 110 MB</span></td><td><span class="mac-only">Delete the <code>~/.local/node</code> folder</span><span class="win-only">Installed apps › Node.js, or delete the <code>Programs\nodejs</code> folder</span></td></tr>
+    <tr><td><b>Vercel CLI</b></td><td>Deploy websites to Vercel; adds Node.js</td><td>about 180 MB</td><td><code>npm uninstall -g vercel</code></td></tr>
+    <tr><td><b>Claude Code</b></td><td>Claude in the terminal; runs Project Brain setup and ingest</td><td>about 300 MB</td><td><span class="mac-only">Delete <code>~/.local/bin/claude</code> and <code>~/.local/share/claude</code></span><span class="win-only">Delete <code>.local\bin\claude.exe</code> and <code>.local\share\claude</code> in your user folder</span></td></tr>
+    <tr><td><b>GitHub Desktop</b></td><td>GitHub with buttons; keeps a project folder up to date</td><td>about 420 MB</td><td><span class="mac-only">Drag it from Applications to the Bin</span><span class="win-only">Installed apps › GitHub Desktop › Uninstall</span></td></tr>
+    <tr><td><b>VS Code</b></td><td>Code and text editor</td><td><span class="mac-only">about 1 GB</span><span class="win-only">about 500 MB</span></td><td><span class="mac-only">Drag it from Applications to the Bin</span><span class="win-only">Installed apps › Visual Studio Code › Uninstall</span></td></tr>
    </tbody>
   </table></div>
+  <p class="meta">Sizes are approximate and vary by version. Everything comes from the official source: Apple or Git for Windows, GitHub, nodejs.org, npm, Anthropic, Microsoft.</p>
   <div class="mac-only">
    <p>Open <b>Terminal</b> (<kbd>Cmd</kbd> + <kbd>Space</kbd>, type Terminal), paste this and press <kbd>Return</kbd>:</p>
    <div class="cmd"><pre id="cmd-mac-tools">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)" project-brain --tools</pre><button type="button" class="copy" data-copy="cmd-mac-tools">Copy</button></div>
-   <p class="meta">Admin accounts are offered Homebrew first (asks your Mac password); otherwise tools install just for you. Git comes from Apple's developer tools: a window asks you to click Install (1 to 2 GB).</p>
+   <p class="meta">If your account is an admin, it first explains <b>Homebrew</b> (a free, widely used installer for developer tools) and asks whether you want it; it needs your Mac password, and the password does not show as you type. Say no and every tool installs just for you. Git comes from Apple: a window asks you to click Install.</p>
   </div>
   <div class="win-only">
    <p>Open <b>Windows PowerShell</b> (Start, type PowerShell; not as administrator), paste this and press <kbd>Enter</kbd>:</p>
    <div class="cmd"><pre id="cmd-win-tools">$env:PB_TOOLS='1'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')</pre><button type="button" class="copy" data-copy="cmd-win-tools">Copy</button></div>
-   <p class="meta">Each tool tries winget first; if you cannot approve the admin prompt, it installs just for you instead. Choosing Claude Code adds Git, which it needs on Windows.</p>
+   <p class="meta">Each tool uses <b>winget</b>, the installer built into Windows. Git, GitHub CLI and Node.js may show the Windows admin prompt; the setup warns you first. Click Yes if you can; if you click No, that tool installs just for you instead. Choosing Claude Code adds Git, which it needs on Windows.</p>
   </div>
   <p>Afterwards open a <b>new</b> <span class="mac-only">Terminal</span><span class="win-only">PowerShell</span> window and sign in:</p>
   <div class="cmd"><pre id="cmd-signin">gh auth login
 claude</pre><button type="button" class="copy" data-copy="cmd-signin">Copy</button></div>
 
   <h3>Prefer one command for everything?</h3>
-  <p>The same command without the developer tools part also downloads the plugin and the demo into <b>Documents › Project Brain</b>. It asks what to set up; choose 1 for Project Brain only.</p>
+  <p>The same command without the developer tools part also downloads the plugin and the demo into <b>Documents › Project Brain</b>. It asks what to set up; choose 1 for Project Brain only. It first tells you exactly what it will do (download about 1.5 MB, create that folder, install no apps) and waits for you to press <span class="mac-only"><kbd>Return</kbd></span><span class="win-only"><kbd>Enter</kbd></span>.</p>
   <div class="mac-only"><div class="cmd"><pre id="cmd-mac">bash -c "$(curl -fsSL https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/mac/install-project-brain.command)"</pre><button type="button" class="copy" data-copy="cmd-mac">Copy</button></div></div>
   <div class="win-only"><div class="cmd"><pre id="cmd-win">[Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')</pre><button type="button" class="copy" data-copy="cmd-win">Copy</button></div></div>
  </div>

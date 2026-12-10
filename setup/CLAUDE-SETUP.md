@@ -14,6 +14,7 @@ The same steps are on the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4
 - Never ask a non-developer to open Terminal or PowerShell. Every step below works with clicks only.
 - If the line they pasted names a step ("help me with step 3"), go straight to that step.
 - If something can only be fixed by their tech lead or Claude admin, say so and write a short, polite message they can send.
+- **Before anything is installed, explain it.** For any app or tool (the Claude app, GitHub Desktop, developer tools), first say in plain words what it is, where it comes from, where it goes and roughly how big it is, whether it will ask for a password or admin approval, and how to remove it. Only then give the step, and let them decide.
 
 ## Start
 
@@ -138,7 +139,12 @@ Windows, in Windows PowerShell (not as administrator):
 $env:PB_TOOLS='1'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; iex (irm 'https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/windows/install-project-brain.ps1')
 ```
 
-- Mac: Homebrew is offered only to admin accounts, after a yes; otherwise tools install for this user only. Git comes from Apple's developer tools (a dialog, 1 to 2 GB).
-- Windows: each tool tries winget first; if the admin prompt is refused, it installs for this user only. Claude Code adds Git.
+Before giving the command, tell them what to expect:
+
+- Nothing is installed until they type **y**. After picking tools, the setup shows a plan for each one: what it is, where it comes from, where it goes, its size, any password or admin prompt, and how to remove it.
+- At the end it saves `What was installed.txt` in Documents, Project Brain, with how to undo each item. Point them to it if they ask how to remove something.
+- Approximate sizes: Git about 2.5 GB on Mac (Apple's developer tools) or about 400 MB on Windows; GitHub CLI 40 MB; Node.js 110 to 200 MB; Vercel CLI 180 MB; Claude Code 300 MB; GitHub Desktop 420 MB; VS Code 0.5 to 1 GB.
+- Mac: Homebrew is explained and offered only to admin accounts, after a yes. It asks for the Mac password, and the password does not appear while typing; that is normal. Without it, tools install for this user only. Git comes from Apple's developer tools: a window asks them to click Install.
+- Windows: each tool uses winget, Windows' own installer. Git, GitHub CLI and Node.js may show the admin prompt "Do you want to allow this app to make changes to your device?": Yes if they can; No installs it just for them instead. Claude Code adds Git.
 - Afterwards: open a **new** terminal window, then run `gh auth login` and `claude` to sign in.
 - "command not found" right after installing means the old window is still open; open a new one.

@@ -35,6 +35,8 @@ function Install-ProjectBrain {
     # Documents may be redirected to OneDrive; GetFolderPath follows the redirect.
     $BrainHome = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Project Brain'
     $PluginZip = Join-Path $BrainHome 'project-brain-plugin.zip'
+    $Record = Join-Path $BrainHome 'What was installed.txt'   # plain-language log of every change, with how to undo it
+    $script:Route = @{}   # per tool: 'winget' or 'user', so the record says what really happened
     $Programs = Join-Path $env:LOCALAPPDATA 'Programs'
     $Arm = $env:PROCESSOR_ARCHITECTURE -eq 'ARM64'
     $Work = Join-Path ([IO.Path]::GetTempPath()) ('project-brain-' + [guid]::NewGuid().ToString('N'))
@@ -44,6 +46,12 @@ function Install-ProjectBrain {
 
     function Step($Text) { Write-Host ''; Write-Host $Text -ForegroundColor Cyan }
     function Have($Cmd) { [bool](Get-Command $Cmd -ErrorAction SilentlyContinue) }
+    function Write-Record([string[]]$Lines) {
+        New-Item -ItemType Directory -Path $BrainHome -Force | Out-Null
+        Add-Content -LiteralPath $Record -Value $Lines -Encoding UTF8
+    }
+    function Write-RecordHeader($Title) { Write-Record @('', "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm') : $Title ===") }
+    function Confirm-Yes($Question) { return ((Read-Host $Question).Trim() -match '^(y|yes)$') }
     function Get-File($Url, $Out) { Invoke-WebRequest -UseBasicParsing -Uri $Url -OutFile $Out }
 
     function Find-Claude {
@@ -94,6 +102,16 @@ function Install-ProjectBrain {
     # Project Brain
     # -------------------------------------------------------------------------
     function Setup-Brain {
+        Step 'What this part does'
+        Write-Host "  - Downloads Project Brain from GitHub (github.com/$Repo), about 1.5 MB."
+        Write-Host "  - Creates the folder: $BrainHome"
+        Write-Host '    and puts the plugin file there, plus a project folder if you choose one.'
+        Write-Host '  - Installs no apps, needs no admin rights, and changes no settings.'
+        Write-Host '  - To remove it later: delete the Project Brain folder in Documents.'
+        if ((Read-Host 'Press Enter to continue, or type n and press Enter to stop').Trim() -match '^(n|no)$') {
+            Write-Host 'Stopped. Nothing was changed.'; return
+        }
+
         Step 'Checking the Claude desktop app'
         $script:Claude = Find-Claude
         if ($script:Claude) {
@@ -121,6 +139,10 @@ function Install-ProjectBrain {
         New-ZipFromFolder $pluginSrc $PluginZip
         $version = (Get-Content -LiteralPath (Join-Path $pluginSrc '.claude-plugin\plugin.json') -Raw | ConvertFrom-Json).version
         Write-Host "Plugin file ready (version $version): $PluginZip"
+        Write-RecordHeader 'Project Brain files'
+        Write-Record @("- Plugin file (version $version): $PluginZip",
+            '  What it is: the Project Brain add-on, ready to upload in Claude (Customize, Plugins, Add, Upload plugin).',
+            '  To remove: delete the file. To remove the plugin from Claude: Customize, Plugins, project-brain, Remove.')
 
         Step 'Which project brain do you want on this computer?'
         Write-Host '  1  The demo project (Harbourline website, sample data, good for trying it out)'
@@ -146,6 +168,9 @@ function Install-ProjectBrain {
             if (Test-Path -LiteralPath $junk) { Remove-Item -LiteralPath $junk -Recurse -Force }
         } else {
             Write-Host 'Skipped. You will use the GitHub connector.'
+        }
+        if ($brainDir) {
+            Write-Record @("- Project folder: $brainDir", "  What it is: a copy of the project's shared notes, for Claude to read in Cowork.", '  To remove: delete the folder.')
         }
         if ($brainDir -and -not (Get-ChildItem -LiteralPath $brainDir -Recurse -Depth 3 -Filter 'brain.yaml' -ErrorAction SilentlyContinue | Select-Object -First 1)) {
             Write-Host 'Warning: this folder has no brain.yaml, so it may not be a project brain. Check with your tech lead.' -ForegroundColor Yellow
@@ -189,11 +214,18 @@ Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setu
         $p = [Environment]::GetEnvironmentVariable('Path', 'User')
         if (-not (($p -split ';') -contains $Dir)) {
             [Environment]::SetEnvironmentVariable('Path', $(if ($p) { "$p;$Dir" } else { $Dir }), 'User')
+            Write-Record @("- Added $Dir to your PATH, so new PowerShell windows find the tool.",
+                '  To undo: Start, type "environment variables for your account", open Path, remove that line.')
         }
         Update-SessionPath
     }
-    function Install-Winget($Id, [switch]$UserScope) {
+    function Install-Winget($Id, [switch]$UserScope, [switch]$MayAskAdmin) {
         if (-not (Have 'winget')) { return $false }
+        if ($MayAskAdmin) {
+            Write-Host '  Windows may now ask: "Do you want to allow this app to make changes to your device?"' -ForegroundColor Yellow
+            Write-Host '  That is expected: this tool normally installs for all users. Click Yes if you can.'
+            Write-Host '  If you click No, or cannot, it is installed just for you instead.'
+        }
         $wargs = @('install', '--id', $Id, '-e', '--silent', '--accept-source-agreements', '--accept-package-agreements')
         if ($UserScope) { $wargs += @('--scope', 'user') }
         & winget @wargs | Out-Host
@@ -217,14 +249,41 @@ Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setu
         return $dest
     }
 
+    # Plain-language facts shown BEFORE anything is installed, and written to the record afterwards.
+    # Sizes are approximate and vary by version.
     $Tools = @(
-        @{ Key = 'git';     Label = 'Git';             Why = 'version control, needed for any GitHub work';        Cmd = 'git' },
-        @{ Key = 'gh';      Label = 'GitHub CLI (gh)'; Why = 'GitHub from the terminal: pull requests, issues';     Cmd = 'gh' },
-        @{ Key = 'node';    Label = 'Node.js LTS';     Why = 'runs JavaScript tools and the brain checker';         Cmd = 'node' },
-        @{ Key = 'vercel';  Label = 'Vercel CLI';      Why = 'deploy websites to Vercel (adds Node.js)';            Cmd = 'vercel' },
-        @{ Key = 'claude';  Label = 'Claude Code';     Why = 'Claude in the terminal, for developers (adds Git)';   Cmd = 'claude' },
-        @{ Key = 'desktop'; Label = 'GitHub Desktop';  Why = 'GitHub with buttons instead of commands';            Cmd = $null },
-        @{ Key = 'vscode';  Label = 'VS Code';         Why = 'code and text editor';                                Cmd = 'code' }
+        @{ Key = 'git'; Label = 'Git'; Why = 'version control, needed for any GitHub work'; Cmd = 'git'
+           From = 'the official Git for Windows package (gitforwindows.org), through winget'
+           Where = 'Program Files for all users, or just for you in your Programs folder; about 400 MB'
+           Asks = 'possibly the Windows admin prompt (Yes if you can; No installs it just for you)'
+           RemoveWinget = 'Settings, Apps, Installed apps, Git, Uninstall'; RemoveUser = "delete the folder $Programs\Git" },
+        @{ Key = 'gh'; Label = 'GitHub CLI (gh)'; Why = 'GitHub from the terminal: pull requests, issues'; Cmd = 'gh'
+           From = "GitHub's official release (cli.github.com), through winget"
+           Where = 'Program Files, or just for you in your Programs folder; about 40 MB'
+           Asks = 'possibly the Windows admin prompt (Yes if you can; No installs it just for you)'
+           RemoveWinget = 'Settings, Apps, Installed apps, GitHub CLI, Uninstall'; RemoveUser = "delete the folder $Programs\gh" },
+        @{ Key = 'node'; Label = 'Node.js LTS'; Why = 'runs JavaScript tools and the brain checker'; Cmd = 'node'
+           From = 'nodejs.org, the official Long Term Support build, through winget'
+           Where = 'Program Files, or just for you in your Programs folder; about 110 MB'
+           Asks = 'possibly the Windows admin prompt (Yes if you can; No installs it just for you)'
+           RemoveWinget = 'Settings, Apps, Installed apps, Node.js, Uninstall'; RemoveUser = "delete the folder $Programs\nodejs" },
+        @{ Key = 'vercel'; Label = 'Vercel CLI'; Why = 'deploy websites to Vercel (adds Node.js)'; Cmd = 'vercel'
+           From = 'npm, the official Node.js package registry (package: vercel)'
+           Where = 'your npm folder, about 180 MB'; Asks = 'nothing'
+           RemoveWinget = 'in PowerShell: npm uninstall -g vercel'; RemoveUser = 'in PowerShell: npm uninstall -g vercel' },
+        @{ Key = 'claude'; Label = 'Claude Code'; Why = 'Claude in the terminal, for developers (adds Git)'; Cmd = 'claude'
+           From = "Anthropic's official installer (claude.ai/install.ps1)"
+           Where = "$env:USERPROFILE\.local\bin and $env:USERPROFILE\.local\share\claude, about 300 MB"; Asks = 'nothing'
+           RemoveWinget = "delete $env:USERPROFILE\.local\bin\claude.exe and the folder $env:USERPROFILE\.local\share\claude"
+           RemoveUser = "delete $env:USERPROFILE\.local\bin\claude.exe and the folder $env:USERPROFILE\.local\share\claude" },
+        @{ Key = 'desktop'; Label = 'GitHub Desktop'; Why = 'GitHub with buttons instead of commands'; Cmd = $null
+           From = "GitHub's official installer (desktop.github.com)"
+           Where = 'just for you, about 420 MB'; Asks = 'nothing'
+           RemoveWinget = 'Settings, Apps, Installed apps, GitHub Desktop, Uninstall'; RemoveUser = 'Settings, Apps, Installed apps, GitHub Desktop, Uninstall' },
+        @{ Key = 'vscode'; Label = 'VS Code'; Why = 'code and text editor'; Cmd = 'code'
+           From = "Microsoft's official user installer (code.visualstudio.com)"
+           Where = 'just for you, about 500 MB'; Asks = 'nothing'
+           RemoveWinget = 'Settings, Apps, Installed apps, Visual Studio Code, Uninstall'; RemoveUser = 'Settings, Apps, Installed apps, Visual Studio Code, Uninstall' }
     )
     function Test-Installed($Tool) {
         if ($Tool.Key -eq 'desktop') { return (Test-Path (Join-Path $env:LOCALAPPDATA 'GitHubDesktop\GitHubDesktop.exe')) }
@@ -244,7 +303,8 @@ Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setu
     function Install-Tool($Key) {
         switch ($Key) {
             'git' {
-                if (Install-Winget 'Git.Git') { return }
+                if (Install-Winget 'Git.Git' -MayAskAdmin) { $script:Route.git = 'winget'; return }
+                $script:Route.git = 'user'
                 Write-Host 'Using the per-user Git instead (no admin needed).'
                 $url = Get-LatestAsset 'git-for-windows/git' $(if ($Arm) { '^PortableGit-.*-arm64\.7z\.exe$' } else { '^PortableGit-.*-64-bit\.7z\.exe$' })
                 $exe = Join-Path $Work 'PortableGit.exe'
@@ -255,13 +315,15 @@ Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setu
                 [Environment]::SetEnvironmentVariable('CLAUDE_CODE_GIT_BASH_PATH', (Join-Path $dest 'bin\bash.exe'), 'User')
             }
             'gh' {
-                if (Install-Winget 'GitHub.cli') { return }
+                if (Install-Winget 'GitHub.cli' -MayAskAdmin) { $script:Route.gh = 'winget'; return }
+                $script:Route.gh = 'user'
                 Write-Host 'Using the per-user GitHub CLI instead (no admin needed).'
                 $dest = Expand-ToPrograms (Get-LatestAsset 'cli/cli' $(if ($Arm) { '_windows_arm64\.zip$' } else { '_windows_amd64\.zip$' })) 'gh'
                 Add-UserPath (Join-Path $dest 'bin')
             }
             'node' {
-                if (Install-Winget 'OpenJS.NodeJS.LTS') { return }
+                if (Install-Winget 'OpenJS.NodeJS.LTS' -MayAskAdmin) { $script:Route.node = 'winget'; return }
+                $script:Route.node = 'user'
                 Write-Host 'Using the per-user Node.js instead (no admin needed).'
                 $lts = (Invoke-RestMethod -UseBasicParsing -Uri 'https://nodejs.org/dist/index.json') | Where-Object { $_.lts } | Select-Object -First 1
                 $plat = $(if ($Arm) { 'win-arm64' } else { 'win-x64' })
@@ -315,18 +377,51 @@ Full guide: https://github.com/$Repo/blob/$Branch/docs/guides/non-technical-setu
         if ($picked -contains 'claude' -and $picked -notcontains 'git') { $picked += 'git' }     # Claude Code on Windows needs Git
         if (-not $picked) { Write-Host 'No tools picked.'; return }
 
+        Step 'Here is exactly what will happen'
+        $todo = @($Tools | Where-Object { $picked -contains $_.Key -and -not (Test-Installed $_) })
+        foreach ($t in $Tools) {
+            if ($picked -notcontains $t.Key) { continue }
+            if (Test-Installed $t) { Write-Host "  $($t.Label): already installed, nothing to do."; continue }
+            Write-Host "  $($t.Label): $($t.Why)"
+            Write-Host "      From:     $($t.From)"
+            Write-Host "      Goes to:  $($t.Where)"
+            Write-Host "      Asks you: $($t.Asks)"
+            Write-Host "      Remove:   $($t.RemoveWinget)"
+        }
+        if (-not $todo) { Write-Host 'Nothing to install.'; return }
+        Write-Host ''
+        Write-Host 'Nothing has been installed yet. Sizes are approximate.'
+        Write-Host 'A record of everything installed, with how to remove it, will be saved in:'
+        Write-Host "  $Record"
+        if (-not (Confirm-Yes 'Install these now? Type y and press Enter, or just press Enter to cancel')) {
+            Write-Host 'Cancelled. Nothing was installed.'; return
+        }
+        Write-RecordHeader 'Developer tools'
+
         $results = @()
         foreach ($t in $Tools) {
             if ($picked -notcontains $t.Key) { continue }
             if (Test-Installed $t) { $results += ,@($t.Label, "already installed: $(Get-ToolVersion $t)"); continue }
             Step "Installing $($t.Label)"
+            Write-Host "  From:    $($t.From)"
+            Write-Host "  Goes to: $($t.Where)"
             try { Install-Tool $t.Key } catch { Write-Host "  $($_.Exception.Message)" -ForegroundColor Yellow }
-            if (Test-Installed $t) { $results += ,@($t.Label, "installed: $(Get-ToolVersion $t)") }
-            else { $results += ,@($t.Label, "NOT installed, see the guide's developer tools section") }
+            if (Test-Installed $t) {
+                $results += ,@($t.Label, "installed: $(Get-ToolVersion $t)")
+                $how = $(if ($script:Route[$t.Key] -eq 'user') { 'just for you (no admin)' } elseif ($script:Route[$t.Key] -eq 'winget') { 'with winget' } else { 'from the official source' })
+                $remove = $(if ($script:Route[$t.Key] -eq 'user') { $t.RemoveUser } else { $t.RemoveWinget })
+                Write-Record @("- $($t.Label) ($(Get-ToolVersion $t)): $($t.Why).", "  Installed $how. From: $($t.From).", "  To remove: $remove.")
+            }
+            else {
+                $results += ,@($t.Label, "NOT installed, see the guide's developer tools section")
+                Write-Record @("- $($t.Label): the install did not finish.", "  If anything was left behind, remove it with: $($t.RemoveUser).")
+            }
         }
         Step 'Developer tools summary'
         foreach ($r in $results) { Write-Host ('  {0,-16} {1}' -f $r[0], $r[1]) }
         Write-Host ''
+        Write-Host 'A record of what was installed and how to remove each item is in:'
+        Write-Host "  $Record"
         Write-Host 'Open a NEW PowerShell window before using these commands, so it picks up the new tools.'
         Write-Host 'Next steps for developers: run "gh auth login", and "claude" to sign in to Claude Code.'
     }
