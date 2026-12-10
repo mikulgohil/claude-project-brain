@@ -111,3 +111,7 @@
 - Files touched: setup/CLAUDE-CODE-SETUP.md, setup/CLAUDE-SETUP.md, docs/setup-guide/index.html, docs/guides/non-technical-setup.md, docs/log.md.
 - Decisions: Code tab over Terminal (same Claude Code, no terminal; help centre says Mac and Windows); Claude Code never uses sudo or admin because it cannot type passwords, so tools install per user and Apple's Git installer is left to the person; plugin upload, Cowork folder and connectors stay manual because Claude Code cannot click inside the Claude app.
 - Follow-ups: run the Code-tab path once on a real fresh Mac and Windows laptop; confirm the Code tab label and folder picker match the instructions.
+
+## 2026-12-10 (local) - Claude Code setup path verified headless
+- Summary: Ran real Claude Code (claude -p, Mac, acceptEdits, Bash/Read/Write/Edit/Glob/Grep only) with the one-line prompt against the live setup/CLAUDE-CODE-SETUP.md in a sandbox folder standing in for Documents, answers given in advance (Mac, demo, no tools, yes). Result: SETUP-RESULT ok in 9 turns, no permission denials, about 0.72 USD notional; it downloaded both release files, verified plugin.json at the zip top level and docs/brain.yaml, wrote a clear What was installed.txt with undo steps, listed the three Claude-app clicks and the check questions, and touched nothing outside the sandbox.
+- Not verified: the interactive parts (asking its two questions, showing the plan and waiting for yes, Allow prompts in the Code tab), Windows, and the Code tab UI itself.
