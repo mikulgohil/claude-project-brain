@@ -4,6 +4,28 @@ For PMs, BAs, QA, designers and delivery managers on a Mac or Windows computer.
 You do not need Homebrew, git, the GitHub CLI, Node or a terminal habit.
 Follow the parts in order; each part has a plan B and a plan C if plan A does not work.
 
+## The quickest way (start here)
+
+Open the setup page: https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT
+It starts with "which computer are you using?" and keeps that choice in a bar at the top, so every instruction matches.
+
+Then either:
+
+- **Follow six click-only steps.** Step 2 has two download buttons: the plugin (`project-brain-plugin.zip`) and the demo project (`Harbourline-website.zip`). No Terminal, no scripts.
+- **Let Claude guide you.** Paste this one line into a new Claude conversation:
+
+```text
+Be my Project Brain setup assistant. Read and follow the instructions at https://raw.githubusercontent.com/mikulgohil/claude-project-brain/main/setup/CLAUDE-SETUP.md
+```
+
+Claude reads [setup/CLAUDE-SETUP.md](../../setup/CLAUDE-SETUP.md), asks Mac or Windows and your role, and walks you through one step at a time.
+If Claude cannot open links, download `project-brain-setup-assistant.md` from the setup release, drag it into Claude and say "follow this file".
+
+The download files live on the `setup` release of this repo: `https://github.com/mikulgohil/claude-project-brain/releases/download/setup/<file>`.
+The `setup-assets` workflow rebuilds them with `scripts/build-setup-assets.sh` whenever the plugin, the demo or `setup/` changes on main, so the links never change.
+
+The rest of this guide is the reference behind that page: the script-based install, every fallback, developer tools, and the tech lead's side.
+
 Who does what:
 
 | Part | Who | Time |

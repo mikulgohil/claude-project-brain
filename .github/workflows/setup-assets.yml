@@ -1,0 +1,43 @@
+name: setup-assets
+
+# Rebuilds the setup page's download files whenever the plugin, the demo brain or the
+# setup instructions change, and replaces them on the "setup" release.
+# The page links to releases/download/setup/<file>, so links stay the same for ever.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/project-brain/**
+      - demo/harbourline-website/**
+      - setup/**
+      - scripts/build-setup-assets.sh
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: setup-assets
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build download files
+        run: bash scripts/build-setup-assets.sh dist
+      - name: Upload to the setup release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view setup --repo "$REPO" >/dev/null 2>&1; then
+            gh release create setup --repo "$REPO" --latest=false --title "Setup downloads" \
+              --notes "Files for the Project Brain setup page. Rebuilt automatically from main; do not edit by hand."
+          fi
+          gh release upload setup dist/* --repo "$REPO" --clobber
