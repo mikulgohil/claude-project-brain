@@ -1,5 +1,7 @@
 # Claude Tag pilot: one project channel, one week
 
+> Status 2026-12-11: blocked. The Horizontal Slack workspace is not set up for Claude Tag, and the workspace admins will not allow it. Kept for when that changes.
+
 Goal: find out how much of Project Brain and Team Inbox Claude's own Slack agent (Claude Tag) can do, so we keep custom code only where Claude has no answer.
 Background and sources: [the ecosystem review](../reviews/2026-12-11-claude-ecosystem-fit.md).
 Claude Tag is a beta for Team and Enterprise organisations (announced 2026-06-23); setup needs an Owner of the Claude organisation.

@@ -39,6 +39,13 @@ Every claim below names its page; "not documented" means the page was read and i
 - Artifacts: viewer, commenter, editor; outside invitees "can't mention people, and they don't get email notifications about comments". https://support.claude.com/en/articles/9547008-share-artifacts
 - Cross-session messaging reaches only the same user's sessions. https://code.claude.com/docs/en/cross-session-messaging.md
 
+## Update 2026-12-11: Claude Tag is not available at Horizontal
+
+A capability check in a private test channel got: "This workspace isn't set up for Claude Tag yet. Ask a Slack workspace admin to run `@Claude connect` to set it up."
+The workspace admins will not allow it.
+So the Slack rows above fall back to what we built: Project Brain through the org plugin in Chat, Cowork and Claude Code, and Team Inbox with its Slack notice sent through each person's own Slack connector.
+The brain's plugin-free `CLAUDE.md` rules stay, because any Claude without the plugin (cloud sessions, a future Claude Tag) benefits from them.
+
 ## What to test before deciding (one project, one week)
 
 1. An Owner enables Claude Tag beta and connects one project channel with that project's repo.

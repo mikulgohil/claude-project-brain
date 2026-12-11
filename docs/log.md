@@ -198,3 +198,7 @@
 - Summary: following the ecosystem review, prepared a one-week Claude Tag pilot (docs/pilot/CLAUDE-TAG-PILOT.md: Owner setup, seven test messages, results sheet, decision table). Because Claude Tag is not documented to load org plugins, the CLAUDE.md section that setup installs now carries plugin-free rules (untrusted text, read order, Working on line, citations, the exact not-recorded phrase, internal content, where facts go, how to record without the plugin), and upgrade mode replaces an older section. Plugin 0.3.5.
 - Files touched: plugins/hztl-project-brain/skills/setup/assets/claude-md-section.md, skills/setup/SKILL.md, plugin.json, docs/pilot/CLAUDE-TAG-PILOT.md, README.md, docs/STATUS.md, docs/log.md.
 - Follow-ups: an Owner enables the beta; run setup in upgrade mode on the pilot repo; upload 0.3.5 in Claude.
+
+## 2026-12-11 (local) - Claude Tag blocked
+- Summary: a capability check in #mikul-personal-claude returned "This workspace isn't set up for Claude Tag yet"; the workspace admins will not allow it. The pilot is parked; Slack use stays on each person's own Slack connector (Team Inbox notices, Project Brain harvest and publish).
+- Files touched: docs/STATUS.md, docs/reviews/2026-12-11-claude-ecosystem-fit.md, docs/pilot/CLAUDE-TAG-PILOT.md, docs/log.md.

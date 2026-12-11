@@ -35,7 +35,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 | # | Task | Guide |
 |---|---|---|
-| A-T | Run the one-week Claude Tag pilot (needs a Claude organisation Owner) | [CLAUDE-TAG-PILOT.md](pilot/CLAUDE-TAG-PILOT.md) |
+| A-T | ~~Claude Tag pilot~~ Blocked 2026-12-11: the Horizontal Slack workspace is not set up for Claude Tag and the workspace admins will not allow it. Revisit if that changes | [CLAUDE-TAG-PILOT.md](pilot/CLAUDE-TAG-PILOT.md) |
 | A0 | Delete the old GitHub repo `mikulgohil/project-brain-demo` (no longer used; private, invented data) | github.com/mikulgohil/project-brain-demo/settings > Danger Zone > Delete this repository |
 | A1 | Move `claude-project-brain` to the company GitHub organisation (private or internal) | README section 6 |
 | A2 | Enable Cowork and Skills; sync the marketplace; set `hztl-project-brain` to Required for a pilot group | README section 6 |
