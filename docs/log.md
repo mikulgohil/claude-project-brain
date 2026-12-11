@@ -193,3 +193,8 @@
 - Summary: researched which Claude-native features can replace what we built. Plugin distribution and scheduled ingest are already native; the GitHub repo stays the knowledge store (classic Projects miss the Claude Code CLI, new Projects cannot be shared yet); Claude Tag in Slack is the strongest new option for PMs asking the brain; nothing native routes a question to a named teammate, so Team Inbox stays until a Claude Tag pilot shows otherwise.
 - Files touched: docs/reviews/2026-12-11-claude-ecosystem-fit.md, docs/log.md.
 - Follow-ups: one-week Claude Tag pilot (needs an Owner to enable the beta); revisit when new Projects can be shared.
+
+## 2026-12-11 (local) - Claude Tag pilot ready (0.3.5)
+- Summary: following the ecosystem review, prepared a one-week Claude Tag pilot (docs/pilot/CLAUDE-TAG-PILOT.md: Owner setup, seven test messages, results sheet, decision table). Because Claude Tag is not documented to load org plugins, the CLAUDE.md section that setup installs now carries plugin-free rules (untrusted text, read order, Working on line, citations, the exact not-recorded phrase, internal content, where facts go, how to record without the plugin), and upgrade mode replaces an older section. Plugin 0.3.5.
+- Files touched: plugins/hztl-project-brain/skills/setup/assets/claude-md-section.md, skills/setup/SKILL.md, plugin.json, docs/pilot/CLAUDE-TAG-PILOT.md, README.md, docs/STATUS.md, docs/log.md.
+- Follow-ups: an Owner enables the beta; run setup in upgrade mode on the pilot repo; upload 0.3.5 in Claude.

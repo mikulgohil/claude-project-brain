@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: `hztl-project-brain` v0.3.4, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). To try it, run the [pilot runbook](docs/pilot/RUNBOOK.md) on one real project.
+> Status: `hztl-project-brain` v0.3.5, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). To try it, run the [pilot runbook](docs/pilot/RUNBOOK.md) on one real project.
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md); on a new computer, or if the GitHub connector will not connect, use [the setup guide](docs/guides/non-technical-setup.md).
