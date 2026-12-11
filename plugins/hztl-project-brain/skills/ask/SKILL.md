@@ -40,6 +40,7 @@ Before anything else, read `${CLAUDE_SKILL_DIR}/references/standard.md` and `${C
 6. If Slack, Teams, Jira or Confluence had an answer the brain lacks, end with "This is not in the project brain yet. Want me to capture it?" and follow `/hztl-project-brain:capture` on a yes.
 7. Before saying something is missing, check `KEYWORDS.md` (the generated map of every doc and card).
 8. If nothing has the answer, say these exact words (people are told to look for them): "Not in the project brain yet." Then say what you checked and suggest who would know from `project/stakeholders.md`.
+9. If the Team Inbox plugin is installed (its `/team-inbox:ask` skill is available), offer once: "Want me to ask <who would know> in the Team Inbox? When they answer, I can add it to the project brain." On a yes, follow that skill (it shows the question before sending and offers a Slack or Teams notice). When the answer comes back and the user accepts it, offer `/hztl-project-brain:capture` so the answer goes through the normal review.
 
 ## Do not
 

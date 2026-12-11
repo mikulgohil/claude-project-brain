@@ -5,7 +5,7 @@ PMs, BAs, QA, designers and delivery managers use Claude Cowork or Chat.
 Developers use Claude Code.
 Everyone reads the same knowledge, stored in the project's own GitHub repo and organised by one standard.
 
-> Status: `hztl-project-brain` v0.3.3, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). To try it, run the [pilot runbook](docs/pilot/RUNBOOK.md) on one real project.
+> Status: `hztl-project-brain` v0.3.4, ready for a pilot. Setup for everyone: the [setup page](https://claude.ai/artifact/YTrJgVzo7C8LRr4167ELPT). What is done and pending: [docs/STATUS.md](docs/STATUS.md). To try it, run the [pilot runbook](docs/pilot/RUNBOOK.md) on one real project.
 > Built only on documented Claude features (org plugins, skills, agents, hooks, connectors) and existing seats, no API.
 > Items marked "verify in pilot" have not been tested in a live Claude organisation yet.
 > Non-technical users: start with [QUICKSTART.md](QUICKSTART.md); on a new computer, or if the GitHub connector will not connect, use [the setup guide](docs/guides/non-technical-setup.md).
@@ -394,6 +394,8 @@ Pilot (one project, one PM, two developers, one week; full plan in the [runbook]
 **Do PMs need GitHub skills?** No. They need read access to the repo and a Jira account; Claude does the rest.
 
 **Does this use the Anthropic API?** No. Everything runs on existing Claude seats through Anthropic's apps, plugins and connectors.
+
+**What if the answer is only in a teammate's head?** `ask` says "Not in the project brain yet" and, when the Team Inbox plugin is installed, offers to ask the right person there. Team Inbox delivers the question to their Claude Code session, or to a Slack or Teams message with a link for people who use Chat, Cowork or the browser. When the answer is accepted, `capture` puts it into the brain through the normal review. Team Inbox: [mikulgohil/claude-team-inbox](https://github.com/mikulgohil/claude-team-inbox), one inbox per client.
 
 **What if two people capture conflicting facts?** Both become proposals; the brain owner resolves the conflict in review, and the replaced fact becomes a superseded decision.
 

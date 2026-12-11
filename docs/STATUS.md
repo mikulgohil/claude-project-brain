@@ -1,6 +1,6 @@
 # Project Brain: status and what is pending
 
-Last updated: 2026-12-10. Plugin: `hztl-project-brain` 0.3.3 (0.3.2 is the version published in Claude).
+Last updated: 2026-12-11. Plugin: `hztl-project-brain` 0.3.4 (0.3.2 is the version published in Claude).
 
 The plugin, template, checker, hooks, agents, evals and setup are built and tested.
 Everything still pending needs a person outside the code: a decision, an admin setting, or a real pilot.
@@ -9,7 +9,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 | Area | State | Evidence |
 |---|---|---|
-| Org plugin `hztl-project-brain` (15 skills, 2 agents, 2 hooks) | Built, 0.3.3 (no sample project in the registry) | `claude plugin validate` passes; renamed from `project-brain` on 2026-12-10 |
+| Org plugin `hztl-project-brain` (15 skills, 2 agents, 2 hooks) | Built, 0.3.4 (no sample project in the registry; `ask` hands unanswered questions to Team Inbox) | `claude plugin validate` passes; renamed from `project-brain` on 2026-12-10 |
 | Checker, hooks and upload check | Built | 33 automated tests pass in plugin CI, including a check that skill descriptions have no tag-like text (the Claude app refuses such uploads; 0.3.1 failed upload for this reason, 0.3.2 fixes it) |
 | Skill behaviour | Built | 11 skill evals pass (`claude plugin eval`, run 2026-12-09, about $3 at list price) |
 | Project template and setup | Built | A fresh install checks with 0 errors |
