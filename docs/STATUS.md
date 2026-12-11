@@ -22,6 +22,15 @@ Everything still pending needs a person outside the code: a decision, an admin s
 | Setup video | First cut | `setup-video/`, 4:20, 4:5, real app screenshots, Piper placeholder voice |
 | Explainer video | Final, approved | `explainer/`, 3:29, 4:5, for leadership and delivery teams, ElevenLabs Daniel voice and Eleven Music, DX Lab style (explainer-video skill) |
 
+## Resume here (session closed 2026-12-11)
+
+1. Mikul: upload and publish `hztl-project-brain` **0.3.5** in Claude (zip on the Desktop, or `node`-free: `bash scripts/build-setup-assets.sh <dir>`). Release note: removes the sample project, offers Team Inbox when the brain has no answer, adds plugin-free rules to the brain's CLAUDE.md.
+2. Mikul: pick the pilot project (repo or local folder) and one PM plus one teammate. Then run `/hztl-project-brain:setup` in that repo and follow [pilot/RUNBOOK.md](pilot/RUNBOOK.md) (7 brain checks) plus the 4 Team Inbox checks in the 2026-12-11 log entry.
+3. Mikul: share the Team Inbox page (https://claude.ai/artifact/1QeYiTXRyXKuFMExDCnfqh) with the org as Contributor; rename it to the pilot project and pick its colour in Preferences; restart Claude Code to load Team Inbox 1.5.0.
+4. Mikul: delete `mikulgohil/project-brain-demo` in GitHub settings (A0).
+5. Later: remove the demo (Harbourline) from `video/` and `explainer/` when the videos are used again (V8); review the setup video (V7).
+6. Parked: Claude Tag pilot, blocked by the Slack workspace admins (A-T).
+
 ## Pending: decisions for the sponsor
 
 | # | Decision | Why it matters | Blocks |
@@ -74,6 +83,7 @@ Run [the runbook](pilot/RUNBOOK.md). It settles what documentation alone cannot:
 | V5 | Retire the Remotion video | `video/` is superseded by `explainer/`, and Remotion needs a paid company licence at Horizontal's size. Delete once confirmed |
 | V6 | Share the explainer | Rendered files are not committed: render from `explainer/` ([README](../explainer/README.md)) and share the MP4 |
 | V7 | Review the setup video, then final voice and music | `setup-video/` ([README](../setup-video/README.md)): ElevenLabs Daniel and Eleven Music after the picture is approved |
+| V8 | Remove the demo project (Harbourline) from `video/` and `explainer/` | Not in use now; needs new voice-over (ElevenLabs credits) |
 
 ## After the pilot (only if the pilot shows the need)
 

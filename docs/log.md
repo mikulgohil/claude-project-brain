@@ -202,3 +202,11 @@
 ## 2026-12-11 (local) - Claude Tag blocked
 - Summary: a capability check in #mikul-personal-claude returned "This workspace isn't set up for Claude Tag yet"; the workspace admins will not allow it. The pilot is parked; Slack use stays on each person's own Slack connector (Team Inbox notices, Project Brain harvest and publish).
 - Files touched: docs/STATUS.md, docs/reviews/2026-12-11-claude-ecosystem-fit.md, docs/pilot/CLAUDE-TAG-PILOT.md, docs/log.md.
+
+## 2026-12-11 (local) - session closed: where to resume
+- Goal this session: make Project Brain easy to set up and share (setup page, scripts, video, rename to hztl-project-brain, publish), remove the demo, add README diagrams and the Horizontal theme, make teammate questions work (Team Inbox fixed, themed per project, linked to the brain), and check what Claude itself offers.
+- Done: plugin 0.3.5 built and pushed (0.3.2 published in Claude); setup page and explainer page republished; Team Inbox 1.5.0 pushed, installed and its live page updated; ecosystem review written; Claude Tag found blocked by Slack admins.
+- Pending: see "Resume here" at the top of docs/STATUS.md (upload 0.3.5, pick the pilot project, share the Team Inbox page, delete the demo repo, video demo removal later).
+- Blockers: Claude Tag (Slack admins); a second account for the Team Inbox two-person test.
+- Key paths: docs/STATUS.md, docs/pilot/RUNBOOK.md, docs/pilot/CLAUDE-TAG-PILOT.md, docs/reviews/2026-12-11-claude-ecosystem-fit.md, ~/Developer/personal/side-projects/active/team-inbox.
+- Next command: in the pilot repo, run /hztl-project-brain:setup.
