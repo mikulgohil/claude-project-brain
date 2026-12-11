@@ -24,7 +24,7 @@ Everything still pending needs a person outside the code: a decision, an admin s
 
 ## Resume here (session closed 2026-12-11)
 
-1. Mikul: upload and publish `hztl-project-brain` **0.3.5** in Claude (zip on the Desktop, or `node`-free: `bash scripts/build-setup-assets.sh <dir>`). Release note: removes the sample project, offers Team Inbox when the brain has no answer, adds plugin-free rules to the brain's CLAUDE.md.
+1. Mikul: upload and publish `hztl-project-brain` **0.3.5** in Claude (the zip is on the Desktop; to rebuild it: `bash scripts/build-setup-assets.sh <dir>`). Release note: removes the sample project, offers Team Inbox when the brain has no answer, adds plugin-free rules to the brain's CLAUDE.md.
 2. Mikul: pick the pilot project (repo or local folder) and one PM plus one teammate. Then run `/hztl-project-brain:setup` in that repo and follow [pilot/RUNBOOK.md](pilot/RUNBOOK.md) (7 brain checks) plus the 4 Team Inbox checks in the 2026-12-11 log entry.
 3. Mikul: share the Team Inbox page (https://claude.ai/artifact/1QeYiTXRyXKuFMExDCnfqh) with the org as Contributor; rename it to the pilot project and pick its colour in Preferences; restart Claude Code to load Team Inbox 1.5.0.
 4. Mikul: delete `mikulgohil/project-brain-demo` in GitHub settings (A0).
